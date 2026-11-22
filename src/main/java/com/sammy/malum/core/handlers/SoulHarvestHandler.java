@@ -44,7 +44,7 @@ public class SoulHarvestHandler {
             return;
         }
         var data = target.getData(MalumAttachmentTypes.LIVING_SOUL_INFO);
-        if ((CommonConfig.SOULLESS_SPAWNERS.getConfigValue() && data.isSpawnerSpawned())) {
+        if ((CommonConfig.CONFIG.SOULLESS_SPAWNERS.getValue() && data.isSpawnerSpawned())) {
             return;
         }
         var source = event.getSource();
@@ -90,7 +90,7 @@ public class SoulHarvestHandler {
     }
 
     public static void dropEncyclopediaArcana(LivingEntity target, LivingEntity attacker) {
-        if (!CommonConfig.AWARD_CODEX_ON_KILL.getConfigValue()) {
+        if (!CommonConfig.CONFIG.AWARD_CODEX_ON_KILL.getValue()) {
             return;
         }
         if (target.getType().is(EntityTypeTags.UNDEAD) && attacker instanceof Player player) {
@@ -199,7 +199,7 @@ public class SoulHarvestHandler {
             float ySpeed = Easing.QUAD_IN_OUT.asWeighedRandom(random, 0.05f, 0.06f);
             float zSpeed = Easing.QUAD_IN_OUT.asWeighedRandom(random, -speed, speed);
             var velocity = new Vec3(xSpeed, ySpeed, zSpeed);
-            if (CommonConfig.NO_FANCY_SPIRITS.getConfigValue()) {
+            if (CommonConfig.CONFIG.spiritItems.getValue()) {
                 var itemEntity = new ItemEntity(level, position.x, position.y, position.z, stack);
                 itemEntity.setDefaultPickUpDelay();
                 itemEntity.setDeltaMovement(xSpeed * 0.6f, ySpeed * 6f, zSpeed * 0.6f);

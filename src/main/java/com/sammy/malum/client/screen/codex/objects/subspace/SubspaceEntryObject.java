@@ -186,26 +186,16 @@ public class SubspaceEntryObject extends ProgressionEntryObject {
 
         ScreenVFXBuilder builder = VFXBuilders.createScreen()
                 .setShader(shaderInstance)
+                .setTexture(SUBSPACE_TEXTURE)
+                .setPositionWithWidth(x, y, size, size)
                 .setAlpha(delta);
 
         RenderSystem.enableBlend();
-        RenderSystem.enableDepthTest();
-        renderSubspaceTexture(graphics, builder, x, y, size);
-        builder.setAlpha(0.2f * delta);
-        RenderSystem.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
-        shaderInstance.safeGetUniform("Speed").set(800f);
-        shaderInstance.applyUniformDefaults();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.disableDepthTest();
+
+        builder.blit(graphics);
+
+        shaderInstance.applyUniformDefaults();
         RenderSystem.disableBlend();
     }
-
-    public static void renderSubspaceTexture(GuiGraphics graphics, ScreenVFXBuilder builder, int x, int y, int size) {
-        builder.setTexture(SUBSPACE_TEXTURE).setPositionWithWidth(x, y, size, size).blit(graphics.pose());
-    }
-
-    public static void renderGlowTexture(GuiGraphics graphics, ScreenVFXBuilder builder, int x, int y) {
-        builder.setTexture(GLOW_TEXTURE).setPositionWithWidth(x, y, 32, 32).blit(graphics.pose());
-    }
-
 }

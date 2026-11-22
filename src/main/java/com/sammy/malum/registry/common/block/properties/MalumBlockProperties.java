@@ -45,7 +45,7 @@ public class MalumBlockProperties {
                 .addTag(PREFERRED_SOULSTONE_BUD_SURFACE)
                 .mapColor(COPPER_BLOCK.defaultMapColor())
                 .strength(4.0F, 32.0F)
-                .sound(MalumBlockSoundEvents.SPIRIT_DIODE)
+                .sound(MalumBlockSoundEvents.WAVEFORM_DIODE)
                 .requiresCorrectToolForDrops()
                 .isRedstoneConductor(Blocks::never)
                 .needsPickaxe()

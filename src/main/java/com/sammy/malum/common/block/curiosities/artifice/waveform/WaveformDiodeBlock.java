@@ -78,9 +78,6 @@ public abstract class WaveformDiodeBlock<T extends SpiritDiodeBlockEntity> exten
                     }
                     int delay = redstoneTicksUntilUpdate(level, pos, state, (T) spiritDiode, liveSignal, liveSignal);
                     level.scheduleTick(pos, this, delay);
-                    if (level instanceof ServerLevel serverLevel) {
-                        spiritDiode.updateAnimation(serverLevel, pos, liveSignal);
-                    }
                 }
             }
         }
@@ -99,7 +96,6 @@ public abstract class WaveformDiodeBlock<T extends SpiritDiodeBlockEntity> exten
             if (processUpdate(level, pos, state, (T) spiritDiode, cachedSignal, liveSignal)) {
                 int delay = redstoneTicksUntilUpdate(level, pos, state, (T) spiritDiode, cachedSignal, liveSignal);
                 level.scheduleTick(pos, this, delay);
-                spiritDiode.updateAnimation(level, pos, cachedSignal);
             }
             spiritDiode.cachedInputSignal = -1;
         }

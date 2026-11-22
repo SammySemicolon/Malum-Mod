@@ -2,6 +2,7 @@ package com.sammy.malum.core.handlers;
 
 import com.sammy.malum.config.*;
 import com.sammy.malum.registry.common.*;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -28,15 +29,16 @@ public class MalumAttributeEventHandler {
     }
 
     public static Optional<Float> modifyMagicDamageArmorPiercing(LivingEntity livingEntity, DamageSource damageSource, float damageAmount) {
-        if (!CommonConfig.MAGIC_DAMAGE_REDUCED_ARMOR_PIERCING.getConfigValue()) {
-            return Optional.empty();
-        }
         if (!damageSource.is(MalumTags.DamageTypes.BYPASSES_HALF_ARMOR)) {
             return Optional.empty();
         }
-        float armor = livingEntity.getArmorValue() * 0.5f;
-        float toughness = (float) livingEntity.getAttributeValue(Attributes.ARMOR_TOUGHNESS) * 0.5f;
-        var newAmount = CombatRules.getDamageAfterAbsorb(livingEntity, damageAmount, damageSource, armor, toughness);
+        float pierce = 1 - CommonConfig.CONFIG.magicDamageArmorPiercing.getValue().floatValue();
+        if (pierce >= 1) {
+            return Optional.empty();
+        }
+        float armor = (float) livingEntity.getAttributeValue(Attributes.ARMOR) * pierce;
+        float toughness = (float) livingEntity.getAttributeValue(Attributes.ARMOR_TOUGHNESS) * pierce;
+        float newAmount = CombatRules.getDamageAfterAbsorb(livingEntity, damageAmount, damageSource, armor, toughness);
         return Optional.of(newAmount);
     }
 }

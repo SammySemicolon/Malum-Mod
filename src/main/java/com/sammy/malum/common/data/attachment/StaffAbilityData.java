@@ -101,6 +101,6 @@ public class StaffAbilityData {
         return getStaffChargeCooldown(living.getAttributeValue(MalumAttributes.CHARGE_RECOVERY_RATE));
     }
     public static int getStaffChargeCooldown(double recoverySpeed) {
-        return Mth.floor(CommonConfig.STAFF_CHARGE_RATE.getConfigValue() / recoverySpeed);
+        return Mth.floor(CommonConfig.CONFIG.staffChargeRate.getValue() / recoverySpeed);
     }
 }

@@ -12,7 +12,6 @@ import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.*;
-import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 
 import java.util.*;
@@ -129,7 +128,7 @@ public class MalignantInfluenceData {
 
     public float getMalignantAegisCooldown(LivingEntity entity) {
         double recoveryRate = entity.getAttributeValue(MalumAttributes.MALIGNANT_AEGIS_RECOVERY_RATE);
-        var cooldownDuration = CommonConfig.MALIGNANT_AEGIS_RATE.getConfigValue();
+        var cooldownDuration = CommonConfig.CONFIG.malignantAegisRate.getValue();
         return Mth.floor(cooldownDuration / recoveryRate);
     }
 }

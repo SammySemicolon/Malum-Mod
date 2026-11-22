@@ -11,23 +11,14 @@ import com.sammy.malum.registry.common.MalumAttachmentTypes;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.*;
-import net.minecraft.util.*;
 import org.joml.*;
 import team.lodestar.lodestone.helpers.StateShardHelper;
-import team.lodestar.lodestone.helpers.TextureHelper;
-import team.lodestar.lodestone.systems.rendering.*;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
-import team.lodestar.lodestone.systems.rendering.rendeertype.*;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 
 import team.lodestar.lodestone.systems.rendering.renderpass.BeforeLevelRenderPass;
 import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformDataBuilder;
-
-import java.awt.*;
-import java.lang.Math;
 
 public class ParallelWorldRenderer extends BeforeLevelRenderPass {
     public static ParallelWorldRenderer INSTANCE;
@@ -113,7 +104,7 @@ public class ParallelWorldRenderer extends BeforeLevelRenderPass {
 
     @Override
     public boolean shouldRender(DeltaTracker deltaTracker, Camera camera, GameRenderer gameRenderer, Matrix4f matrix4f, Matrix4f matrix4f1) {
-        if (!ClientConfig.PARALLEL_WORLD.getConfigValue()) {
+        if (!ClientConfig.CONFIG.parallelWorldRendering.getValue()) {
             return false;
         }
         var player = Minecraft.getInstance().player;

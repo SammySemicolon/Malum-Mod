@@ -73,8 +73,8 @@ public class MalignantAegisRenderHandler {
 //                    float delta = (float) (displayedReinforcement / capacity);
 //                    float dissolvement = Easing.QUAD_OUT.ease(delta);
 //                    float alpha = (1 - fadeout / 80f) * 0.75f;
-//                    int left = guiGraphics.guiWidth() / 2 - ClientConfig.UI_SHIELD_X_OFFSET.getConfigValue();
-//                    int top = guiGraphics.guiHeight() - ClientConfig.UI_SHIELD_Y_OFFSET.getConfigValue();
+//                    int left = guiGraphics.guiWidth() / 2 - ClientConfig.UI_SHIELD_X_OFFSET.getValue();
+//                    int top = guiGraphics.guiHeight() - ClientConfig.UI_SHIELD_Y_OFFSET.getValue();
 //
 //                    poseStack.pushPose();
 //                    RenderSystem.depthMask(true);

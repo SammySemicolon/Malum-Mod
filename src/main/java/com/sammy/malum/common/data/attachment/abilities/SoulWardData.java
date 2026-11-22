@@ -109,6 +109,6 @@ public class SoulWardData {
     }
 
     public float getRecoveryDuration() {
-        return Mth.floor(CommonConfig.SOUL_WARD_RECOVERY_DURATION.getConfigValue());
+        return Mth.floor(CommonConfig.CONFIG.soulWardRecoveryDuration.getValue());
     }
 }

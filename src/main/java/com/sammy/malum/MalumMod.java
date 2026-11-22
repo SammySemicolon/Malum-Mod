@@ -46,8 +46,8 @@ public class MalumMod {
     public static final RandomSource RANDOM = RandomSource.create();
 
     public MalumMod(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
-        modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
+        ClientConfig.HOLDER.register(modContainer);
+        CommonConfig.HOLDER.register(modContainer);
 
         NeoForgeMod.enableMergedAttributeTooltips();
 

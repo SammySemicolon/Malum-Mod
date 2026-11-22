@@ -10926,101 +10926,6 @@
     ],
     "subtitle": "malum.subtitle.spirit_crucible_focuses"
   },
-  "spirit_diode_break": {
-    "sounds": [
-      "malum:block/spirit_diode/break1",
-      "malum:block/spirit_diode/break2",
-      "malum:block/spirit_diode/break3",
-      "malum:block/spirit_diode/break4"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_break"
-  },
-  "spirit_diode_close": {
-    "sounds": [
-      "malum:block/spirit_diode/waveform_close1",
-      "malum:block/spirit_diode/waveform_close2",
-      "malum:block/spirit_diode/waveform_close3",
-      "malum:block/spirit_diode/waveform_close4"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_close"
-  },
-  "spirit_diode_fall": {
-    "sounds": [
-      "block/copper_bulb/step1",
-      "block/copper_bulb/step2",
-      "block/copper_bulb/step3",
-      "block/copper_bulb/step4",
-      "block/copper_bulb/step5",
-      "block/copper_bulb/step6"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_fall"
-  },
-  "spirit_diode_hit": {
-    "sounds": [
-      "block/copper_bulb/step1",
-      "block/copper_bulb/step2",
-      "block/copper_bulb/step3",
-      "block/copper_bulb/step4",
-      "block/copper_bulb/step5",
-      "block/copper_bulb/step6"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_hit"
-  },
-  "spirit_diode_open": {
-    "sounds": [
-      "malum:block/spirit_diode/waveform_open1",
-      "malum:block/spirit_diode/waveform_open2",
-      "malum:block/spirit_diode/waveform_open3",
-      "malum:block/spirit_diode/waveform_open4"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_open"
-  },
-  "spirit_diode_place": {
-    "sounds": [
-      "malum:block/spirit_diode/place1",
-      "malum:block/spirit_diode/place2",
-      "malum:block/spirit_diode/place3",
-      "malum:block/spirit_diode/place4"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_place"
-  },
-  "spirit_diode_step": {
-    "sounds": [
-      "block/copper_bulb/step1",
-      "block/copper_bulb/step2",
-      "block/copper_bulb/step3",
-      "block/copper_bulb/step4",
-      "block/copper_bulb/step5",
-      "block/copper_bulb/step6"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_step"
-  },
-  "spirit_diode_ticks": {
-    "sounds": [
-      "malum:block/spirit_diode/waveform_tick1",
-      "malum:block/spirit_diode/waveform_tick2",
-      "malum:block/spirit_diode/waveform_tick3",
-      "malum:block/spirit_diode/waveform_tick4",
-      "malum:block/spirit_diode/waveform_tick5",
-      "malum:block/spirit_diode/waveform_tick6",
-      "malum:block/spirit_diode/waveform_tick7",
-      "malum:block/spirit_diode/waveform_tick8"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_ticks"
-  },
-  "spirit_diode_ticks_ferociously": {
-    "sounds": [
-      "malum:block/spirit_diode/waveform_long_tick1",
-      "malum:block/spirit_diode/waveform_long_tick2",
-      "malum:block/spirit_diode/waveform_long_tick3",
-      "malum:block/spirit_diode/waveform_long_tick4",
-      "malum:block/spirit_diode/waveform_long_tick5",
-      "malum:block/spirit_diode/waveform_long_tick6",
-      "malum:block/spirit_diode/waveform_long_tick7",
-      "malum:block/spirit_diode/waveform_long_tick8"
-    ],
-    "subtitle": "malum.subtitle.spirit_diode_ticks_ferociously"
-  },
   "spirit_engraved": {
     "sounds": [
       "malum:totem/totem_engrave1",
@@ -12564,32 +12469,65 @@
     ],
     "subtitle": "malum.subtitle.warping_engine_reverberates"
   },
-  "wavebanker_releases": {
+  "wavebanker_releases_charge": {
     "sounds": [
       {
-        "name": "malum:block/spirit_diode/waveform_pulse",
-        "pitch": 0.8,
-        "volume": 0.3
+        "name": "malum:block/waveform_diode/signal/banker_drop1",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/banker_drop2",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/banker_drop3",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/banker_drop4",
+        "volume": 0.25
       }
     ],
-    "subtitle": "malum.subtitle.wavebanker_releases"
+    "subtitle": "malum.subtitle.wavebanker_releases_charge"
   },
-  "wavebanker_stores": {
+  "wavebanker_stores_charge": {
     "sounds": [
       {
-        "name": "malum:block/spirit_diode/waveform_pulse",
-        "pitch": 1.2,
-        "volume": 0.3
+        "name": "malum:block/waveform_diode/signal/banker_store1",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/banker_store2",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/banker_store3",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/banker_store4",
+        "volume": 0.25
       }
     ],
-    "subtitle": "malum.subtitle.wavebanker_stores"
+    "subtitle": "malum.subtitle.wavebanker_stores_charge"
   },
   "wavebreaker_releases": {
     "sounds": [
       {
-        "name": "malum:block/spirit_diode/waveform_pulse",
-        "pitch": 0.8,
-        "volume": 0.3
+        "name": "malum:block/waveform_diode/signal/breaker_release1",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/breaker_release2",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/breaker_release3",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/breaker_release4",
+        "volume": 0.25
       }
     ],
     "subtitle": "malum.subtitle.wavebreaker_releases"
@@ -12597,39 +12535,178 @@
   "wavebreaker_stores": {
     "sounds": [
       {
-        "name": "malum:block/spirit_diode/waveform_pulse",
-        "pitch": 1.2,
-        "volume": 0.3
+        "name": "malum:block/waveform_diode/signal/breaker_store1",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/breaker_store2",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/breaker_store3",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/breaker_store4",
+        "volume": 0.25
       }
     ],
     "subtitle": "malum.subtitle.wavebreaker_stores"
   },
-  "wavecharger_charges": {
+  "wavecharger_drops_charge": {
     "sounds": [
       {
-        "name": "malum:block/spirit_diode/waveform_pulse",
-        "pitch": 1.2,
-        "volume": 0.3
+        "name": "malum:block/waveform_diode/signal/charger_drop1",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/charger_drop2",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/charger_drop3",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/charger_drop4",
+        "volume": 0.25
       }
     ],
-    "subtitle": "malum.subtitle.wavecharger_charges"
+    "subtitle": "malum.subtitle.wavecharger_drops_charge"
   },
-  "wavecharger_releases": {
+  "wavecharger_gains_charge": {
     "sounds": [
       {
-        "name": "malum:block/spirit_diode/waveform_pulse",
-        "pitch": 0.8,
-        "volume": 0.3
+        "name": "malum:block/waveform_diode/signal/charger_gain1",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/charger_gain2",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/charger_gain3",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/charger_gain4",
+        "volume": 0.25
       }
     ],
-    "subtitle": "malum.subtitle.wavecharger_releases"
+    "subtitle": "malum.subtitle.wavecharger_gains_charge"
+  },
+  "waveform_diode_break": {
+    "sounds": [
+      "malum:block/waveform_diode/break1",
+      "malum:block/waveform_diode/break2",
+      "malum:block/waveform_diode/break3",
+      "malum:block/waveform_diode/break4"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_break"
+  },
+  "waveform_diode_closed": {
+    "sounds": [
+      "malum:block_interaction/waveform_close1",
+      "malum:block_interaction/waveform_close2",
+      "malum:block_interaction/waveform_close3",
+      "malum:block_interaction/waveform_close4"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_closed"
+  },
+  "waveform_diode_fall": {
+    "sounds": [
+      "block/copper_bulb/step1",
+      "block/copper_bulb/step2",
+      "block/copper_bulb/step3",
+      "block/copper_bulb/step4",
+      "block/copper_bulb/step5",
+      "block/copper_bulb/step6"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_fall"
+  },
+  "waveform_diode_hit": {
+    "sounds": [
+      "block/copper_bulb/step1",
+      "block/copper_bulb/step2",
+      "block/copper_bulb/step3",
+      "block/copper_bulb/step4",
+      "block/copper_bulb/step5",
+      "block/copper_bulb/step6"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_hit"
+  },
+  "waveform_diode_opened": {
+    "sounds": [
+      "malum:block_interaction/waveform_open1",
+      "malum:block_interaction/waveform_open2",
+      "malum:block_interaction/waveform_open3",
+      "malum:block_interaction/waveform_open4"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_opened"
+  },
+  "waveform_diode_place": {
+    "sounds": [
+      "malum:block/waveform_diode/place1",
+      "malum:block/waveform_diode/place2",
+      "malum:block/waveform_diode/place3",
+      "malum:block/waveform_diode/place4"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_place"
+  },
+  "waveform_diode_step": {
+    "sounds": [
+      "block/copper_bulb/step1",
+      "block/copper_bulb/step2",
+      "block/copper_bulb/step3",
+      "block/copper_bulb/step4",
+      "block/copper_bulb/step5",
+      "block/copper_bulb/step6"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_step"
+  },
+  "waveform_diode_ticks": {
+    "sounds": [
+      "malum:block_interaction/waveform_tick1",
+      "malum:block_interaction/waveform_tick2",
+      "malum:block_interaction/waveform_tick3",
+      "malum:block_interaction/waveform_tick4",
+      "malum:block_interaction/waveform_tick5",
+      "malum:block_interaction/waveform_tick6",
+      "malum:block_interaction/waveform_tick7",
+      "malum:block_interaction/waveform_tick8"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_ticks"
+  },
+  "waveform_diode_ticks_ferociously": {
+    "sounds": [
+      "malum:block_interaction/waveform_long_tick1",
+      "malum:block_interaction/waveform_long_tick2",
+      "malum:block_interaction/waveform_long_tick3",
+      "malum:block_interaction/waveform_long_tick4",
+      "malum:block_interaction/waveform_long_tick5",
+      "malum:block_interaction/waveform_long_tick6",
+      "malum:block_interaction/waveform_long_tick7",
+      "malum:block_interaction/waveform_long_tick8"
+    ],
+    "subtitle": "malum.subtitle.waveform_diode_ticks_ferociously"
   },
   "wavemaker_pulses": {
     "sounds": [
       {
-        "name": "malum:block/spirit_diode/waveform_pulse",
-        "pitch": 1.4,
-        "volume": 0.2
+        "name": "malum:block/waveform_diode/signal/maker_pulse1",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/maker_pulse2",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/maker_pulse3",
+        "volume": 0.25
+      },
+      {
+        "name": "malum:block/waveform_diode/signal/maker_pulse4",
+        "volume": 0.25
       }
     ],
     "subtitle": "malum.subtitle.wavemaker_pulses"

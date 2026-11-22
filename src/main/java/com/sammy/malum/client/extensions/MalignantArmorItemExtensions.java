@@ -34,7 +34,7 @@ public class MalignantArmorItemExtensions extends LodestoneArmorClientItemExtens
                 float endingScale = noSkin ? 0.45f : 1f;
                 float offset = noSkin ? 0.25f : 0.2f;
                 for (int i = 0; i < scarfCount; i++) {
-                    var data = new ScarfRenderHandler.ScarfRenderData(scarfToken, ClientConfig.SCARF_LENGTH.getConfigValue())
+                    var data = new ScarfRenderHandler.ScarfRenderData(scarfToken, ClientConfig.CONFIG.scarfLength.getValue())
                             .setPredicate(() -> {
                                 ItemStack stack = entity.getItemBySlot(armorSlot);
                                 return !stack.isEmpty() && stack.is(itemStack.getItem());

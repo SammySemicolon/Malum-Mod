@@ -3,7 +3,6 @@ package com.sammy.malum.common.block.curiosities.artifice.waveform;
 import com.sammy.malum.common.block.curiosities.artifice.ArtificeTinkeringInfo;
 import com.sammy.malum.common.block.curiosities.artifice.ConfigurableArtificeBlockEntity;
 import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalType;
-import com.sammy.malum.common.payloads.waveform.SpiritDiodeVisualUpdatePayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -23,12 +22,6 @@ public class SpiritDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
 
     public int cachedInputSignal = -1;
     public int outputSignal;
-
-    //TODO: remove all this
-    public long visualStartTime;
-    public int visualTransitionDuration;
-    public int visualTransitionStart;
-    public int visualTransitionEnd;
 
     public SpiritDiodeBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -73,20 +66,5 @@ public class SpiritDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
 
     public int getOutputSignal() {
         return Mth.clamp(outputSignal, 0, 15);
-    }
-
-    public void updateVisuals(int outputSignal, int inputSignal, boolean isPowering) {
-        this.outputSignal = outputSignal;
-        this.cachedInputSignal = inputSignal;
-        this.visualStartTime = getLevel().getGameTime();
-        this.visualTransitionDuration = getAdjustedFrequency();
-        this.visualTransitionStart = isPowering ? 0 : 1;
-        this.visualTransitionEnd = 1 - visualTransitionStart;
-    }
-
-    public void updateAnimation(ServerLevel serverLevel, BlockPos pos, int inputSignal) {
-        int outputSignal = getOutputSignal();
-        PacketDistributor.sendToPlayersTrackingChunk(serverLevel,
-                new ChunkPos(pos), new SpiritDiodeVisualUpdatePayload(pos, outputSignal, inputSignal, outputSignal == 0));
     }
 }

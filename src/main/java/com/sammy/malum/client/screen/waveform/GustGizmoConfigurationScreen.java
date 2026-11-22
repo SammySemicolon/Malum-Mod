@@ -109,12 +109,12 @@ public class GustGizmoConfigurationScreen extends AbstractValueConfigurationScre
         for (int i = 0; i < 2; i++) {
             boolean isModified = i == 1;
             Component text = getModeText(isModified);
-            renderTextWidget(guiGraphics, text, dialLeft - BORDER_SIZE, dialTop + 13 * i, isModified == modified, partialTick);
+            renderTextWidget(guiGraphics, text, dialLeft - GRADIENT_PADDING, dialTop + 13 * i, isModified == modified, partialTick);
         }
 
-        renderBorderBackground(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
+        renderGradientBackground(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
         renderDial(guiGraphics, dialLeft, dialTop);
-        renderBorder(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
+        renderContainer(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
         var text = Component.literal(FORMAT.format(strength));
         renderText(guiGraphics, text, xDialCenter + 0.5f - font.width(text) / 2f, yDialCenter + 0.5f - font.lineHeight / 2f, true, partialTick);
     }

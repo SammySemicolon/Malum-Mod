@@ -56,7 +56,7 @@ public class SoulWardHandler {
         double cooldownRatio = 4;
 
         boolean isMagic = source.is(WaywardTags.DamageTypeTags.IS_MAGIC);
-        double absorptionRatio = (isMagic ? CommonConfig.SOUL_WARD_MAGIC : CommonConfig.SOUL_WARD_PHYSICAL).getConfigValue();
+        double absorptionRatio = (isMagic ? CommonConfig.CONFIG.soulWardMagicAbsorption : CommonConfig.CONFIG.soulWardPhysicalAbsorption).getValue();
 
         var propertiesEvent = new ModifySoulWardPropertiesEvent(wardedEntity, data, source, integrity, cooldownRatio, absorptionRatio);
         eventProcessor.run(IMalumEventResponderBody.class, (e, s) -> e.modifySoulWardPropertiesEvent(propertiesEvent, wardedEntity, s));

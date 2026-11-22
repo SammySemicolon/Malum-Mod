@@ -39,7 +39,7 @@ public class HiddenRecipeHandler {
 			ingredientManager.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, HIDDEN_ITEMS);
 			HIDDEN_ITEMS.clear();
 		}
-		if (!CommonConfig.HIDE_RECIPES.getConfigValue()) {
+		if (!CommonConfig.CONFIG.hideRecipes.getValue()) {
 			return;
 		}
 		if (!tagsToHide.isEmpty()) {

@@ -16,7 +16,7 @@ public class WaveBankerBlock extends WaveformDiodeBlock<WaveBankerBlockEntity> {
     public boolean processUpdate(Level level, BlockPos pos, BlockState state, WaveBankerBlockEntity diode, int cachedSignal, int liveSignal) {
         int previousSignal = diode.outputSignal;
         diode.outputSignal = cachedSignal;
-        var sound = previousSignal > diode.outputSignal ? MalumBlockSoundEvents.WAVEBANKER_RELEASE.get() : MalumBlockSoundEvents.WAVEBANKER_STORE.get();
+        var sound = previousSignal > diode.outputSignal ? MalumBlockSoundEvents.WAVEBANKER_DROP.get() : MalumBlockSoundEvents.WAVEBANKER_STORE.get();
         level.playSound(null, pos, sound, SoundSource.BLOCKS);
         updateState(level, pos, state, diode);
         return diode.outputSignal > 0 && liveSignal == 0;

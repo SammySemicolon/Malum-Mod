@@ -21,8 +21,6 @@ public class MalumPayloadTypes {
 
         MALUM_CHANNEL.playToClient(registrar, "void_rejection", VoidRejectionPayload.class, VoidRejectionPayload::new);
 
-        MALUM_CHANNEL.playToClient(registrar, "spirit_diode_update", SpiritDiodeVisualUpdatePayload.class, SpiritDiodeVisualUpdatePayload::new);
-
         MALUM_CHANNEL.playToServer(registrar, "spirit_diode_state_update", SpiritDiodeStateUpdatePayload.class, SpiritDiodeStateUpdatePayload::new);
         MALUM_CHANNEL.playToServer(registrar, "gust_gizmo_state_update", GustGizmoStateUpdatePayload.class, GustGizmoStateUpdatePayload::new);
 

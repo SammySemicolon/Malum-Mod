@@ -35,7 +35,7 @@ public class HiddenTagHandler {
 	}
 
 	public static void hideItems(Collection<ItemStack> items) {
-		if (!CommonConfig.HIDE_RECIPES.getConfigValue()) {
+		if (!CommonConfig.CONFIG.hideRecipes.getValue()) {
 			return;
 		}
 		items.removeIf(HiddenTagHandler::isHiddenItem);

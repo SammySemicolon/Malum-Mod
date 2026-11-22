@@ -17,14 +17,6 @@ public class WaveMakerBlockEntity extends SpiritDiodeBlockEntity {
     }
 
     @Override
-    public void updateAnimation(ServerLevel serverLevel, BlockPos pos, int inputSignal) {
-        if (getOutputSignal() == inputSignal) {
-            return;
-        }
-        super.updateAnimation(serverLevel, pos, inputSignal);
-    }
-
-    @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putBoolean("inverted", inverted);

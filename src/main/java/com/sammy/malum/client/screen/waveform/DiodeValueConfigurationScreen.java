@@ -1,18 +1,17 @@
 package com.sammy.malum.client.screen.waveform;
 
-import com.mojang.blaze3d.platform.*;
 import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalType;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.*;
 import com.sammy.malum.common.payloads.waveform.*;
-import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.*;
 import net.neoforged.neoforge.network.*;
-import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.registry.client.LodestoneShaders;
+import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 
-import java.lang.Math;
+import java.util.List;
 
 import static com.sammy.malum.MalumMod.malumPath;
 import static com.sammy.malum.client.screen.codex.helper.CodexRenderHelper.renderTexture;
@@ -20,58 +19,63 @@ import static net.minecraft.util.FastColor.ARGB32.color;
 
 public class DiodeValueConfigurationScreen extends AbstractValueConfigurationScreen {
 
-    private static final int DIAL_SIZE = 64;
+    private static final int DIAL_WIDTH = 96;
+    private static final int DIAL_HEIGHT = 48;
 
-    protected static final ResourceLocation DIAL_TEXTURE = malumPath("textures/gui/waveform_artifice/waveform_configuration_dial.png");
-    protected static final ResourceLocation DIAL_OVERLAY = malumPath("textures/gui/waveform_artifice/waveform_configuration_dial_overlay.png");
+
+    protected static final ResourceLocation REDSTONE_CONTROLLER = malumPath("textures/gui/waveform_artifice/redstone_controller.png");
+
+    protected static final ResourceLocation WIRES_TOP = malumPath("textures/gui/waveform_artifice/wires_top.png");
+    protected static final ResourceLocation WIRES_MIDDLE = malumPath("textures/gui/waveform_artifice/wires_middle.png");
+    protected static final ResourceLocation WIRES_BOTTOM = malumPath("textures/gui/waveform_artifice/wires_bottom.png");
 
     private final SpiritDiodeBlockEntity diode;
+
     private RedstoneTimeIntervalType timeInterval;
-    private float displayedAngle, displayedDelta;
-    private int oldAngle, angle;
+    private int frequency;
 
     public DiodeValueConfigurationScreen(SpiritDiodeBlockEntity diode) {
-        super(getTitleComponent(diode), 180+DIAL_SIZE, 60+DIAL_SIZE, DIAL_SIZE, DIAL_SIZE);
+        super(getTitleComponent(diode), 180+DIAL_WIDTH, 60+DIAL_HEIGHT, DIAL_WIDTH, DIAL_HEIGHT);
         this.diode = diode;
-        this.angle = diode.frequency;
         this.timeInterval = diode.type;
+        this.frequency = diode.frequency;
     }
 
     @Override
     protected void notifyServer(boolean isOpen) {
-        PacketDistributor.sendToServer(new SpiritDiodeStateUpdatePayload(diode.getBlockPos(), isOpen, new SpiritDiodeConfigurationInfo(timeInterval, angle)));
+        PacketDistributor.sendToServer(new SpiritDiodeStateUpdatePayload(diode.getBlockPos(), isOpen, new SpiritDiodeConfigurationInfo(timeInterval, frequency)));
     }
 
     @Override
     public void updateMousePosition(double mouseX, double mouseY) {
 //        double offsetX = xDialCenter - mouseX;
 //        double offsetY = yDialCenter - mouseY;
-        double distance = DIAL_SIZE * 0.45f;//Math.sqrt(offsetX * offsetX + offsetY * offsetY);
-        double rad = Math.toRadians(-angle + 180);
-        double newMouseX = xDialCenter + Math.sin(rad) * distance;
-        double newMouseY = yDialCenter + Math.cos(rad) * distance;
-        setCursor(newMouseX, newMouseY);
+//        double distance = DIAL_SIZE * 0.45f;//Math.sqrt(offsetX * offsetX + offsetY * offsetY);
+//        double rad = Math.toRadians(-angle + 180);
+//        double newMouseX = xDialCenter + Math.sin(rad) * distance;
+//        double newMouseY = yDialCenter + Math.cos(rad) * distance;
+//        setCursor(newMouseX, newMouseY);
     }
 
     @Override
     protected boolean hasChanged() {
-        if (oldAngle != angle) {
-            oldAngle = angle;
-            return true;
-        }
+//        if (oldAngle != angle) {
+//            oldAngle = angle;
+//            return true;
+//        }
         return false;
     }
 
     @Override
     public void mouseMoved(double mouseX, double mouseY) {
-        if (!disableMouse) {
-            if (isHovering(mouseX, mouseY, dialLeft, dialTop, DIAL_SIZE, DIAL_SIZE)) {
-                double offsetX = xDialCenter - mouseX;
-                double offsetY = yDialCenter - mouseY;
-                angle = clampAngle(Mth.ceil(Math.toDegrees(Math.atan2(offsetX, -offsetY))) + 180);
-            }
-        }
-        disableMouse = false;
+//        if (!disableMouse) {
+//            if (isHovering(mouseX, mouseY, dialLeft, dialTop, DIAL_SIZE, DIAL_SIZE)) {
+//                double offsetX = xDialCenter - mouseX;
+//                double offsetY = yDialCenter - mouseY;
+//                angle = clampAngle(Mth.ceil(Math.toDegrees(Math.atan2(offsetX, -offsetY))) + 180);
+//            }
+//        }
+//        disableMouse = false;
     }
 
     @Override
@@ -82,8 +86,8 @@ public class DiodeValueConfigurationScreen extends AbstractValueConfigurationScr
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        angle = clampAngle(angle + (scrollY > 0 ? 1 : -1));
-        updateMousePosition(mouseX, mouseY);
+//        angle = clampAngle(angle + (scrollY > 0 ? 1 : -1));
+//        updateMousePosition(mouseX, mouseY);
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
@@ -92,52 +96,75 @@ public class DiodeValueConfigurationScreen extends AbstractValueConfigurationScr
         super.render(guiGraphics, mouseX, mouseY, partialTick);
 
         for (int i = 0; i < 3; i++) {
-            Component guideText = Component.translatable("malum.waveform_artifice.guide." + i);
+            var guideText = Component.translatable("malum.waveform_artifice.guide." + i);
             int y = guiTop + screenHeight - 10 * (3 - i);
             guiGraphics.drawString(font, guideText, xCenter - font.width(guideText) / 2, y, 0xdddddd, false);
         }
 
-        renderBorderBackground(guiGraphics, dialLeft, dialTop, DIAL_SIZE, DIAL_SIZE);
-        renderDial(guiGraphics, dialLeft, dialTop);
-        for (int i = 0; i < 3; i++) {
-            var type = RedstoneTimeIntervalType.values()[i];
-            renderTextWidget(guiGraphics, type.getText(true), dialLeft - BORDER_SIZE, dialTop + 13 * i, type.equals(timeInterval), partialTick);
-        }
-        renderBorder(guiGraphics, dialLeft, dialTop, DIAL_SIZE, DIAL_SIZE);
-        var text = Component.literal("" + (angle));
-        renderText(guiGraphics, text, xDialCenter + 0.5f - font.width(text) / 2f, yDialCenter + 0.5f - font.lineHeight / 2f, true, partialTick);
+        renderGradientBackground(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
+//        renderDial(guiGraphics, dialLeft, dialTop);
+//        for (int i = 0; i < 3; i++) {
+//            var type = RedstoneTimeIntervalType.values()[i];
+//            renderTextWidget(guiGraphics, type.getText(true), dialLeft - GRADIENT_PADDING, dialTop + 13 * i, type.equals(timeInterval), partialTick);
+//        }
+
+        renderContainer(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
+        renderRedstoneControls(guiGraphics, dialLeft-19, dialTop+4);
+
+//        var text = Component.literal("" + (angle));
+//        renderText(guiGraphics, text, xDialCenter + 0.5f - font.width(text) / 2f, yDialCenter + 0.5f - font.lineHeight / 2f, true, partialTick);
     }
 
     @Override
     public void tick() {
-        displayedAngle = Mth.rotLerp(0.2f, displayedAngle, angle);
-        displayedDelta = Mth.lerp(0.1f, displayedDelta, angle);
+//        displayedAngle = Mth.rotLerp(0.2f, displayedAngle, angle);
+//        displayedDelta = Mth.lerp(0.1f, displayedDelta, angle);
         super.tick();
     }
 
-    public void renderDial(GuiGraphics graphics, int x, int y) {
-        renderDial(graphics, DIAL_TEXTURE, x, y);
-        int angle = Mth.floor(displayedAngle);
-        float delta = displayedDelta / 360f;
-        float range = Easing.SINE_IN_OUT.lerp(delta, 40f, 90f);
-        float alpha = Easing.EXPO_IN_OUT.lerp(delta, 0.25f, 1f);
-        renderDialOverlay(graphics, DIAL_TEXTURE, x, y, angle, range, alpha);
+    public void renderRedstoneControls(GuiGraphics graphics, int x, int y) {
+        var builder = VFXBuilders.createScreen();
+        var wireTexture = switch (timeInterval) {
+            case REDSTONE_TICK: yield WIRES_TOP;
+            case SECOND: yield WIRES_MIDDLE;
+            case MINUTE: yield WIRES_BOTTOM;
+        };
+
+        builder.setTexture(CONTROLLER).setPositionWithWidth(x, y, 19, 11).blit(graphics);
+        builder.setTexture(wireTexture).setPositionWithWidth(x+1, y+11, 12, 20).blit(graphics);
+
+        for (int i = 0; i < 3; i++) {
+            boolean isSelected = timeInterval.ordinal() == i;
+            int buttonX = x + 10;
+            int buttonY = y + 11 + i * 7;
+            var texture = isSelected ? BUTTON_ACTIVE : BUTTON;
+            builder.setTexture(texture).setPositionWithWidth(buttonX, buttonY, 9, 7).blit(graphics);
+        }
     }
 
-    public int clampAngle(int angle) {
-        int newAngle = angle;
-        if (InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), 340) || InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), 344)) {
-            if (oldAngle > angle) {
-                newAngle = Mth.floor((angle / 10f)) * 10;
-            } else {
-                newAngle = Mth.ceil((angle / 10f)) * 10;
-            }
-        }
-        if (newAngle > 360) {
-            newAngle -= 360;
-        } else if (newAngle < 1) {
-            newAngle += 360;
-        }
-        return newAngle;
-    }
+//    public void renderDial(GuiGraphics graphics, int x, int y) {
+//        renderDial(graphics, DIAL_TEXTURE, x, y);
+//        int angle = Mth.floor(displayedAngle);
+//        float delta = displayedDelta / 360f;
+//        float range = Easing.SINE_IN_OUT.lerp(delta, 40f, 90f);
+//        float alpha = Easing.EXPO_IN_OUT.lerp(delta, 0.25f, 1f);
+//        renderDialOverlay(graphics, DIAL_TEXTURE, x, y, angle, range, alpha);
+//    }
+//
+//    public int clampAngle(int angle) {
+//        int newAngle = angle;
+//        if (InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), 340) || InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), 344)) {
+//            if (oldAngle > angle) {
+//                newAngle = Mth.floor((angle / 10f)) * 10;
+//            } else {
+//                newAngle = Mth.ceil((angle / 10f)) * 10;
+//            }
+//        }
+//        if (newAngle > 360) {
+//            newAngle -= 360;
+//        } else if (newAngle < 1) {
+//            newAngle += 360;
+//        }
+//        return newAngle;
+//    }
 }
