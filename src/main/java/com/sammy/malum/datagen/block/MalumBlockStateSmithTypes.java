@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.neoforged.neoforge.client.model.generators.*;
 import team.lodestar.lodestone.modules.datagen.DatagenSystemCommons;
 import team.lodestar.lodestone.modules.datagen.ItemModelSmithTypes;
+import team.lodestar.lodestone.modules.datagen.providers.block.LodestoneBlockModelProvider;
 import team.lodestar.lodestone.modules.datagen.providers.block.LodestoneBlockStateSystem;
 import team.lodestar.lodestone.modules.datagen.smith.blockstate.BlockStateSmith;
 
@@ -250,17 +251,42 @@ public class MalumBlockStateSmithTypes {
         });
     });
 
-    public static BlockStateSmith<WaveformDiodeBlock> SPIRIT_DIODE = new BlockStateSmith<>(WaveformDiodeBlock.class, ItemModelSmithTypes.BLOCK_MODEL_ITEM, (block, provider) -> {
+    public static BlockStateSmith<WaveformDiodeBlock> WAVEFORM_DIODE = new BlockStateSmith<>(WaveformDiodeBlock.class, ItemModelSmithTypes.BLOCK_MODEL_ITEM, (block, provider) -> {
         var name = provider.getBlockName(block);
         var diode = malumPath("block/" + name);
         var diodeOpen = malumPath("block/" + name + "_open");
+        var diodePowered = malumPath("block/" + name + "_powered");
+        var diodePowering = malumPath("block/" + name + "_powering");
+        var diodePoweredAndPowering = malumPath("block/" + name + "_powered_and_powering");
 
-        var model = provider.models().getExistingFile(diode);
-        var openModel = provider.models().getExistingFile(diode);
+        var models = provider.models();
+        ModelFile model = models.getExistingFile(diode);
+        var openModel = models.getUncheckedFile(diodeOpen);
+        var poweredModel = models.getUncheckedFile(diodePowered);
+        var poweringModel = models.getUncheckedFile(diodePowering);
+        var poweredAndPoweringModel = models.getUncheckedFile(diodePoweredAndPowering);
+
         provider.getVariantBuilder(block).forAllStates(s -> {
             var direction = s.getValue(WaveformDiodeBlock.FACING);
             int rotation = ((int) direction.toYRot()) % 360;
-            return ConfiguredModel.builder().modelFile(s.getValue(WaveformDiodeBlock.OPEN) ? openModel : model).rotationY(rotation).build();
+            var appliedModel = model;
+            if (s.getValue(WaveformDiodeBlock.OPEN)) {
+                appliedModel = openModel;
+            }
+            else {
+                var isPowered = s.getValue(WaveformDiodeBlock.POWERED);
+                var isPowering = s.getValue(WaveformDiodeBlock.POWERING);
+                if (isPowered && isPowering) {
+                    appliedModel = poweredAndPoweringModel;
+                }
+                else if (isPowered) {
+                    appliedModel = poweredModel;
+                }
+                else if (isPowering) {
+                    appliedModel = poweringModel;
+                }
+            }
+            return ConfiguredModel.builder().modelFile(appliedModel).rotationY(rotation).build();
         });
     });
 

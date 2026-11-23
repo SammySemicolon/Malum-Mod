@@ -1,6 +1,6 @@
 {
   "vertex": "lodestone:screen/screen_generic",
-  "fragment": "malum:book/object_outline",
+  "fragment": "malum:object_outline",
   "samplers": [
     { "name": "Sampler0" }
   ],

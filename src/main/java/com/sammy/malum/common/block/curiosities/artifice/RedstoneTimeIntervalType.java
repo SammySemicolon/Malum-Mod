@@ -1,6 +1,6 @@
 package com.sammy.malum.common.block.curiosities.artifice;
 
-import com.sammy.malum.common.block.curiosities.artifice.waveform.SpiritDiodeBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.waveform.WaveformDiodeBlockEntity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
 
@@ -25,8 +25,12 @@ public enum RedstoneTimeIntervalType implements StringRepresentable {
         return toString().toLowerCase(Locale.ROOT);
     }
 
-    public Component getText(SpiritDiodeBlockEntity blockEntity) {
-        return getText(blockEntity.frequency > 1);
+    public Component getText(WaveformDiodeBlockEntity blockEntity) {
+        return getText(blockEntity.frequency);
+    }
+
+    public Component getText(int frequency) {
+        return getText(frequency > 1);
     }
 
     public Component getText(boolean plural) {

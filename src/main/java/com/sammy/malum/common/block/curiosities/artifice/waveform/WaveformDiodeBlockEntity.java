@@ -6,24 +6,21 @@ import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalTyp
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.*;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
 
 import static net.minecraft.network.chat.Component.translatable;
 
-public class SpiritDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
+public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
 
     public RedstoneTimeIntervalType type = RedstoneTimeIntervalType.REDSTONE_TICK;
     public int frequency = 20;
 
-    public int cachedInputSignal = -1;
+    public int acceptedSignal = -1;
     public int outputSignal;
 
-    public SpiritDiodeBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public WaveformDiodeBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
@@ -38,8 +35,8 @@ public class SpiritDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
         type = RedstoneTimeIntervalType.valueOf(pTag.getString("type"));
         frequency = pTag.getInt("frequency");
 
-        cachedInputSignal = pTag.getInt("cachedInputSignal");
-        outputSignal = pTag.getInt("outputSignal");
+        acceptedSignal = pTag.getInt("accepted_signal");
+        outputSignal = pTag.getInt("output_signal");
     }
 
     @Override
@@ -48,8 +45,8 @@ public class SpiritDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
         tag.putString("type", type.name());
         tag.putInt("frequency", frequency);
 
-        tag.putInt("cachedInputSignal", cachedInputSignal);
-        tag.putInt("outputSignal", outputSignal);
+        tag.putInt("proposed_signal", acceptedSignal);
+        tag.putInt("output_signal", outputSignal);
     }
 
     @Override
@@ -62,6 +59,14 @@ public class SpiritDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
 
     public int getAdjustedFrequency() {
         return frequency * type.timeScale;
+    }
+
+    public int getAcceptedSignal() {
+        return Mth.clamp(acceptedSignal, 0, 15);
+    }
+
+    public boolean hasAcceptedSignal() {
+        return acceptedSignal >= 0;
     }
 
     public int getOutputSignal() {

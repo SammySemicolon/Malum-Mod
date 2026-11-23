@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class WaveMakerBlock extends WaveformDiodeBlock<WaveMakerBlockEntity> {
+
     public WaveMakerBlock(Properties properties) {
         super(properties);
     }
@@ -22,12 +23,12 @@ public class WaveMakerBlock extends WaveformDiodeBlock<WaveMakerBlockEntity> {
     }
 
     @Override
-    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, WaveMakerBlockEntity diode, int cachedSignal, int liveSignal) {
-        return diode.inverted ? 8 : super.redstoneTicksUntilUpdate(level, pos, state, diode, cachedSignal, liveSignal);
+    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, WaveMakerBlockEntity diode, int liveSignal) {
+        return diode.inverted ? 4 : super.redstoneTicksUntilUpdate(level, pos, state, diode, liveSignal);
     }
 
     @Override
-    public boolean processUpdate(Level level, BlockPos pos, BlockState state, WaveMakerBlockEntity diode, int cachedSignal, int liveSignal) {
+    public boolean handleOutputSignal(Level level, BlockPos pos, BlockState state, WaveMakerBlockEntity diode, int liveSignal) {
         diode.outputSignal = liveSignal;
 
         if (!diode.inverted) {
@@ -35,7 +36,6 @@ public class WaveMakerBlock extends WaveformDiodeBlock<WaveMakerBlockEntity> {
         }
         diode.inverted = !diode.inverted;
 
-        updateState(level, pos, state, diode);
         return true;
     }
 
@@ -45,7 +45,7 @@ public class WaveMakerBlock extends WaveformDiodeBlock<WaveMakerBlockEntity> {
     }
 
     @Override
-    public boolean shouldUpdateWhenNeighborChanged(Level level, BlockPos pos, BlockState state, WaveMakerBlockEntity diode, int liveSignal) {
+    public boolean acceptInputSignal(Level level, BlockPos pos, BlockState state, WaveMakerBlockEntity diode, int liveSignal) {
         return false;
     }
 }

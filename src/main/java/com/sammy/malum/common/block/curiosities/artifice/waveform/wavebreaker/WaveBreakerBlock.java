@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 
 public class WaveBreakerBlock extends WaveformDiodeBlock<WaveBreakerBlockEntity> {
 
@@ -14,33 +15,32 @@ public class WaveBreakerBlock extends WaveformDiodeBlock<WaveBreakerBlockEntity>
     }
 
     @Override
-    public boolean processUpdate(Level level, BlockPos pos, BlockState state, WaveBreakerBlockEntity diode, int cachedSignal, int liveSignal) {
-        if (diode.outputSignal == diode.pendingSignal) {
-            if (cachedSignal != diode.pendingSignal) {
-                diode.pendingSignal = cachedSignal;
-                return true;
-            }
-
-            return false;
+    public boolean handleOutputSignal(Level level, BlockPos pos, BlockState state, WaveBreakerBlockEntity diode, int liveSignal) {
+        if (diode.acceptedSignal != 0 && diode.pendingSignal == 0) {
+            diode.pendingSignal = diode.acceptedSignal;
+            SoundPlayer.create(MalumBlockSoundEvents.WAVEBREAKER_STORE).play(level, pos, SoundSource.BLOCKS);
+            return true;
         }
-        diode.outputSignal = diode.pendingSignal;
-
-        var sound = diode.pendingSignal == 0 ? MalumBlockSoundEvents.WAVEBREAKER_RELEASE.get() : MalumBlockSoundEvents.WAVEBREAKER_STORE.get();
-        level.playSound(null, pos, sound, SoundSource.BLOCKS);
-        updateState(level, pos, state, diode);
-        return cachedSignal != diode.outputSignal;
+        if (diode.outputSignal != diode.pendingSignal) {
+            diode.outputSignal = diode.pendingSignal;
+            if (diode.outputSignal > 0) {
+                SoundPlayer.create(MalumBlockSoundEvents.WAVEBREAKER_RELEASE).play(level, pos, SoundSource.BLOCKS);
+            }
+        }
+        diode.pendingSignal = diode.acceptedSignal;
+        return liveSignal != diode.outputSignal;
     }
 
     @Override
-    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, WaveBreakerBlockEntity diode, int cachedSignal, int liveSignal) {
-        if (liveSignal == 0) {
+    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, WaveBreakerBlockEntity diode, int liveSignal) {
+        if (diode.pendingSignal == diode.outputSignal || diode.pendingSignal == 0) {
             return 4;
         }
-        return super.redstoneTicksUntilUpdate(level, pos, state, diode, cachedSignal, liveSignal);
+        return super.redstoneTicksUntilUpdate(level, pos, state, diode, liveSignal);
     }
 
     @Override
-    public boolean shouldUpdateWhenNeighborChanged(Level level, BlockPos pos, BlockState state, WaveBreakerBlockEntity diode, int liveSignal) {
-		return liveSignal != diode.pendingSignal;
-	}
+    public boolean acceptInputSignal(Level level, BlockPos pos, BlockState state, WaveBreakerBlockEntity diode, int liveSignal) {
+        return diode.pendingSignal == diode.outputSignal;
+    }
 }

@@ -1,10 +1,8 @@
 package com.sammy.malum.client.renderer.block.redstone;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.sammy.malum.common.block.curiosities.artifice.waveform.WaveformDiodeBlock;
-import com.sammy.malum.common.block.curiosities.artifice.waveform.SpiritDiodeBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.waveform.WaveformDiodeBlockEntity;
 import com.sammy.malum.core.systems.item.HeldItemTracker;
-import com.sammy.malum.registry.client.MalumRenderTypeTokens;
 import com.sammy.malum.registry.common.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -13,28 +11,19 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
 import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.modules.core.easing.Easing;
-import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
-import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 
-import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 import team.lodestar.lodestone.systems.rendering.wrapper.LodestoneBufferWrapper;
 
-import java.awt.*;
 
-
-public abstract class SpiritDiodeRenderer<T extends SpiritDiodeBlockEntity> implements BlockEntityRenderer<T> {
+public abstract class SpiritDiodeRenderer<T extends WaveformDiodeBlockEntity> implements BlockEntityRenderer<T> {
 
     private static final MultiBufferSource TEXT = new LodestoneBufferWrapper(LodestoneRenderTypes.ADDITIVE_TEXT, LodestoneRenderingSystem.DEFERRED_RENDER.getTarget());
 

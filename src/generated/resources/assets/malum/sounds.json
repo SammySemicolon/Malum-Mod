@@ -12473,19 +12473,19 @@
     "sounds": [
       {
         "name": "malum:block/waveform_diode/signal/banker_drop1",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/banker_drop2",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/banker_drop3",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/banker_drop4",
-        "volume": 0.25
+        "volume": 0.4
       }
     ],
     "subtitle": "malum.subtitle.wavebanker_releases_charge"
@@ -12494,19 +12494,19 @@
     "sounds": [
       {
         "name": "malum:block/waveform_diode/signal/banker_store1",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/banker_store2",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/banker_store3",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/banker_store4",
-        "volume": 0.25
+        "volume": 0.4
       }
     ],
     "subtitle": "malum.subtitle.wavebanker_stores_charge"
@@ -12515,19 +12515,19 @@
     "sounds": [
       {
         "name": "malum:block/waveform_diode/signal/breaker_release1",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/breaker_release2",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/breaker_release3",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/breaker_release4",
-        "volume": 0.25
+        "volume": 0.4
       }
     ],
     "subtitle": "malum.subtitle.wavebreaker_releases"
@@ -12536,19 +12536,19 @@
     "sounds": [
       {
         "name": "malum:block/waveform_diode/signal/breaker_store1",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/breaker_store2",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/breaker_store3",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/breaker_store4",
-        "volume": 0.25
+        "volume": 0.4
       }
     ],
     "subtitle": "malum.subtitle.wavebreaker_stores"
@@ -12557,19 +12557,19 @@
     "sounds": [
       {
         "name": "malum:block/waveform_diode/signal/charger_drop1",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/charger_drop2",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/charger_drop3",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/charger_drop4",
-        "volume": 0.25
+        "volume": 0.4
       }
     ],
     "subtitle": "malum.subtitle.wavecharger_drops_charge"
@@ -12578,19 +12578,19 @@
     "sounds": [
       {
         "name": "malum:block/waveform_diode/signal/charger_gain1",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/charger_gain2",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/charger_gain3",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/charger_gain4",
-        "volume": 0.25
+        "volume": 0.4
       }
     ],
     "subtitle": "malum.subtitle.wavecharger_gains_charge"
@@ -12694,19 +12694,19 @@
     "sounds": [
       {
         "name": "malum:block/waveform_diode/signal/maker_pulse1",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/maker_pulse2",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/maker_pulse3",
-        "volume": 0.25
+        "volume": 0.4
       },
       {
         "name": "malum:block/waveform_diode/signal/maker_pulse4",
-        "volume": 0.25
+        "volume": 0.4
       }
     ],
     "subtitle": "malum.subtitle.wavemaker_pulses"

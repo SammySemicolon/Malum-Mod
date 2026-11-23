@@ -13,25 +13,24 @@ public class WaveBankerBlock extends WaveformDiodeBlock<WaveBankerBlockEntity> {
     }
 
     @Override
-    public boolean processUpdate(Level level, BlockPos pos, BlockState state, WaveBankerBlockEntity diode, int cachedSignal, int liveSignal) {
+    public boolean handleOutputSignal(Level level, BlockPos pos, BlockState state, WaveBankerBlockEntity diode, int liveSignal) {
         int previousSignal = diode.outputSignal;
-        diode.outputSignal = cachedSignal;
-        var sound = previousSignal > diode.outputSignal ? MalumBlockSoundEvents.WAVEBANKER_DROP.get() : MalumBlockSoundEvents.WAVEBANKER_STORE.get();
-        level.playSound(null, pos, sound, SoundSource.BLOCKS);
-        updateState(level, pos, state, diode);
+        diode.outputSignal = diode.acceptedSignal;
+        var sound = previousSignal > diode.outputSignal ? MalumBlockSoundEvents.WAVEBANKER_DROP : MalumBlockSoundEvents.WAVEBANKER_STORE;
+        level.playSound(null, pos, sound.get(), SoundSource.BLOCKS);
         return diode.outputSignal > 0 && liveSignal == 0;
     }
 
     @Override
-    public boolean shouldUpdateWhenNeighborChanged(Level level, BlockPos pos, BlockState state, WaveBankerBlockEntity diode, int liveSignal) {
+    public boolean acceptInputSignal(Level level, BlockPos pos, BlockState state, WaveBankerBlockEntity diode, int liveSignal) {
         return liveSignal != diode.outputSignal;
     }
 
     @Override
-    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, WaveBankerBlockEntity diode, int cachedSignal, int liveSignal) {
+    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, WaveBankerBlockEntity diode, int liveSignal) {
         if (liveSignal >= diode.outputSignal) {
             return 4;
         }
-        return super.redstoneTicksUntilUpdate(level, pos, state, diode, cachedSignal, liveSignal);
+        return super.redstoneTicksUntilUpdate(level, pos, state, diode, liveSignal);
     }
 }

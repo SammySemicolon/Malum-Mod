@@ -11,6 +11,7 @@ import com.sammy.malum.registry.common.sound.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.resources.*;
+import net.minecraft.util.Mth;
 import org.joml.*;
 import org.lwjgl.opengl.*;
 import team.lodestar.lodestone.registry.client.*;
@@ -177,22 +178,32 @@ public class SubspaceEntryObject extends ProgressionEntryObject {
 
     public static void renderSubspace(GuiGraphics graphics, int x, int y, int size, float delta) {
         ExtendedShaderInstance shaderInstance = LodestoneShaders.MANUAL_NINE_SLICE.getShaderInstance();
-        shaderInstance.safeGetUniform("YFrequency").set(10f);
-        shaderInstance.safeGetUniform("XFrequency").set(10f);
-        shaderInstance.safeGetUniform("Speed").set(400f);
-        shaderInstance.safeGetUniform("Intensity").set(100f);
-        shaderInstance.safeGetUniform("UVCoordinates").set(new Vector4f(-1f, 2f, -1f, 2f));
-        shaderInstance.safeGetUniform("Size").set(3f,3f);
+//        shaderInstance.safeGetUniform("YFrequency").set(10f);
+//        shaderInstance.safeGetUniform("XFrequency").set(10f);
+//        shaderInstance.safeGetUniform("Speed").set(400f);
+//        shaderInstance.safeGetUniform("Intensity").set(100f);
+//        shaderInstance.safeGetUniform("UVCoordinates").set(new Vector4f(-1f, 2f, -1f, 2f));
+
+        float alpha = Easing.SINE_OUT.ease(delta);
+        float value = Mth.floor(size / 48f);
+
+
+        shaderInstance.safeGetUniform("Size").set(value,value);
 
         ScreenVFXBuilder builder = VFXBuilders.createScreen()
                 .setShader(shaderInstance)
                 .setTexture(SUBSPACE_TEXTURE)
                 .setPositionWithWidth(x, y, size, size)
-                .setAlpha(delta);
+                .setAlpha(alpha);
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
+        if (delta < 0.95f) {
+            float darken = delta / 0.95f;
+            float v = darken * darken;
+            builder.setColor(v, v, v);
+        }
         builder.blit(graphics);
 
         shaderInstance.applyUniformDefaults();

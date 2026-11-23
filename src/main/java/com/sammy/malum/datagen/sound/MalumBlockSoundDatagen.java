@@ -158,21 +158,21 @@ public class MalumBlockSoundDatagen extends MalumSoundDatagenWrapper {
         //Spirit Diodes
         add(MalumBlockSoundEvents.WAVEFORM_DIODE, "block/waveform_diode", b -> b.setStepHitFallSoundPaths("minecraft:block/copper_bulb"));
 
-        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_OPEN, s -> s.with(sounds("block_interaction/waveform_open", 4)));
-        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_CLOSE, s -> s.with(sounds("block_interaction/waveform_close", 4)));
-        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_DRAG, s -> s.with(sounds("block_interaction/waveform_tick", 8)));
-        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_CLICK, s -> s.with(sounds("block_interaction/waveform_long_tick", 8)));
+        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_OPEN, s -> s.with(allSounds("block_interaction/waveform_open")));
+        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_CLOSE, s -> s.with(allSounds("block_interaction/waveform_close")));
+        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_DRAG, s -> s.with(allSounds("block_interaction/waveform_tick")));
+        add(MalumBlockSoundEvents.WAVEFORM_CONFIG_CLICK, s -> s.with(allSounds("block_interaction/waveform_long_tick")));
 
-        add(MalumBlockSoundEvents.WAVECHARGER_GAIN, s -> s.with(allSounds("block/waveform_diode/signal/charger_gain", se -> se.volume(0.25f))));
-        add(MalumBlockSoundEvents.WAVECHARGER_DROP, s -> s.with(allSounds("block/waveform_diode/signal/charger_drop", se -> se.volume(0.25f))));
+        add(MalumBlockSoundEvents.WAVECHARGER_GAIN, s -> s.with(allSounds("block/waveform_diode/signal/charger_gain", se -> se.volume(0.4f))));
+        add(MalumBlockSoundEvents.WAVECHARGER_DROP, s -> s.with(allSounds("block/waveform_diode/signal/charger_drop", se -> se.volume(0.4f))));
 
-        add(MalumBlockSoundEvents.WAVEBANKER_STORE, s -> s.with(allSounds("block/waveform_diode/signal/banker_store", se -> se.volume(0.25f))));
-        add(MalumBlockSoundEvents.WAVEBANKER_DROP, s -> s.with(allSounds("block/waveform_diode/signal/banker_drop", se -> se.volume(0.25f))));
+        add(MalumBlockSoundEvents.WAVEBANKER_STORE, s -> s.with(allSounds("block/waveform_diode/signal/banker_store", se -> se.volume(0.4f))));
+        add(MalumBlockSoundEvents.WAVEBANKER_DROP, s -> s.with(allSounds("block/waveform_diode/signal/banker_drop", se -> se.volume(0.4f))));
 
-        add(MalumBlockSoundEvents.WAVEBREAKER_STORE, s -> s.with(allSounds("block/waveform_diode/signal/breaker_store", se -> se.volume(0.25f))));
-        add(MalumBlockSoundEvents.WAVEBREAKER_RELEASE, s -> s.with(allSounds("block/waveform_diode/signal/breaker_release", se -> se.volume(0.25f))));
+        add(MalumBlockSoundEvents.WAVEBREAKER_STORE, s -> s.with(allSounds("block/waveform_diode/signal/breaker_store", se -> se.volume(0.4f))));
+        add(MalumBlockSoundEvents.WAVEBREAKER_RELEASE, s -> s.with(allSounds("block/waveform_diode/signal/breaker_release", se -> se.volume(0.4f))));
 
-        add(MalumBlockSoundEvents.WAVEMAKER_PULSE, s -> s.with(allSounds("block/waveform_diode/signal/maker_pulse", se -> se.volume(0.25f))));
+        add(MalumBlockSoundEvents.WAVEMAKER_PULSE, s -> s.with(allSounds("block/waveform_diode/signal/maker_pulse", se -> se.volume(0.4f))));
 
         //Decoration
         add(MalumBlockSoundEvents.ETHER, "block/ether", b -> b.setStepHitFallSoundNames("cloth").setStepHitFallSoundPaths("minecraft:step"));

@@ -132,7 +132,7 @@ public class CodexOutlineRenderer {
         var request = VFXBuilderTextureRenderRequest.create(output)
                 .setDrawnTexture(sourceTexture)
                 .setUniforms(uniforms)
-                .setShader(MalumShaders.OUTLINED_HUD_ELEMENT);
+                .setShader(MalumShaders.OBJECT_OUTLINE);
 
 
         var dynamicTexture = DynamicTextureRenderer.create(request)

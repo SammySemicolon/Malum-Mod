@@ -14,11 +14,13 @@ public class MalumShaders {
     public static ShaderRegister SHADERS = new ShaderRegister(MalumMod.MALUM);
 
     public static ShaderHolder PALETTE_SWAP = SHADERS.register("palette/palette_swap", DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
+    public static ShaderHolder OBJECT_OUTLINE = SHADERS.register("object_outline", DefaultVertexFormat.POSITION_TEX);
 
     //BOOK
     public static ShaderHolder PROGRESSION_SCREEN = SHADERS.register("book/progression_screen", DefaultVertexFormat.POSITION_TEX);
-    public static ShaderHolder OUTLINED_HUD_ELEMENT = SHADERS.register("book/object_outline", DefaultVertexFormat.POSITION_TEX);
 
+    //WAVEFORM
+    public static ShaderHolder REDSTONE_OSCILLATION = SHADERS.register("waveform/redstone_oscillation", DefaultVertexFormat.POSITION_TEX_COLOR);
 
     //HUD
     public static ShaderHolder DISSOLVING_HUD_ELEMENT = SHADERS.register("dissolving_hud_element", DefaultVertexFormat.POSITION_TEX_COLOR);
