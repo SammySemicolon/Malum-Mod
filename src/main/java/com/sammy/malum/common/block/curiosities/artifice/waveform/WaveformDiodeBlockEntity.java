@@ -6,6 +6,7 @@ import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalTyp
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.util.*;
 import net.minecraft.world.level.block.state.BlockState;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
@@ -17,7 +18,10 @@ public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
     public RedstoneTimeIntervalType type = RedstoneTimeIntervalType.REDSTONE_TICK;
     public int frequency = 20;
 
-    public int acceptedSignal = -1;
+    protected ScheduledRedstoneValue scheduledInput;
+    protected ScheduledRedstoneValue scheduledOutput;
+
+    public int inputSignal;
     public int outputSignal;
 
     public WaveformDiodeBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -30,13 +34,15 @@ public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
-        super.loadAdditional(pTag, pRegistries);
-        type = RedstoneTimeIntervalType.valueOf(pTag.getString("type"));
-        frequency = pTag.getInt("frequency");
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider pRegistries) {
+        super.loadAdditional(tag, pRegistries);
+        type = RedstoneTimeIntervalType.valueOf(tag.getString("type"));
+        frequency = tag.getInt("frequency");
 
-        acceptedSignal = pTag.getInt("accepted_signal");
-        outputSignal = pTag.getInt("output_signal");
+        scheduledInput = ScheduledRedstoneValue.CODEC.parse(NbtOps.INSTANCE, tag.get("scheduled_input")).result().orElse(null);
+        scheduledOutput = ScheduledRedstoneValue.CODEC.parse(NbtOps.INSTANCE, tag.get("scheduled_output")).result().orElse(null);
+        inputSignal = tag.getInt("input_signal");
+        outputSignal = tag.getInt("output_signal");
     }
 
     @Override
@@ -45,7 +51,14 @@ public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
         tag.putString("type", type.name());
         tag.putInt("frequency", frequency);
 
-        tag.putInt("proposed_signal", acceptedSignal);
+
+        if (scheduledInput != null) {
+            ScheduledRedstoneValue.CODEC.encodeStart(NbtOps.INSTANCE, scheduledInput).result().ifPresent(nbt -> tag.put("scheduled_input", nbt));
+        }
+        if (scheduledOutput != null) {
+            ScheduledRedstoneValue.CODEC.encodeStart(NbtOps.INSTANCE, scheduledOutput).result().ifPresent(nbt -> tag.put("scheduled_output", nbt));
+        }
+        tag.putInt("input_signal", inputSignal);
         tag.putInt("output_signal", outputSignal);
     }
 
@@ -57,19 +70,47 @@ public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
         }
     }
 
+    public void scheduleInputChange(int signalStrength) {
+        assert level != null;
+        this.scheduledInput = new ScheduledRedstoneValue(signalStrength);
+        scheduleBlockTick(1);
+    }
+
+    public void scheduleOutputChange(int signalStrength) {
+        scheduleOutputChange(signalStrength, 1);
+    }
+
+    public void scheduleOutputChange(int signalStrength, int delay) {
+        assert level != null;
+        this.scheduledOutput = new ScheduledRedstoneValue(signalStrength);
+        scheduleBlockTick(delay);
+    }
+
+    public ScheduledRedstoneValue getScheduledInput() {
+        return scheduledInput;
+    }
+
+    public ScheduledRedstoneValue getScheduledOutput() {
+        return scheduledOutput;
+    }
+
     public int getAdjustedFrequency() {
         return frequency * type.timeScale;
     }
 
-    public int getAcceptedSignal() {
-        return Mth.clamp(acceptedSignal, 0, 15);
-    }
-
-    public boolean hasAcceptedSignal() {
-        return acceptedSignal >= 0;
+    public int getInputSignal() {
+        return Mth.clamp(inputSignal, 0, 15);
     }
 
     public int getOutputSignal() {
         return Mth.clamp(outputSignal, 0, 15);
+    }
+
+    //TODO: Move to LodestoneBlockEntity
+    protected void scheduleBlockTick(int delay) {
+        var pos = getBlockPos();
+        var block = getBlockState().getBlock();
+        assert level != null;
+        level.scheduleTick(pos, block, delay);
     }
 }

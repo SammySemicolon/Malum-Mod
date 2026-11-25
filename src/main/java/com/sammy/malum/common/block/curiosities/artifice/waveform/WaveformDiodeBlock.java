@@ -49,19 +49,11 @@ public abstract class WaveformDiodeBlock<T extends WaveformDiodeBlockEntity> ext
         return SHAPE;
     }
 
-    /**
-     * Should update blockstates.
-     * Return true if further updates are required.
-     */
-    public abstract boolean handleOutputSignal(Level level, BlockPos pos, BlockState state, T diode, int liveSignal);
+    public abstract void processInputSignal(Level level, BlockPos pos, BlockState state, T diode, ScheduledRedstoneValue input);
 
-    /**
-     * Should not update blockstates or Block Entity data.
-     * Return true if the blockstate or signal output needs to change.
-     */
-    public abstract boolean acceptInputSignal(Level level, BlockPos pos, BlockState state, T diode, int liveSignal);
+    public abstract void processOutputSignal(Level level, BlockPos pos, BlockState state, T diode, ScheduledRedstoneValue output, int liveInput);
 
-    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, T diode, int liveSignal) {
+    public int getRedstonePulseDelay(Level level, BlockPos pos, BlockState state, T diode) {
         return Math.max(diode.getAdjustedFrequency(), 1);
     }
 
@@ -71,20 +63,20 @@ public abstract class WaveformDiodeBlock<T extends WaveformDiodeBlockEntity> ext
         if (level.getBlockTicks().willTickThisTick(pos, this)) {
             return;
         }
-        if (!(level.getBlockEntity(pos) instanceof WaveformDiodeBlockEntity spiritDiode)) {
+        if (!(level.getBlockEntity(pos) instanceof WaveformDiodeBlockEntity diode)) {
             return;
         }
+        if (diode.scheduledInput != null || diode.scheduledOutput != null) {
+            return;
+        }
+        T cazt = (T) diode;
         var direction = state.getValue(FACING);
         var signalPos = pos.relative(direction);
         int liveSignal = level.getSignal(signalPos, direction);
-
-        if (acceptInputSignal(level, pos, state, (T) spiritDiode, liveSignal)) {
-            int delay = redstoneTicksUntilUpdate(level, pos, state, (T) spiritDiode, liveSignal);
-            level.scheduleTick(pos, this, delay);
-            spiritDiode.acceptedSignal = liveSignal;
+        if (liveSignal == cazt.inputSignal) {
+            return;
         }
-        updateState(level, pos, state, (T) spiritDiode);
-
+        cazt.scheduleInputChange(liveSignal);
     }
 
     @Override
@@ -97,20 +89,25 @@ public abstract class WaveformDiodeBlock<T extends WaveformDiodeBlockEntity> ext
         var direction = state.getValue(FACING);
         var signalPos = pos.relative(direction);
         int liveSignal = level.getSignal(signalPos, direction);
-
-        boolean needsUpdate = handleOutputSignal(level, pos, state, cazt, liveSignal);
-
-        updateState(level, pos, state, cazt);
-
-        if (needsUpdate) {
-            int delay = redstoneTicksUntilUpdate(level, pos, state, cazt, liveSignal);
-            level.scheduleTick(pos, this, delay);
-            diode.acceptedSignal = liveSignal;
+        var input = diode.scheduledInput;
+        var output = diode.scheduledOutput;
+        if (input != null) {
+            input.setPreviousValue(diode.inputSignal);
+            diode.inputSignal = input.getValue();
+            diode.scheduledInput = null;
+            processInputSignal(level, pos, state, cazt, input);
         }
+        else if (output != null) {
+            output.setPreviousValue(diode.outputSignal);
+            diode.outputSignal = output.getValue();
+            diode.scheduledOutput = null;
+            processOutputSignal(level, pos, state, cazt, output, liveSignal);
+        }
+        updateState(level, pos, state, cazt);
     }
 
     public void updateState(Level level, BlockPos pos, BlockState state, T diode) {
-        boolean hasSignal = diode.getAcceptedSignal() != 0;
+        boolean hasSignal = diode.getInputSignal() != 0;
         boolean hasOutput = diode.getOutputSignal() != 0;
         var newState = state.setValue(POWERED, hasSignal).setValue(POWERING, hasOutput);
         if (!state.equals(newState)) {

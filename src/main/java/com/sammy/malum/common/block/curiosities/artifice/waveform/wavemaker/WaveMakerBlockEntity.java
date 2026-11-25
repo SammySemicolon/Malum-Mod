@@ -22,9 +22,9 @@ public class WaveMakerBlockEntity extends WaveformDiodeBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
-        super.loadAdditional(pTag, pRegistries);
-        inverted = pTag.getBoolean("inverted");
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider pRegistries) {
+        super.loadAdditional(tag, pRegistries);
+        inverted = tag.getBoolean("inverted");
     }
 
     @Override

@@ -23,8 +23,8 @@ public class WaveBreakerBlockEntity extends WaveformDiodeBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
-        super.loadAdditional(pTag, pRegistries);
-        pendingSignal = pTag.getInt("pending_signal");
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider pRegistries) {
+        super.loadAdditional(tag, pRegistries);
+        pendingSignal = tag.getInt("pending_signal");
     }
 }
