@@ -135,6 +135,7 @@ public class MalumSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> TOTEM_ACTIVATED = registerVariable("totemic_rite_activated");
     public static final DeferredHolder<SoundEvent, SoundEvent> TOTEM_CANCELLED = registerVariable("totemic_rite_cancelled");
     public static final DeferredHolder<SoundEvent, SoundEvent> TOTEM_ENGRAVE = registerVariable("spirit_engraved");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UNDIRECTED_RITE_SEQUENCE = registerVariable("undirected_rite_awakens");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> SPARK_FORMED = registerVariable("spark_formed");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPARK_IMPACT = registerVariable("spark_bestows_effect");

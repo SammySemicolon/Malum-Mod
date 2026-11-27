@@ -145,6 +145,7 @@ public class MalumSoundDatagen extends LodestoneBlockSoundEventSystem {
         add(TOTEM_ACTIVATED, s -> s.with(sound("totem/totem_activate")));
         add(TOTEM_CANCELLED, s -> s.with(sound("totem/totem_cancel")));
         add(TOTEM_ENGRAVE, s -> s.with(allSounds("totem/totem_engrave")));
+        add(UNDIRECTED_RITE_SEQUENCE, s -> s.with(sound("totem/rite/unchainedrite_fulltest")));
 
         add(SPARK_FORMED, s -> s.with(allSounds("totem/spark/spark_create")));
         add(SPARK_IMPACT, s -> s.with(allSounds("totem/spark/spark_hit")));

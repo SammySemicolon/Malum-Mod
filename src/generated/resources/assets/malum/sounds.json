@@ -12288,6 +12288,12 @@
     ],
     "subtitle": "malum.subtitle.tyrving_slashes_twice"
   },
+  "undirected_rite_awakens": {
+    "sounds": [
+      "malum:totem/rite/unchainedrite_fulltest"
+    ],
+    "subtitle": "malum.subtitle.undirected_rite_awakens"
+  },
   "varnished_terracotta_break": {
     "sounds": [
       "malum:block/terracotta/break1",
