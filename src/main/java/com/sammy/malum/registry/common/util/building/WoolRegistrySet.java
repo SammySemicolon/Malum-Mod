@@ -21,7 +21,7 @@ import java.util.List;
 public class WoolRegistrySet extends MalumRegistrySet {
 
     public static List<WoolRegistrySet> getMalumSets() {
-        return List.of(MalumContent.BuildingBlocks.FANCY_WOOL);
+        return List.of(MalumContent.BuildingBlocks.ALCHEMIZED_WOOL);
     }
 
     private final DyedVariantBundle<BlockBlockItemHolder<Block, BlockItem>> fancyWool;

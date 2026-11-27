@@ -29,6 +29,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
+import java.util.*;
+
 public class CherubCultist extends CultistMonster {
 
     public static final byte CAST_ANIMATION = 11;
@@ -207,12 +209,20 @@ public class CherubCultist extends CultistMonster {
 
 
     public LivingEntity getHealingTarget() {
-        AABB aabb = getBoundingBox();
-        level().getEntitiesOfClass(CultistMonster.class, aabb.inflate(HEAL_CAST_RANGE), this::canHeal);
-        return super.getTarget();
+        //TODO: Implement Caching
+        var aabb = getBoundingBox();
+        var validTargets = level().getEntitiesOfClass(CultistMonster.class, aabb.inflate(HEAL_CAST_RANGE), this::canHeal);
+        if (validTargets.isEmpty()) {
+            return null;
+        }
+        int index = getRandom().nextInt(validTargets.size());
+        return validTargets.get(index);
     }
 
     public boolean canHeal(LivingEntity target) {
+        if (target.equals(this)) {
+            return false;
+        }
         return target.getHealth() < target.getMaxHealth() * 0.75f;
     }
 

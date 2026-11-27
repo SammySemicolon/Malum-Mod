@@ -26,11 +26,10 @@ import java.util.Set;
 import static com.sammy.malum.registry.common.MalumContent.Materials.CTHONIC_GOLD;
 import static net.minecraft.core.registries.Registries.DIMENSION;
 
-
 public class MyriadGatewayBlockEntity extends MalumItemHolderBlockEntity {
 
     //TODO: Move to a dimension resource key class
-    public static final ResourceKey<Level> DESTINATION_DIMENSION = ResourceKey.create(DIMENSION, MalumMod.malumPath("canvas"));
+    public static final ResourceKey<Level> DESTINATION_DIMENSION = ResourceKey.create(DIMENSION, MalumMod.malumPath("enscription"));
 
     public static final float TUNNEL_OFFSET = 5f;
     public static final float TUNNEL_WIDTH = 3f;
@@ -90,14 +89,6 @@ public class MyriadGatewayBlockEntity extends MalumItemHolderBlockEntity {
         if (activeTickDelta < 30) {
             activeTickDelta++;
         }
-
-//        if (activeTicks >= MAX_ACTIVE_TICKS) {
-//            getSuppliedInventory().extractItem(serverLevel, 1);
-//            activeTicks = 0;
-//            destroyTunnel();
-//            setChanged();
-//            return;
-//        }
         tickEntities(serverLevel);
     }
 
@@ -120,23 +111,6 @@ public class MyriadGatewayBlockEntity extends MalumItemHolderBlockEntity {
             entity.syncData(MalumAttachmentTypes.MYRIAD_GATEWAY);
         }
     }
-
-//    private void createTunnel(Vec3 gatewayCenter, Vec3 playerPosition, BlockState state) {
-//        Vec3 direction = gatewayCenter.subtract(playerPosition).multiply(1, 0, 1);
-//
-//        if (direction.lengthSqr() < 0.001) {
-//            tunnelFacing = state.getValue(HORIZONTAL_FACING).getOpposite();
-//        } else {
-//            direction = direction.normalize();
-//            tunnelFacing = Direction.getNearest(direction.x, 0, direction.z);
-//        }
-//
-//        Vec3 forward = new Vec3(tunnelFacing.getStepX(), 0, tunnelFacing.getStepZ());
-//
-//        tunnelOrigin = gatewayCenter.subtract(forward.scale(TUNNEL_DEPTH)).add(0, -TUNNEL_HEIGHT / 2.0, 0);
-//        setChanged();
-//    }
-
 
     //TODO: This needs to be clientside logic, synchronized via data attachment.
     private static void applyGatewayInfluence(Entity entity, Vec3 tunnelOrigin, Direction facing, double progress) {

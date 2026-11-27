@@ -44,8 +44,8 @@ public class AltarCultist extends CultistMonster implements ICherubFriend {
     private static final EntityDataAccessor<Integer> HEAD_TILT = SynchedEntityData.defineId(AltarCultist.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> CANDLE_ROTATION = SynchedEntityData.defineId(AltarCultist.class, EntityDataSerializers.FLOAT);
 
-    private static final EntityDataAccessor<Integer> SPELL_CHARGE_ID = SynchedEntityData.defineId(AltarCultist.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Float> SPELL_CHARGE_DELTA = SynchedEntityData.defineId(AltarCultist.class, EntityDataSerializers.FLOAT);
+//    private static final EntityDataAccessor<Integer> SPELL_CHARGE_ID = SynchedEntityData.defineId(AltarCultist.class, EntityDataSerializers.INT);
+//    private static final EntityDataAccessor<Float> SPELL_CHARGE_DELTA = SynchedEntityData.defineId(AltarCultist.class, EntityDataSerializers.FLOAT);
 
     public static final int HEAD_TILT_ANIMATION_DURATION = 16;
 

@@ -113,9 +113,9 @@ public class EvangelistCultist extends CultistMonster implements IAltarBlessingR
                 .add(Attributes.FOLLOW_RANGE, 35.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.15f)
                 .add(Attributes.ATTACK_DAMAGE, -5.0)
-                .add(WaywardAttributeTypes.MAGIC_DAMAGE, 2.0)
+                .add(WaywardAttributeTypes.MAGIC_DAMAGE.getDelegate(), 2.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.75)
-                .add(WaywardAttributeTypes.MAGIC_RESISTANCE, 0.75)
+                .add(WaywardAttributeTypes.MAGIC_RESISTANCE.getDelegate(), 0.75)
                 .add(Attributes.ARMOR, 20.0)
                 .add(Attributes.STEP_HEIGHT, 1);
     }

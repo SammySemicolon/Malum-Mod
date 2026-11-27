@@ -7,6 +7,7 @@ import com.sammy.malum.registry.client.MalumRenderTypeTokens;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.AABB;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -24,12 +25,13 @@ public class MyriadGatewayRenderer implements BlockEntityRenderer<MyriadGatewayB
 
     @Override
     public void render(MyriadGatewayBlockEntity blockEntityIn, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+        var direction = blockEntityIn.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
         var renderer = new ItemStackDisplayDataRenderer();
         renderer.render(blockEntityIn.inventory, poseStack, bufferIn, combinedLightIn, partialTicks);
 
-        int layers = 32;
-        float width = MyriadGatewayBlockEntity.TUNNEL_WIDTH;
-        float height = MyriadGatewayBlockEntity.TUNNEL_HEIGHT;
+        int layers = 16;
+        float width = MyriadGatewayBlockEntity.TUNNEL_WIDTH/2;
+        float height = MyriadGatewayBlockEntity.TUNNEL_HEIGHT/2;
         float depth = MyriadGatewayBlockEntity.TUNNEL_DEPTH;
         float step = depth / layers;
 
@@ -37,20 +39,23 @@ public class MyriadGatewayRenderer implements BlockEntityRenderer<MyriadGatewayB
 
         WorldVFXBuilder builder = VFXBuilders.createWorld();
         poseStack.pushPose();
-        poseStack.translate(0.5f, height / 2f + 0.01f, 0.5f);
-        poseStack.translate(0f, 0f, MyriadGatewayBlockEntity.TUNNEL_OFFSET);
+        poseStack.translate(0.5f, height, 0.5f);
+        poseStack.mulPose(Axis.YN.rotationDegrees(direction.toYRot()));
+
+        poseStack.translate(0f, 0f, MyriadGatewayBlockEntity.TUNNEL_OFFSET-0.51f);
 
         var vignette = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(MalumRenderTypeTokens.VOID_VIGNETTE);
         builder.replaceBufferSource(LodestoneRenderingSystem.LATE_DEFERRED_RENDER)
                 .setRenderType(vignette);
 
-        poseStack.pushPose();
         for (int i = 0; i < layers; i++) {
-            float alpha = (i+1) / (float)layers;
+            int index = i + 1;
+            float alpha = index / (float)layers;
+            poseStack.pushPose();
+            poseStack.translate(0, 0, step * index);
             builder.setAlpha(alpha).renderQuad(poseStack, vertices);
-            poseStack.translate(0, 0, step);
+            poseStack.popPose();
         }
-        poseStack.popPose();
         poseStack.popPose();
     }
 

@@ -63,7 +63,7 @@ public class MyriadGatewayData {
                 return;
             }
             double progress = getProgress(position);
-            if (progress >= 0.9f) {
+            if (progress >= 0.75f) {
                 teleportEntity(serverLevel, entity);
             }
             return;

@@ -21,7 +21,7 @@ public class CherubCastHealGoal extends AbstractCherubCastSpellGoal {
     }
 
     @Override
-    protected LivingEntity getTarget() {
+    protected LivingEntity findTarget() {
         return cherub.getHealingTarget();
     }
 

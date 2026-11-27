@@ -1,5 +1,5 @@
 {
-  "type": "malum:canvas",
+  "type": "malum:enscription",
   "generator": {
     "type": "minecraft:flat",
     "settings": {
@@ -12,8 +12,8 @@
           "height": 1
         },
         {
-          "block": "minecraft:stone",
-          "height": 100
+          "block": "malum:composite_stone",
+          "height": 200
         },
         {
           "block": "minecraft:bedrock",
