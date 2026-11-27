@@ -209,7 +209,6 @@ public class CherubCultist extends CultistMonster {
 
 
     public LivingEntity getHealingTarget() {
-        //TODO: Implement Caching
         var aabb = getBoundingBox();
         var validTargets = level().getEntitiesOfClass(CultistMonster.class, aabb.inflate(HEAL_CAST_RANGE), this::canHeal);
         if (validTargets.isEmpty()) {
@@ -234,6 +233,7 @@ public class CherubCultist extends CultistMonster {
         if (target == null) {
             return;
         }
+        //TODO: This breaks for the Heal Spell where we want the cherub to like look at yknow the thing they're healing
         getMoveControl().replaceBodyDirection(CultistMoveControl.BodyDirection.FACE_TARGET);
         getLookControl().setLookAt(target, 60.0F, 60.0F);
     }
