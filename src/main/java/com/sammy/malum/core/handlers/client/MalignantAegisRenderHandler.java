@@ -1,20 +1,12 @@
 package com.sammy.malum.core.handlers.client;
 
-import com.mojang.blaze3d.systems.*;
 import com.sammy.malum.*;
 import com.sammy.malum.common.data.attachment.*;
-import com.sammy.malum.config.*;
-import com.sammy.malum.registry.client.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import net.neoforged.neoforge.client.event.*;
-import org.lwjgl.opengl.*;
-import team.lodestar.lodestone.registry.client.*;
-import team.lodestar.lodestone.modules.core.easing.Easing;
-import team.lodestar.lodestone.systems.rendering.*;
-import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 
 import java.lang.Math;
 
@@ -34,7 +26,7 @@ public class MalignantAegisRenderHandler {
         var player = Minecraft.getInstance().player;
         if (player != null) {
             MalignantInfluenceData.getMalignantAegisData(player).ifPresent(data -> {
-                double capacity = MalignantInfluenceData.getMalignantAegisCapacity(player);
+                double capacity = MalignantInfluenceData.computeMalignantAegisCapacity(player);
                 double currentReinforcement = data.getMalignantAegis();
                 if (currentReinforcement >= capacity) {
                     if (glow < 80) {

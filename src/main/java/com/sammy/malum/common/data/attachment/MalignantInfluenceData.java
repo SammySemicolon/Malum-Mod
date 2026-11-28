@@ -25,12 +25,12 @@ public class MalignantInfluenceData {
 
     public static Codec<MalignantInfluenceData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             Codec.INT.optionalFieldOf("malignantAegis", 0).forGetter(MalignantInfluenceData::getMalignantAegis),
-            Codec.INT.optionalFieldOf("aegisCooldown", 0).forGetter(MalignantInfluenceData::getMalignantAegis)
+            Codec.INT.optionalFieldOf("aegisCooldown", 0).forGetter(MalignantInfluenceData::getAegisCooldown)
     ).apply(obj, MalignantInfluenceData::new));
 
     public static StreamCodec<ByteBuf, MalignantInfluenceData> STREAM_CODEC = StreamCodec.composite(
         ByteBufCodecs.VAR_INT, MalignantInfluenceData::getMalignantAegis,
-        ByteBufCodecs.VAR_INT, data -> data.aegisCooldown,
+        ByteBufCodecs.VAR_INT, MalignantInfluenceData::getAegisCooldown,
         MalignantInfluenceData::new
     );
 
@@ -48,7 +48,7 @@ public class MalignantInfluenceData {
     }
 
     public void tickData(LivingEntity entity) {
-        int limit = getMalignantAegisCapacity(entity);
+        int limit = computeMalignantAegisCapacity(entity);
         if (getMalignantAegis() < limit) {
             if (aegisCooldown > 0) {
                 aegisCooldown--;
@@ -100,7 +100,7 @@ public class MalignantInfluenceData {
     }
 
     public void addCooldown(LivingEntity entity, float multiplier) {
-        double newCooldown = getMalignantAegisCooldown(entity) * multiplier;
+        double newCooldown = computeMalignantAegisCooldown(entity) * multiplier;
         if (aegisCooldown < newCooldown) {
             aegisCooldown = Mth.floor(newCooldown);
             isDirty = true;
@@ -123,19 +123,23 @@ public class MalignantInfluenceData {
         return malignantAegis;
     }
 
+    public int getAegisCooldown() {
+        return aegisCooldown;
+    }
+
     public static Optional<MalignantInfluenceData> getMalignantAegisData(LivingEntity entity) {
-        if (getMalignantAegisCapacity(entity) <= 0) {
+        if (computeMalignantAegisCapacity(entity) <= 0) {
             return Optional.empty();
         }
         return Optional.of(entity.getData(MalumAttachmentTypes.MALIGNANT_INFLUENCE));
     }
 
-    public static int getMalignantAegisCapacity(LivingEntity entity) {
+    public static int computeMalignantAegisCapacity(LivingEntity entity) {
         double aegis = entity.getAttributeValue(MalumAttributes.MALIGNANT_AEGIS_CAPACITY);
         return Mth.ceil(aegis);
     }
 
-    public float getMalignantAegisCooldown(LivingEntity entity) {
+    public float computeMalignantAegisCooldown(LivingEntity entity) {
         double recoveryRate = entity.getAttributeValue(MalumAttributes.MALIGNANT_AEGIS_RECOVERY_RATE);
         var cooldownDuration = CommonConfig.CONFIG.malignantAegisRate.getValue();
         return Mth.floor(cooldownDuration / recoveryRate);

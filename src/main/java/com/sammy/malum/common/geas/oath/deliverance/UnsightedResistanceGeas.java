@@ -28,7 +28,7 @@ public class UnsightedResistanceGeas extends GeasEffect {
     @Override
     public void finalizedMalignantCritEvent(MalignantCritEvent.Post event, LivingEntity attacker) {
         var data = attacker.getData(MalumAttachmentTypes.MALIGNANT_INFLUENCE);
-        if (data.getMalignantAegis() < MalignantInfluenceData.getMalignantAegisCapacity(attacker)) {
+        if (data.getMalignantAegis() < MalignantInfluenceData.computeMalignantAegisCapacity(attacker)) {
             event.setNewDamage(event.getNewDamage() * 0.5f);
             data.recoverAegis(attacker, 1);
         }
