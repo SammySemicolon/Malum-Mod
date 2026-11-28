@@ -1,44 +1,63 @@
 package com.sammy.malum.common.block.curiosities.sorcery.soul_brazier;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import javax.annotation.Nullable;
+
 import com.sammy.malum.common.block.MalumBlockItemStackHandler;
 import com.sammy.malum.common.recipe.SoulBindingRecipe;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.recipe.SpiritBasedRecipeInput;
-import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.MalumContent;
-import com.sammy.malum.registry.common.block.*;
+import com.sammy.malum.registry.common.MalumDamageTypes;
+import com.sammy.malum.registry.common.MalumParticleEffectTypes;
+import com.sammy.malum.registry.common.block.MalumBlockEntities;
 import com.sammy.malum.registry.common.recipe.MalumRecipeTypes;
-import com.sammy.malum.registry.common.sound.*;
+import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import com.sammy.malum.visual_effects.block.SoulBindingBrazierParticleEffects;
-import com.sammy.malum.visual_effects.networked.brazier.*;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.*;
-import net.minecraft.world.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.phys.*;
+import com.sammy.malum.visual_effects.networked.brazier.SoulBrazierAcceptSacrificeParticleEffect;
+import com.sammy.malum.visual_effects.networked.brazier.SoulBrazierStateEffectData;
+import io.netty.buffer.ByteBuf;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.VecHelper;
-import team.lodestar.lodestone.helpers.block.*;
-import team.lodestar.lodestone.modules.toolkit.blockentity.*;
+import team.lodestar.lodestone.helpers.block.BlockPosHelper;
+import team.lodestar.lodestone.helpers.block.BlockStateHelper;
 import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.modules.toolkit.blockentity.IInventoryCapabilityProvider;
+import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
+import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
 import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackMultiHandler;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSearch;
 
-import javax.annotation.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ByIdMap;
+import net.minecraft.util.Mth;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 @SuppressWarnings({"deprecation", "NullableProblems"})
 public class SoulBrazierBlockEntity extends LodestoneBlockEntity implements IInventoryCapabilityProvider {
@@ -49,6 +68,9 @@ public class SoulBrazierBlockEntity extends LodestoneBlockEntity implements IInv
         IDLE("idle"),
         BINDING("binding"),
         UNBINDING("unbinding");
+
+        public static final StreamCodec<ByteBuf, BrazierState> STREAM_CODEC = ByteBufCodecs.idMapper(ByIdMap.continuous(BrazierState::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO), BrazierState::ordinal);
+
         public final String name;
 
         BrazierState(String name) {

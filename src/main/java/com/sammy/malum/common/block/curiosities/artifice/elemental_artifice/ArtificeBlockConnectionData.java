@@ -1,16 +1,20 @@
 package com.sammy.malum.common.block.curiosities.artifice.elemental_artifice;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlockEntity;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.AABB;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlockEntity;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 
 public class ArtificeBlockConnectionData {
 
@@ -22,6 +26,16 @@ public class ArtificeBlockConnectionData {
             Codec.DOUBLE.fieldOf("max_y").forGetter(aabb -> aabb.maxY),
             Codec.DOUBLE.fieldOf("max_z").forGetter(aabb -> aabb.maxZ)
     ).apply(instance, AABB::new));
+
+    public static final StreamCodec<ByteBuf, AABB> AABB_STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.DOUBLE, aabb -> aabb.minX,
+        ByteBufCodecs.DOUBLE, aabb -> aabb.minY,
+        ByteBufCodecs.DOUBLE, aabb -> aabb.minZ,
+        ByteBufCodecs.DOUBLE, aabb -> aabb.maxX,
+        ByteBufCodecs.DOUBLE, aabb -> aabb.maxY,
+        ByteBufCodecs.DOUBLE, aabb -> aabb.maxZ,
+        AABB::new
+    );
 
     public static final Codec<ArtificeBlockConnectionData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             SequencedBlockConnectionArray.CODEC.fieldOf("array").forGetter(data -> data.array),

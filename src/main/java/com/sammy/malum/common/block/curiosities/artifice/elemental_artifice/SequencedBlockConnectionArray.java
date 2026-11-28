@@ -1,19 +1,23 @@
 package com.sammy.malum.common.block.curiosities.artifice.elemental_artifice;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.PrimaryArtificeBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.SecondaryArtificeBlockEntity;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.IntStream;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.PrimaryArtificeBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.SecondaryArtificeBlockEntity;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class SequencedBlockConnectionArray {
 
@@ -24,6 +28,27 @@ public class SequencedBlockConnectionArray {
             Codec.INT.fieldOf("coordinate_on_shared_axis").forGetter(data -> data.coordinateOnSharedAxis),
             Codec.INT_STREAM.xmap(IntStream::toArray, Arrays::stream).fieldOf("connection_array").forGetter(data -> data.connectionArray)
     ).apply(instance, SequencedBlockConnectionArray::new));
+
+    public static final StreamCodec<ByteBuf, SequencedBlockConnectionArray> STREAM_CODEC = StreamCodec.composite(
+        Direction.STREAM_CODEC, data -> data.sharedDirection,
+        BlockPos.STREAM_CODEC, data -> data.connectionOwner,
+        BlockPos.STREAM_CODEC, data -> data.connectionRoot,
+        ByteBufCodecs.VAR_INT, data -> data.coordinateOnSharedAxis,
+        StreamCodec.of((buf, value) -> {
+            ByteBufCodecs.VAR_INT.encode(buf, value.length);
+            for (int i : value) {
+                ByteBufCodecs.VAR_INT.encode(buf, i);
+            }
+        }, buf -> {
+            int[] array = new int[ByteBufCodecs.VAR_INT.decode(buf)];
+            for (int i = 0; i < array.length; i++) {
+                array[i] = ByteBufCodecs.VAR_INT.decode(buf);
+            }
+
+            return array;
+        }), data -> data.connectionArray,
+        SequencedBlockConnectionArray::new
+    );
 
     protected final Direction sharedDirection;
     protected final int coordinateOnSharedAxis;

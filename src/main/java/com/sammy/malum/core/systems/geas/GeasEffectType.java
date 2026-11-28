@@ -1,23 +1,28 @@
 package com.sammy.malum.core.systems.geas;
 
-import com.mojang.serialization.*;
-import com.sammy.malum.common.data.component.*;
-import com.sammy.malum.core.systems.registry.*;
+import java.util.List;
+import java.util.function.Supplier;
+
+import com.mojang.serialization.Codec;
+import com.sammy.malum.common.data.component.GeasDataComponent;
+import com.sammy.malum.core.systems.registry.SpiritHolder;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import com.sammy.malum.registry.common.MalumContent;
-import com.sammy.malum.registry.common.item.*;
-import com.sammy.malum.registry.common.magic.*;
-import net.minecraft.core.*;
-import net.minecraft.resources.*;
-import net.minecraft.tags.*;
-import net.minecraft.world.item.*;
+import com.sammy.malum.registry.common.item.MalumDataComponents;
+import com.sammy.malum.registry.common.magic.MalumGeasEffectTypes;
+import io.netty.buffer.ByteBuf;
 
-import java.util.List;
-import java.util.function.*;
+import net.minecraft.core.Holder;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
 
 public class GeasEffectType {
 
     public static final Codec<GeasEffectType> CODEC = MalumGeasEffectTypes.GEAS_TYPES_REGISTRY.byNameCodec();
+    public static final StreamCodec<ByteBuf, GeasEffectType> STREAM_CODEC = ByteBufCodecs.idMapper(MalumGeasEffectTypes.GEAS_TYPES_REGISTRY);
 
     public final Supplier<GeasEffect> effect;
     public final List<SpiritHolder<SpiritArcanaType>> spiritTypes;

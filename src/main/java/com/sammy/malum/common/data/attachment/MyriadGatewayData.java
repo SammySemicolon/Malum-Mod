@@ -1,27 +1,25 @@
 package com.sammy.malum.common.data.attachment;
 
+import java.util.Set;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.ArtificeBlockConnectionData;
 import com.sammy.malum.common.block.curiosities.escription.MyriadGatewayBlockEntity;
-import com.sammy.malum.common.item.curiosities.weapons.greatsword.VindictiveBrandSwordItem;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
-
-import java.util.Set;
 
 public class MyriadGatewayData {
 
@@ -31,7 +29,12 @@ public class MyriadGatewayData {
             Codec.INT.optionalFieldOf("duration", 0).forGetter(c -> c.duration)
     ).apply(obj, MyriadGatewayData::new));
 
-    public static StreamCodec<ByteBuf, MyriadGatewayData> STREAM_CODEC = ByteBufCodecs.fromCodec(MyriadGatewayData.CODEC);
+    public static StreamCodec<ByteBuf, MyriadGatewayData> STREAM_CODEC = StreamCodec.composite(
+        ArtificeBlockConnectionData.AABB_STREAM_CODEC, c -> c.area,
+        Direction.STREAM_CODEC, c -> c.direction,
+        ByteBufCodecs.VAR_INT, c -> c.duration,
+        MyriadGatewayData::new
+    );
 
     public AABB area;
     public Direction direction;

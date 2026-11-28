@@ -1,23 +1,24 @@
 package com.sammy.malum.visual_effects.networked.cultist;
 
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.sammy.malum.common.entity.mob.cultist.cardinal.projectile.EntropyChargeProjectile;
 import com.sammy.malum.common.entity.mob.cultist.cardinal.CardinalCultist;
+import com.sammy.malum.common.entity.mob.cultist.cardinal.projectile.EntropyChargeProjectile;
 import com.sammy.malum.visual_effects.CultistParticleEffects;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 
-import java.util.Optional;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class CardinalDetonationBlastParticleEffect extends MalumNetworkedParticleEffectType<CardinalDetonationBlastParticleEffect.CardinalDetonationBlastParticleData> {
 
@@ -27,7 +28,11 @@ public class CardinalDetonationBlastParticleEffect extends MalumNetworkedParticl
                 Codec.INT.fieldOf("entropyChargeId").forGetter(CardinalDetonationBlastParticleData::entropyChargeId)
         ).apply(instance, CardinalDetonationBlastParticleData::new));
 
-        public static final StreamCodec<ByteBuf, CardinalDetonationBlastParticleData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, CardinalDetonationBlastParticleData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, CardinalDetonationBlastParticleData::cardinalId,
+            ByteBufCodecs.VAR_INT, CardinalDetonationBlastParticleData::entropyChargeId,
+            CardinalDetonationBlastParticleData::new
+        );
 
     }
 

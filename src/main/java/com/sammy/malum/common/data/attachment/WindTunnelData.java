@@ -1,23 +1,28 @@
 package com.sammy.malum.common.data.attachment;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
+import java.awt.Color;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.ArtificeBlockConnectionData;
 import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlockEntity;
 import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelEntityInfluenceData;
-import com.sammy.malum.registry.common.*;
-import com.sammy.malum.visual_effects.networked.wind_gust.*;
-import io.netty.buffer.*;
-import net.minecraft.core.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.server.level.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.phys.*;
+import com.sammy.malum.registry.common.MalumAttachmentTypes;
+import com.sammy.malum.registry.common.MalumParticleEffectTypes;
+import com.sammy.malum.visual_effects.networked.wind_gust.WindTrailParticleEffect;
+import io.netty.buffer.ByteBuf;
 
-import java.awt.*;
-import java.util.*;
-import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 public class WindTunnelData {
 
@@ -26,7 +31,9 @@ public class WindTunnelData {
             Codec.INT.optionalFieldOf("activeTime", 0).forGetter(WindTunnelData::getActiveTime)
     ).apply(obj, WindTunnelData::new));
 
-    public static StreamCodec<ByteBuf, WindTunnelData> STREAM_CODEC = ByteBufCodecs.fromCodec(WindTunnelData.CODEC);
+    public static StreamCodec<ByteBuf, WindTunnelData> STREAM_CODEC = StreamCodec.composite(
+        WindTunnelEntityInfluenceData.STREAM_CODEC
+    );
 
     private final HashMap<BlockPos, WindTunnelEntityInfluenceData> influence = new HashMap<>();
     private int activeTime;

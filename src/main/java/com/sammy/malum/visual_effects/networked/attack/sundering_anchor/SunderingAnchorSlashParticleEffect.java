@@ -1,24 +1,28 @@
 package com.sammy.malum.visual_effects.networked.attack.sundering_anchor;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.registry.common.*;
-import com.sammy.malum.visual_effects.*;
-import com.sammy.malum.visual_effects.networked.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.*;
-import net.neoforged.api.distmarker.*;
+import java.util.Optional;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.registry.common.MalumParticles;
+import com.sammy.malum.visual_effects.WeaponParticleEffects;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedWeaponParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.modules.rendering.particle.standard.data.GenericParticleData;
+import team.lodestar.lodestone.modules.rendering.particle.standard.data.spin.SpinParticleData;
+import team.lodestar.lodestone.modules.rendering.particle.standard.world.behaviors.PointyDirectionalParticleBehavior;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.spin.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.world.behaviors.*;
 
-import java.util.*;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 public class SunderingAnchorSlashParticleEffect extends MalumNetworkedWeaponParticleEffectType<SunderingAnchorSlashParticleEffect.SunderingAnchorSlashEffectData> {
 
@@ -30,7 +34,13 @@ public class SunderingAnchorSlashParticleEffect extends MalumNetworkedWeaponPart
                 Codec.INT.fieldOf("slashCount").forGetter(SunderingAnchorSlashEffectData::slashCount)
         ).apply(instance, SunderingAnchorSlashEffectData::new));
 
-        public static final StreamCodec<ByteBuf, SunderingAnchorSlashEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, SunderingAnchorSlashEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VECTOR3F.map(Vec3::new, Vec3::toVector3f), SunderingAnchorSlashEffectData::getDirection,
+            ByteBufCodecs.BOOL, SunderingAnchorSlashEffectData::isMirrored,
+            ByteBufCodecs.FLOAT, SunderingAnchorSlashEffectData::getSlashRotation,
+            ByteBufCodecs.VAR_INT, SunderingAnchorSlashEffectData::slashCount,
+            SunderingAnchorSlashEffectData::new
+        );
 
         public final int slashCount;
 

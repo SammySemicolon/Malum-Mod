@@ -1,15 +1,19 @@
 package com.sammy.malum.common.data.component.soulstone;
 
-import com.google.common.collect.*;
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import io.netty.buffer.*;
-import it.unimi.dsi.fastutil.objects.*;
-import net.minecraft.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.codec.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-import java.util.*;
+import com.google.common.collect.ImmutableList;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 public record SoulstoneBudDataComponent(List<StoredInSoulstoneMetal> composition, int purity) {
 
@@ -21,7 +25,11 @@ public record SoulstoneBudDataComponent(List<StoredInSoulstoneMetal> composition
             Codec.INT.fieldOf("purity").forGetter(g -> g.purity)
     ).apply(instance, SoulstoneBudDataComponent::new));
 
-    public static StreamCodec<ByteBuf, SoulstoneBudDataComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(SoulstoneBudDataComponent.CODEC);
+    public static StreamCodec<RegistryFriendlyByteBuf, SoulstoneBudDataComponent> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.<RegistryFriendlyByteBuf, StoredInSoulstoneMetal>list().apply(StoredInSoulstoneMetal.STREAM_CODEC), SoulstoneBudDataComponent::composition,
+        ByteBufCodecs.VAR_INT, SoulstoneBudDataComponent::purity,
+        SoulstoneBudDataComponent::new
+    );
 
     public boolean hasMetal(StoredInSoulstoneMetal metal) {
         for (StoredInSoulstoneMetal existingMetal : composition) {
