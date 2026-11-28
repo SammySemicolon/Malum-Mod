@@ -1,16 +1,21 @@
 package com.sammy.malum.visual_effects.networked.runic_workbench;
 
-import com.sammy.malum.common.block.curiosities.sorcery.runic_workbench.*;
-import com.sammy.malum.visual_effects.block.RunicWorkbenchParticleEffects;
-import com.sammy.malum.visual_effects.networked.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.level.*;
-import net.neoforged.api.distmarker.*;
-import team.lodestar.lodestone.systems.network.particle.*;
+import java.util.Optional;
 
-import java.util.*;
+import com.sammy.malum.common.block.curiosities.sorcery.runic_workbench.RunicWorkbenchBlockEntity;
+import com.sammy.malum.visual_effects.block.RunicWorkbenchParticleEffects;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class RunicWorkbenchCraftSpiritlessItemParticleEffect extends MalumNetworkedParticleEffectType<RunicWorkbenchEffectData> {
 
@@ -25,7 +30,7 @@ public class RunicWorkbenchCraftSpiritlessItemParticleEffect extends MalumNetwor
 
     @Override
     public Optional<StreamCodec<ByteBuf, ? extends NetworkedParticleEffectExtraData>> getExtraCodec() {
-        return Optional.of(RunicWorkbenchEffectData.STREAM_CODEC);
+        return Optional.of((StreamCodec<ByteBuf, RunicWorkbenchEffectData>) (Object) RunicWorkbenchEffectData.STREAM_CODEC);
     }
 
     @OnlyIn(Dist.CLIENT)

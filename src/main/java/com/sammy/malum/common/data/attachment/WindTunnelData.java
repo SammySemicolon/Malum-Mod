@@ -18,6 +18,7 @@ import io.netty.buffer.ByteBuf;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -32,7 +33,9 @@ public class WindTunnelData {
     ).apply(obj, WindTunnelData::new));
 
     public static StreamCodec<ByteBuf, WindTunnelData> STREAM_CODEC = StreamCodec.composite(
-        WindTunnelEntityInfluenceData.STREAM_CODEC
+        ByteBufCodecs.<ByteBuf, WindTunnelEntityInfluenceData>list().apply(WindTunnelEntityInfluenceData.STREAM_CODEC), WindTunnelData::getInfluence,
+        ByteBufCodecs.VAR_INT, WindTunnelData::getActiveTime,
+        WindTunnelData::new
     );
 
     private final HashMap<BlockPos, WindTunnelEntityInfluenceData> influence = new HashMap<>();
