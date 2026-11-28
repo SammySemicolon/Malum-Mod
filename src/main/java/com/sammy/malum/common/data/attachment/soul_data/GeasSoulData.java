@@ -1,21 +1,26 @@
 package com.sammy.malum.common.data.attachment.soul_data;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.*;
-import com.sammy.malum.core.systems.geas.*;
-import com.sammy.malum.registry.common.*;
-import io.netty.buffer.*;
-import net.minecraft.core.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.resources.*;
-import net.minecraft.util.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.*;
-import net.minecraft.world.item.*;
-import top.theillusivec4.curios.api.*;
+import java.util.ArrayList;
+import java.util.List;
 
-import java.util.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.MalumMod;
+import com.sammy.malum.core.systems.geas.GeasEffect;
+import com.sammy.malum.core.systems.geas.GeasEffectType;
+import com.sammy.malum.registry.common.MalumAttachmentTypes;
+import com.sammy.malum.registry.common.MalumAttributes;
+import io.netty.buffer.ByteBuf;
+import top.theillusivec4.curios.api.CuriosApi;
+
+import net.minecraft.core.Holder;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.ItemStack;
 
 public class GeasSoulData {
 
@@ -25,7 +30,10 @@ public class GeasSoulData {
             GeasEffectType.CODEC.listOf().fieldOf("sworn_geas").forGetter(sd -> sd.swornGeas)
     ).apply(obj, GeasSoulData::new));
 
-    public static StreamCodec<ByteBuf, GeasSoulData> STREAM_CODEC = ByteBufCodecs.fromCodec(GeasSoulData.CODEC);
+    public static StreamCodec<ByteBuf, GeasSoulData> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.<ByteBuf, GeasEffectType>list().apply(GeasEffectType.STREAM_CODEC), sd -> sd.swornGeas,
+        GeasSoulData::new
+    );
 
     private final List<GeasEffectType> swornGeas = new ArrayList<>();
     private final List<GeasEffect> geasEffects = new ArrayList<>();

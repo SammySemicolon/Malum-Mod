@@ -1,24 +1,23 @@
 package com.sammy.malum.visual_effects.networked.cultist;
 
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.visual_effects.CultistParticleEffects;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
 import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
-
-import java.util.Optional;
 
 public class AltarBlessTargetParticleEffect extends MalumNetworkedParticleEffectType<AltarBlessTargetParticleEffect.AltarBlessTargetParticleData> {
 
@@ -27,7 +26,10 @@ public class AltarBlessTargetParticleEffect extends MalumNetworkedParticleEffect
                 Codec.INT.fieldOf("targetId").forGetter(AltarBlessTargetParticleData::targetId)
         ).apply(instance, AltarBlessTargetParticleData::new));
 
-        public static final StreamCodec<ByteBuf, AltarBlessTargetParticleData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, AltarBlessTargetParticleData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, AltarBlessTargetParticleData::targetId,
+            AltarBlessTargetParticleData::new
+        );
 
     }
 

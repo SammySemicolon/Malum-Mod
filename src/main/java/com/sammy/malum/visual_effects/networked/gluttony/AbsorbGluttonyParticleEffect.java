@@ -1,20 +1,23 @@
 package com.sammy.malum.visual_effects.networked.gluttony;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.visual_effects.*;
-import com.sammy.malum.visual_effects.networked.*;
-import com.sammy.malum.visual_effects.networked.geas.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.level.*;
-import team.lodestar.lodestone.systems.network.*;
-import net.neoforged.api.distmarker.*;
-import team.lodestar.lodestone.systems.network.particle.*;
+import java.util.Optional;
 
-import java.util.*;
-import java.util.function.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.visual_effects.GluttonyParticleEffects;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class AbsorbGluttonyParticleEffect extends MalumNetworkedParticleEffectType<AbsorbGluttonyParticleEffect.AbsorbGluttonyEffectData> {
 
@@ -23,7 +26,10 @@ public class AbsorbGluttonyParticleEffect extends MalumNetworkedParticleEffectTy
                 Codec.FLOAT.fieldOf("potency").forGetter(AbsorbGluttonyEffectData::potency)
         ).apply(instance, AbsorbGluttonyEffectData::new));
 
-        public static final StreamCodec<ByteBuf, AbsorbGluttonyEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, AbsorbGluttonyEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.FLOAT, AbsorbGluttonyEffectData::potency,
+            AbsorbGluttonyEffectData::new
+        );
     }
 
     public AbsorbGluttonyParticleEffect(String id) {

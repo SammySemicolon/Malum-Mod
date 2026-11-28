@@ -1,15 +1,18 @@
 package com.sammy.malum.common.data.component;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.*;
-import com.sammy.malum.registry.common.item.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.resources.*;
-import net.minecraft.world.item.*;
+import java.util.ArrayList;
+import java.util.List;
 
-import java.util.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.MalumMod;
+import com.sammy.malum.registry.common.item.MalumDataComponents;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 public record ItemSkinComponent(ResourceLocation name, int id) {
 
@@ -18,7 +21,11 @@ public record ItemSkinComponent(ResourceLocation name, int id) {
             Codec.INT.fieldOf("id").forGetter(ItemSkinComponent::id)
     ).apply(instance, ItemSkinComponent::new));
 
-    public static StreamCodec<ByteBuf, ItemSkinComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(ItemSkinComponent.CODEC);
+    public static StreamCodec<ByteBuf, ItemSkinComponent> STREAM_CODEC = StreamCodec.composite(
+        ResourceLocation.STREAM_CODEC, ItemSkinComponent::name,
+        ByteBufCodecs.VAR_INT, ItemSkinComponent::id,
+        ItemSkinComponent::new
+    );
 
     public static final List<ItemSkinComponent> REGISTERED_SKINS = new ArrayList<>();
 

@@ -1,10 +1,12 @@
 package com.sammy.malum.common.data.component;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
 
 public record CatalystFlingerStateComponent(int timer, int state, int stashedState) {
 
@@ -18,6 +20,11 @@ public record CatalystFlingerStateComponent(int timer, int state, int stashedSta
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("stashed_state").forGetter(CatalystFlingerStateComponent::stashedState)
     ).apply(instance, CatalystFlingerStateComponent::new));
 
-    public static StreamCodec<ByteBuf, CatalystFlingerStateComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(CatalystFlingerStateComponent.CODEC);
+    public static StreamCodec<ByteBuf, CatalystFlingerStateComponent> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.VAR_INT, CatalystFlingerStateComponent::timer,
+        ByteBufCodecs.VAR_INT, CatalystFlingerStateComponent::state,
+        ByteBufCodecs.VAR_INT, CatalystFlingerStateComponent::stashedState,
+        CatalystFlingerStateComponent::new
+    );
 
 }

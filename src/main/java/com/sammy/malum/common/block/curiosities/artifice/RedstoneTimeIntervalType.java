@@ -1,10 +1,15 @@
 package com.sammy.malum.common.block.curiosities.artifice;
 
-import com.sammy.malum.common.block.curiosities.artifice.waveform.WaveformDiodeBlockEntity;
-import net.minecraft.network.chat.Component;
-import net.minecraft.util.StringRepresentable;
-
 import java.util.Locale;
+
+import com.sammy.malum.common.block.curiosities.artifice.waveform.WaveformDiodeBlockEntity;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ByIdMap;
+import net.minecraft.util.StringRepresentable;
 
 public enum RedstoneTimeIntervalType implements StringRepresentable {
     REDSTONE_TICK("redstone_tick", 2),
@@ -12,6 +17,7 @@ public enum RedstoneTimeIntervalType implements StringRepresentable {
     MINUTE("minute", 1200);
 
     public static final EnumCodec<RedstoneTimeIntervalType> CODEC = StringRepresentable.fromEnum(RedstoneTimeIntervalType::values);
+    public static final StreamCodec<ByteBuf, RedstoneTimeIntervalType> STREAM_CODEC = ByteBufCodecs.idMapper(ByIdMap.continuous(RedstoneTimeIntervalType::ordinal, values(), ByIdMap.OutOfBoundsStrategy.CLAMP), RedstoneTimeIntervalType::ordinal);
 
     public final String name;
     public final int timeScale;

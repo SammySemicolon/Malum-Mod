@@ -1,18 +1,23 @@
 package com.sammy.malum.visual_effects.networked.wind_gust;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.visual_effects.block.WindTunnelParticleEffects;
-import com.sammy.malum.visual_effects.networked.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.level.*;
-import net.neoforged.api.distmarker.*;
-import team.lodestar.lodestone.systems.network.particle.*;
+import java.util.Optional;
 
-import java.util.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.visual_effects.block.WindTunnelParticleEffects;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 
 public class WindTrailParticleEffect extends MalumNetworkedParticleEffectType<WindTrailParticleEffect.WindTrailParticleEffectData> {
 
@@ -23,7 +28,12 @@ public class WindTrailParticleEffect extends MalumNetworkedParticleEffectType<Wi
                 Codec.INT.fieldOf("duration").forGetter(WindTrailParticleEffectData::duration)
         ).apply(instance, WindTrailParticleEffectData::new));
 
-        public static final StreamCodec<ByteBuf, WindTrailParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, WindTrailParticleEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, WindTrailParticleEffectData::target,
+            ByteBufCodecs.VAR_INT, WindTrailParticleEffectData::delay,
+            ByteBufCodecs.VAR_INT, WindTrailParticleEffectData::duration,
+            WindTrailParticleEffectData::new
+        );
     }
 
     public WindTrailParticleEffect(String id) {

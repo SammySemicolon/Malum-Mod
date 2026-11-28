@@ -1,23 +1,25 @@
 package com.sammy.malum.core.systems.artifice;
 
-import com.mojang.datafixers.util.Pair;
-import com.mojang.serialization.Codec;
-import com.sammy.malum.MalumMod;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
-
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
-import java.util.function.Predicate;
+
+import javax.annotation.Nullable;
+
+import com.mojang.serialization.Codec;
+import com.sammy.malum.MalumMod;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 
 public class ArtificeAttributeType {
 
     public static final ArrayList<ArtificeAttributeType> CRUCIBLE_ATTRIBUTES = new ArrayList<>();
 
     public static final Codec<ArtificeAttributeType> CODEC = ResourceLocation.CODEC.xmap(ArtificeAttributeType::getAttribute, f -> f.id);
+    public static final StreamCodec<ByteBuf, ArtificeAttributeType> STREAM_CODEC = ResourceLocation.STREAM_CODEC.map(ArtificeAttributeType::getAttribute, ArtificeAttributeType::getId);
 
     public static final ArtificeAttributeType FOCUSING_SPEED = create(
             MalumMod.malumPath("focusing_speed"), d -> d.focusingSpeed).setDefaultValue(1).build();

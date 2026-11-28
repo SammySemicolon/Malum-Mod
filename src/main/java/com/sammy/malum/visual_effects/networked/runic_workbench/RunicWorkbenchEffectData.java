@@ -1,12 +1,12 @@
 package com.sammy.malum.visual_effects.networked.runic_workbench;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import io.netty.buffer.*;
-import net.minecraft.core.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.world.item.*;
-import team.lodestar.lodestone.systems.network.particle.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
 
 public record RunicWorkbenchEffectData(ItemStack primaryInput, ItemStack secondaryInput) implements NetworkedParticleEffectExtraData {
     public static final Codec<RunicWorkbenchEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -14,5 +14,9 @@ public record RunicWorkbenchEffectData(ItemStack primaryInput, ItemStack seconda
             ItemStack.CODEC.fieldOf("secondaryInput").forGetter(RunicWorkbenchEffectData::secondaryInput)
     ).apply(instance, RunicWorkbenchEffectData::new));
 
-    public static final StreamCodec<ByteBuf, RunicWorkbenchEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, RunicWorkbenchEffectData> STREAM_CODEC = StreamCodec.composite(
+        ItemStack.STREAM_CODEC, RunicWorkbenchEffectData::primaryInput,
+        ItemStack.STREAM_CODEC, RunicWorkbenchEffectData::secondaryInput,
+        RunicWorkbenchEffectData::new
+    );
 }

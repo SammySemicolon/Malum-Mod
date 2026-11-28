@@ -1,17 +1,22 @@
 package com.sammy.malum.visual_effects.networked.geas;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.visual_effects.*;
-import com.sammy.malum.visual_effects.networked.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.level.*;
-import net.neoforged.api.distmarker.*;
-import team.lodestar.lodestone.systems.network.particle.*;
+import java.util.Optional;
 
-import java.util.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.visual_effects.GeasParticleEffects;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class LifeweaverHealingBeamParticleEffect extends MalumNetworkedParticleEffectType<LifeweaverHealingBeamParticleEffect.LifeweaverHealingBeamEffectData> {
 
@@ -21,7 +26,11 @@ public class LifeweaverHealingBeamParticleEffect extends MalumNetworkedParticleE
                 Codec.INT.fieldOf("sourceId").forGetter(LifeweaverHealingBeamEffectData::sourceId)
         ).apply(instance, LifeweaverHealingBeamEffectData::new));
 
-        public static final StreamCodec<ByteBuf, LifeweaverHealingBeamEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, LifeweaverHealingBeamEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, LifeweaverHealingBeamEffectData::targetId,
+            ByteBufCodecs.VAR_INT, LifeweaverHealingBeamEffectData::sourceId,
+            LifeweaverHealingBeamEffectData::new
+        );
     }
 
     public LifeweaverHealingBeamParticleEffect(String id) {

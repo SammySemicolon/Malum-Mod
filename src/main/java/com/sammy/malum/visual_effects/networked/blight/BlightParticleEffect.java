@@ -1,14 +1,17 @@
 package com.sammy.malum.visual_effects.networked.blight;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.visual_effects.networked.*;
-import io.netty.buffer.*;
-import net.minecraft.core.*;
-import net.minecraft.network.codec.*;
-import team.lodestar.lodestone.systems.network.particle.*;
+import java.util.List;
+import java.util.Optional;
 
-import java.util.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 public abstract class BlightParticleEffect extends MalumNetworkedParticleEffectType<BlightParticleEffect.BlightEffectData> {
 
@@ -17,7 +20,10 @@ public abstract class BlightParticleEffect extends MalumNetworkedParticleEffectT
                 BlockPos.CODEC.listOf().fieldOf("affectedArea").forGetter(BlightEffectData::affectedArea)
         ).apply(instance, BlightEffectData::new));
 
-        public static final StreamCodec<ByteBuf, BlightEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, BlightEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.<ByteBuf, BlockPos>list().apply(BlockPos.STREAM_CODEC), BlightEffectData::affectedArea,
+            BlightEffectData::new
+        );
     }
     public BlightParticleEffect(String id) {
         super(id);

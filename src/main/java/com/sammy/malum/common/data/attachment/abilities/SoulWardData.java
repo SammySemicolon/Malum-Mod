@@ -1,16 +1,19 @@
 package com.sammy.malum.common.data.attachment.abilities;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.config.*;
-import com.sammy.malum.registry.common.*;
-import com.sammy.malum.registry.common.sound.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.config.CommonConfig;
+import com.sammy.malum.registry.common.MalumAttachmentTypes;
+import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.sound.MalumSoundEvents;
+import io.netty.buffer.ByteBuf;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 public class SoulWardData {
 
@@ -19,7 +22,11 @@ public class SoulWardData {
             Codec.DOUBLE.optionalFieldOf("soul_ward_cooldown", 0d).forGetter(SoulWardData::getSoulWardCooldown)
     ).apply(obj, SoulWardData::new));
 
-    public static StreamCodec<ByteBuf, SoulWardData> STREAM_CODEC = ByteBufCodecs.fromCodec(SoulWardData.CODEC);
+    public static StreamCodec<ByteBuf, SoulWardData> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.DOUBLE, SoulWardData::getSoulWard,
+        ByteBufCodecs.DOUBLE, SoulWardData::getSoulWardCooldown,
+        SoulWardData::new
+    );
 
     private double soulWard;
     private double soulWardCooldown;

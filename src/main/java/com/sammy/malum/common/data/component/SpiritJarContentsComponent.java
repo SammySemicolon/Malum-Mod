@@ -1,13 +1,15 @@
 package com.sammy.malum.common.data.component;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import com.sammy.malum.core.systems.spirit.SpiritLike;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.world.item.*;
-import org.jetbrains.annotations.*;
+import io.netty.buffer.ByteBuf;
+import org.jetbrains.annotations.NotNull;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
 
 public record SpiritJarContentsComponent(SpiritArcanaType spirit, int count) implements SpiritLike {
     public static Codec<SpiritJarContentsComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -15,7 +17,11 @@ public record SpiritJarContentsComponent(SpiritArcanaType spirit, int count) imp
             Codec.INT.fieldOf("count").forGetter(SpiritJarContentsComponent::count)
     ).apply(instance, SpiritJarContentsComponent::new));
 
-    public static StreamCodec<ByteBuf, SpiritJarContentsComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(SpiritJarContentsComponent.CODEC);
+    public static StreamCodec<ByteBuf, SpiritJarContentsComponent> STREAM_CODEC = StreamCodec.composite(
+        SpiritArcanaType.STREAM_CODEC, SpiritJarContentsComponent::spirit,
+        ByteBufCodecs.VAR_INT, SpiritJarContentsComponent::count,
+        SpiritJarContentsComponent::new
+    );
 
     public SpiritJarContentsComponent(SpiritLike spirit, int count) {
         this(spirit.getSpirit(), count);

@@ -2,15 +2,17 @@ package com.sammy.malum.common.data.attachment;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.sammy.malum.config.*;
-import com.sammy.malum.registry.common.*;
-import com.sammy.malum.registry.common.sound.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.Player;
+import com.sammy.malum.config.CommonConfig;
+import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.sound.MalumSoundEvents;
+import io.netty.buffer.ByteBuf;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 public class StaffAbilityData {
 
@@ -19,7 +21,11 @@ public class StaffAbilityData {
             Codec.FLOAT.optionalFieldOf("staffChargeProgress", 0f).forGetter(c -> c.staffChargeDebtCooldown)
     ).apply(obj, StaffAbilityData::new));
 
-    public static StreamCodec<ByteBuf, StaffAbilityData> STREAM_CODEC = ByteBufCodecs.fromCodec(StaffAbilityData.CODEC);
+    public static StreamCodec<ByteBuf, StaffAbilityData> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.VAR_INT, c -> c.staffChargeDebt,
+        ByteBufCodecs.FLOAT, c -> c.staffChargeDebtCooldown,
+        StaffAbilityData::new
+    );
 
     private int staffChargeDebt;
     private float staffChargeDebtCooldown;

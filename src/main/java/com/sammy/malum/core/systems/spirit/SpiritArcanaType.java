@@ -19,7 +19,7 @@ public class SpiritArcanaType implements SpiritLike {
 
     public static final Codec<Holder<SpiritArcanaType>> HOLDER_CODEC = MalumSpiritTypes.SPIRIT_TYPES_REGISTRY.holderByNameCodec();
     public static final Codec<SpiritArcanaType> CODEC = MalumSpiritTypes.SPIRIT_TYPES_REGISTRY.byNameCodec();
-    public static StreamCodec<ByteBuf, SpiritArcanaType> STREAM_CODEC = ByteBufCodecs.fromCodec(SpiritArcanaType.CODEC);
+    public static StreamCodec<ByteBuf, SpiritArcanaType> STREAM_CODEC = ByteBufCodecs.idMapper(MalumSpiritTypes.SPIRIT_TYPES_REGISTRY);
 
     private final SpiritColorProperties colorProperties;
     private final DeferredHolder<Item, SpiritShardItem> spiritShard;

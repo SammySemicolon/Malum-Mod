@@ -1,23 +1,22 @@
 package com.sammy.malum.visual_effects.networked.geas;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.visual_effects.GeasParticleEffects;
-import com.sammy.malum.visual_effects.networked.*;
-import com.sammy.malum.visual_effects.networked.sap.*;
-import io.netty.buffer.*;
-import net.minecraft.core.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.level.*;
-import team.lodestar.lodestone.systems.network.*;
-import net.minecraft.nbt.*;
-import net.minecraft.world.entity.*;
-import net.neoforged.api.distmarker.*;
-import team.lodestar.lodestone.systems.network.particle.*;
+import java.util.Optional;
 
-import java.util.*;
-import java.util.function.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.visual_effects.GeasParticleEffects;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class WyrdReconstructionReviveParticleEffect extends MalumNetworkedParticleEffectType<WyrdReconstructionReviveParticleEffect.WyrdReconstructionEffectData> {
 
@@ -26,7 +25,10 @@ public class WyrdReconstructionReviveParticleEffect extends MalumNetworkedPartic
                 Codec.INT.fieldOf("entityID").forGetter(WyrdReconstructionEffectData::entityID)
         ).apply(instance, WyrdReconstructionEffectData::new));
 
-        public static final StreamCodec<ByteBuf, WyrdReconstructionEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, WyrdReconstructionEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, WyrdReconstructionEffectData::entityID,
+            WyrdReconstructionEffectData::new
+        );
     }
 
     public WyrdReconstructionReviveParticleEffect(String id) {

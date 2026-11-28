@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.common.block.curiosities.artifice.ArtificeTinkeringInfo;
 import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalType;
 import io.netty.buffer.ByteBuf;
+
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -15,6 +16,10 @@ public record SpiritDiodeConfigurationInfo(RedstoneTimeIntervalType type,
             Codec.INT.fieldOf("frequency").forGetter(SpiritDiodeConfigurationInfo::frequency)
     ).apply(instance, SpiritDiodeConfigurationInfo::new));
 
-    public static StreamCodec<ByteBuf, SpiritDiodeConfigurationInfo> STREAM_CODEC = ByteBufCodecs.fromCodec(SpiritDiodeConfigurationInfo.CODEC);
+    public static StreamCodec<ByteBuf, SpiritDiodeConfigurationInfo> STREAM_CODEC = StreamCodec.composite(
+        RedstoneTimeIntervalType.STREAM_CODEC, SpiritDiodeConfigurationInfo::type,
+        ByteBufCodecs.VAR_INT, SpiritDiodeConfigurationInfo::frequency,
+        SpiritDiodeConfigurationInfo::new
+    );
 
 }
