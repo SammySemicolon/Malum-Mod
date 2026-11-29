@@ -1,30 +1,23 @@
 package com.sammy.malum.visual_effects.networked.sap;
 
-import com.mojang.datafixers.util.Either;
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.EitherCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.visual_effects.SapParticleEffects;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.level.Level;
-import net.minecraft.core.*;
-import net.minecraft.util.*;
-import net.minecraft.world.phys.*;
-import net.neoforged.api.distmarker.*;
-import team.lodestar.lodestone.helpers.*;
-import team.lodestar.lodestone.modules.core.easing.Easing;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
-import team.lodestar.lodestone.modules.rendering.particle.standard.world.*;
 
-import java.util.*;
-import java.util.function.*;
-
-import static com.sammy.malum.visual_effects.SpiritLightSpecs.spiritLightSpecs;
+import net.minecraft.core.Direction;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class SapCollectionParticleEffect extends MalumNetworkedParticleEffectType<SapCollectionParticleEffect.SapCollectionEffectData> {
 
@@ -34,7 +27,11 @@ public class SapCollectionParticleEffect extends MalumNetworkedParticleEffectTyp
                 Codec.INT.fieldOf("trackedEntity").forGetter(SapCollectionEffectData::trackedEntity)
         ).apply(instance, SapCollectionEffectData::new));
 
-        public static final StreamCodec<ByteBuf, SapCollectionEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, SapCollectionEffectData> STREAM_CODEC = StreamCodec.composite(
+            Direction.STREAM_CODEC, SapCollectionEffectData::direction,
+            ByteBufCodecs.VAR_INT, SapCollectionEffectData::trackedEntity,
+            SapCollectionEffectData::new
+        );
     }
 
     public SapCollectionParticleEffect(String id) {

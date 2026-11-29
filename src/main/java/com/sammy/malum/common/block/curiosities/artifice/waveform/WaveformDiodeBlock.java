@@ -11,7 +11,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -25,22 +24,24 @@ import team.lodestar.lodestone.modules.toolkit.block.LodestoneEntityBlock;
 
 import java.util.EnumSet;
 
-public abstract class WaveformDiodeBlock<T extends SpiritDiodeBlockEntity> extends LodestoneEntityBlock<T> {
+public abstract class WaveformDiodeBlock<T extends WaveformDiodeBlockEntity> extends LodestoneEntityBlock<T> {
 
     public static final VoxelShape SHAPE = box(0, 0, 0, 16, 2, 16);
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+
+    public static final BooleanProperty POWERING = BooleanProperty.create("powering");
+    public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
     public WaveformDiodeBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(POWERED, false).setValue(OPEN, false).setValue(FACING, Direction.NORTH));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(POWERING, false).setValue(POWERED, false).setValue(OPEN, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(POWERED, OPEN, FACING);
+        builder.add(FACING, POWERING, POWERED, OPEN);
     }
 
     @Override
@@ -48,79 +49,80 @@ public abstract class WaveformDiodeBlock<T extends SpiritDiodeBlockEntity> exten
         return SHAPE;
     }
 
-    /**
-     * Should update blockstates.
-     * Return true if further updates are required.
-     */
-    public abstract boolean processUpdate(Level level, BlockPos pos, BlockState state, T diode, int cachedSignal, int liveSignal);
+    public abstract void processInputSignal(Level level, BlockPos pos, BlockState state, T diode, ScheduledRedstoneValue input);
 
-    /**
-     * Should not update blockstates or Block Entity data.
-     * Return true if the blockstate or signal output needs to change.
-     */
-    public abstract boolean shouldUpdateWhenNeighborChanged(Level level, BlockPos pos, BlockState state, T diode, int liveSignal);
+    public abstract void processOutputSignal(Level level, BlockPos pos, BlockState state, T diode, ScheduledRedstoneValue output, int liveInput);
 
-
-    public int redstoneTicksUntilUpdate(Level level, BlockPos pos, BlockState state, T diode, int cachedSignal, int liveSignal) {
+    public int getRedstonePulseDelay(Level level, BlockPos pos, BlockState state, T diode) {
         return Math.max(diode.getAdjustedFrequency(), 1);
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
-        if (!level.getBlockTicks().willTickThisTick(pos, this)) {
-            if (level.getBlockEntity(pos) instanceof SpiritDiodeBlockEntity spiritDiode) {
-                var direction = state.getValue(FACING);
-                int liveSignal = level.getSignal(pos.relative(direction), direction);
-                if (shouldUpdateWhenNeighborChanged(level, pos, state, (T) spiritDiode, liveSignal)) {
-                    if (spiritDiode.cachedInputSignal == -1) {
-                        spiritDiode.cachedInputSignal = liveSignal;
-                    }
-                    int delay = redstoneTicksUntilUpdate(level, pos, state, (T) spiritDiode, liveSignal, liveSignal);
-                    level.scheduleTick(pos, this, delay);
-                    if (level instanceof ServerLevel serverLevel) {
-                        spiritDiode.updateAnimation(serverLevel, pos, liveSignal);
-                    }
-                }
-            }
+        if (level.getBlockTicks().willTickThisTick(pos, this)) {
+            return;
         }
+        if (!(level.getBlockEntity(pos) instanceof WaveformDiodeBlockEntity diode)) {
+            return;
+        }
+        if (diode.scheduledInput != null || diode.scheduledOutput != null) {
+            return;
+        }
+        T cazt = (T) diode;
+        var direction = state.getValue(FACING);
+        var signalPos = pos.relative(direction);
+        int liveSignal = level.getSignal(signalPos, direction);
+        if (liveSignal == cazt.inputSignal) {
+            return;
+        }
+        cazt.scheduleInputChange(liveSignal);
     }
 
     @Override
     @SuppressWarnings("unchecked")
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.getBlockEntity(pos) instanceof SpiritDiodeBlockEntity spiritDiode) {
-            var direction = state.getValue(FACING);
-            int cachedSignal = spiritDiode.cachedInputSignal;
-            if (cachedSignal == -1) {
-                cachedSignal = 0;
-            }
-            int liveSignal = level.getSignal(pos.relative(direction), direction);
-            if (processUpdate(level, pos, state, (T) spiritDiode, cachedSignal, liveSignal)) {
-                int delay = redstoneTicksUntilUpdate(level, pos, state, (T) spiritDiode, cachedSignal, liveSignal);
-                level.scheduleTick(pos, this, delay);
-                spiritDiode.updateAnimation(level, pos, cachedSignal);
-            }
-            spiritDiode.cachedInputSignal = -1;
+        if (!(level.getBlockEntity(pos) instanceof WaveformDiodeBlockEntity diode)) {
+            return;
         }
+        T cazt = (T) diode;
+        var direction = state.getValue(FACING);
+        var signalPos = pos.relative(direction);
+        int liveSignal = level.getSignal(signalPos, direction);
+        var input = diode.scheduledInput;
+        var output = diode.scheduledOutput;
+        if (input != null) {
+            input.setPreviousValue(diode.inputSignal);
+            diode.inputSignal = input.getValue();
+            diode.scheduledInput = null;
+            processInputSignal(level, pos, state, cazt, input);
+        }
+        else if (output != null) {
+            output.setPreviousValue(diode.outputSignal);
+            diode.outputSignal = output.getValue();
+            diode.scheduledOutput = null;
+            processOutputSignal(level, pos, state, cazt, output, liveSignal);
+        }
+        updateState(level, pos, state, cazt);
     }
 
     public void updateState(Level level, BlockPos pos, BlockState state, T diode) {
-        boolean shouldBePowered = diode.getOutputSignal() != 0;
-        boolean isPowered = state.getValue(POWERED);
-        if (shouldBePowered != isPowered)
-            level.setBlock(pos, state.setValue(WaveformDiodeBlock.POWERED, shouldBePowered), 2);
-
-        notifyNeighborsInFront(level, pos, state);
+        boolean hasSignal = diode.getInputSignal() != 0;
+        boolean hasOutput = diode.getOutputSignal() != 0;
+        var newState = state.setValue(POWERED, hasSignal).setValue(POWERING, hasOutput);
+        if (!state.equals(newState)) {
+            level.setBlock(pos, newState, 2);
+        }
+        notifyNeighborsInFront(level, pos, state.getValue(FACING));
     }
 
-    public void notifyNeighborsInFront(Level level, BlockPos pos, BlockState state) {
-        var direction = state.getValue(FACING);
-        if (!EventHooks.onNeighborNotify(level, pos, level.getBlockState(pos), EnumSet.of(direction.getOpposite()), false).isCanceled()) {
-            var blockpos = pos.relative(direction.getOpposite());
-            level.neighborChanged(blockpos, this, pos);
-            level.updateNeighborsAtExceptFromFacing(blockpos, this, direction);
+    public void notifyNeighborsInFront(Level level, BlockPos pos, Direction direction) {
+        if (EventHooks.onNeighborNotify(level, pos, level.getBlockState(pos), EnumSet.of(direction.getOpposite()), false).isCanceled()) {
+            return;
         }
+        var blockpos = pos.relative(direction.getOpposite());
+        level.neighborChanged(blockpos, this, pos);
+        level.updateNeighborsAtExceptFromFacing(blockpos, this, direction);
     }
 
     @Override
@@ -130,20 +132,18 @@ public abstract class WaveformDiodeBlock<T extends SpiritDiodeBlockEntity> exten
 
     @Override
     public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction direction) {
-        Direction facing = state.getValue(FACING);
-        return facing == direction || facing.getOpposite() == direction;
+        var facing = state.getValue(FACING);
+        return facing.getAxis().test(direction);
     }
 
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
-		if (state.getValue(POWERED)) {
-			if (state.getValue(FACING) == side) {
-				BlockEntity blockentity = level.getBlockEntity(pos);
-				if (blockentity instanceof SpiritDiodeBlockEntity spiritDiode) {
-					return spiritDiode.getOutputSignal();
-				}
-			}
-		}
+        if (!state.getValue(POWERING) || state.getValue(FACING) != side) {
+            return 0;
+        }
+        if (level.getBlockEntity(pos) instanceof WaveformDiodeBlockEntity diode) {
+            return diode.getOutputSignal();
+        }
         return 0;
 	}
 

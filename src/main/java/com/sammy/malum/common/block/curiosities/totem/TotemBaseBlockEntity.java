@@ -2,13 +2,16 @@ package com.sammy.malum.common.block.curiosities.totem;
 
 import com.sammy.malum.*;
 import com.sammy.malum.common.data.listener.rite.*;
+import com.sammy.malum.common.spiritrite.effect.arcane.UndirectedRiteEffect;
 import com.sammy.malum.core.systems.rite.*;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import com.sammy.malum.registry.common.block.*;
 import com.sammy.malum.registry.common.sound.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
+import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.server.level.*;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +25,9 @@ import java.util.*;
 public class TotemBaseBlockEntity extends LodestoneBlockEntity {
 
     private static final int INTERVAL = 20;
+    // The tick at which each pole lights up, probably a better method to do it
+    public static final int[] UNDIRECTED_POLE_TICKS = {0, 20, 40, 68, 94};
+    public static final int UNDIRECTED_ACTIVATION_TICK = 240;
 
     public enum TotemBaseState {
         INACTIVE,
@@ -36,6 +42,8 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
     protected int totemHeight;
     protected int timer;
     protected int timerPause;
+    protected boolean undirectedSequence;
+    protected int sequenceTicks;
 
     public TotemBaseBlockEntity(LodestoneBlockEntityType<? extends TotemBaseBlockEntity> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -57,6 +65,8 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
         compound.putInt("totemHeight", totemHeight);
         compound.putInt("timer", timer);
         compound.putInt("timerPause", timerPause);
+        compound.putBoolean("undirectedSequence", undirectedSequence);
+        compound.putInt("sequenceTicks", sequenceTicks);
         super.saveAdditional(compound, registries);
     }
 
@@ -73,7 +83,20 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
         totemHeight = compound.getInt("totemHeight");
         timer = compound.getInt("timer");
         timerPause = compound.getInt("timerPause");
+        undirectedSequence = compound.getBoolean("undirectedSequence");
+        sequenceTicks = compound.getInt("sequenceTicks");
+        if (level != null && level.isClientSide && state.equals(TotemBaseState.ACTIVE)) {
+            TotemSoundInstance.playSound(this);
+        }
         super.loadAdditional(compound, pRegistries);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && level.isClientSide && state.equals(TotemBaseState.ACTIVE)) {
+            TotemSoundInstance.playSound(this);
+        }
     }
 
     @Override
@@ -81,6 +104,10 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
         switch (state) {
             case ACTIVE -> updateRite(level);
             case ASSEMBLING -> {
+                if (undirectedSequence) {
+                    tickUndirectedSequence(level);
+                    return;
+                }
                 timer--;
                 if (timer <= 0) {
                     var polePos = worldPosition.above(totemHeight + 1);
@@ -88,16 +115,59 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
                         timer = INTERVAL;
                         addTotemPole(level, pole);
                     } else {
-                        var rite = SpiritRiteTypeReloadListener.DATA.findMatching(level, this);
-                        if (rite == null) {
-                            setState(level, TotemBaseState.INACTIVE);
-                            return;
-                        }
-                        this.rite = rite;
-                        setTotemPoleState(level, TotemPoleBlockEntity.TotemPoleState.ACTIVE);
-                        setState(level, TotemBaseState.ACTIVE);
+                        completeAssembly(level);
                     }
                 }
+            }
+        }
+    }
+
+    private void tickUndirectedSequence(ServerLevel level) {
+        int tick = sequenceTicks++;
+        if (tick < UNDIRECTED_ACTIVATION_TICK) {
+            if (totemHeight < UNDIRECTED_POLE_TICKS.length
+                    && tick == UNDIRECTED_POLE_TICKS[totemHeight]
+                    && level.getBlockEntity(worldPosition.above(totemHeight + 1)) instanceof TotemPoleBlockEntity pole) {
+                addTotemPole(level, pole);
+            }
+            return;
+        }
+        if (completeAssembly(level)) {
+            updateRite(level);
+        }
+    }
+
+    private boolean completeAssembly(ServerLevel level) {
+        var rite = SpiritRiteTypeReloadListener.DATA.findMatching(level, this);
+        if (rite == null) {
+            setState(level, TotemBaseState.INACTIVE);
+            return false;
+        }
+        this.rite = rite;
+        setTotemPoleState(level, TotemPoleBlockEntity.TotemPoleState.ACTIVE);
+        setState(level, TotemBaseState.ACTIVE);
+        return true;
+    }
+
+    private boolean predictsUndirectedRite(ServerLevel level) {
+        int height = 0;
+        while (level.getBlockEntity(worldPosition.above(height + 1)) instanceof TotemPoleBlockEntity) {
+            height++;
+        }
+        int previousHeight = totemHeight;
+        totemHeight = height;
+        var match = SpiritRiteTypeReloadListener.DATA.findMatching(level, this);
+        totemHeight = previousHeight;
+        return match != null && match.getEffect() instanceof UndirectedRiteEffect;
+    }
+
+    //I have no idea how to stop sounds, but this works for now?
+    private void stopUndirectedSequenceSound(ServerLevel level) {
+        var packet = new ClientboundStopSoundPacket(MalumSoundEvents.UNDIRECTED_RITE_SEQUENCE.getId(), SoundSource.BLOCKS);
+        var center = worldPosition.getCenter();
+        for (ServerPlayer player : level.players()) {
+            if (player.distanceToSqr(center) < 64 * 64) {
+                player.connection.send(packet);
             }
         }
     }
@@ -185,7 +255,7 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
 
     public void addTotemPole(ServerLevel level, TotemPoleBlockEntity pole) {
         totemHeight++;
-        pole.bind(level,this, totemHeight);
+        pole.bind(level, this, totemHeight, !undirectedSequence);
         BlockStateHelper.updateState(level, worldPosition);
     }
 
@@ -193,13 +263,24 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
         if (state.equals(newState)) {
             return;
         }
+        if (newState.equals(TotemBaseState.ASSEMBLING)) {
+            undirectedSequence = predictsUndirectedRite(level);
+            sequenceTicks = 0;
+            if (undirectedSequence) {
+                playSound(MalumSoundEvents.UNDIRECTED_RITE_SEQUENCE.get());
+            }
+        }
         if (newState.equals(TotemBaseState.INACTIVE)) {
+            if (undirectedSequence && state.equals(TotemBaseState.ASSEMBLING)) {
+                stopUndirectedSequenceSound(level);
+            }
+            undirectedSequence = false;
             playSound(MalumSoundEvents.TOTEM_CANCELLED.get());
             setTotemPoleState(level, TotemPoleBlockEntity.TotemPoleState.INACTIVE);
             totemHeight = 0;
             rite = null;
         }
-        if (newState.equals(TotemBaseState.ACTIVE)) {
+        if (newState.equals(TotemBaseState.ACTIVE) && !undirectedSequence) {
             playSound(MalumSoundEvents.TOTEM_ACTIVATED.get());
         }
         this.state = newState;

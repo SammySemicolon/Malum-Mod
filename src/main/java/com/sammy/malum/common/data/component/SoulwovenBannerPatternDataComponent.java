@@ -1,19 +1,23 @@
 package com.sammy.malum.common.data.component;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.*;
-import com.sammy.malum.registry.common.MalumContent;
-import com.sammy.malum.registry.common.item.*;
-import io.netty.buffer.*;
-import net.minecraft.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.resources.*;
-import net.minecraft.world.item.*;
+import java.util.ArrayList;
+import java.util.List;
 
-import javax.annotation.*;
-import java.util.*;
+import javax.annotation.Nullable;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.MalumMod;
+import com.sammy.malum.registry.common.MalumContent;
+import com.sammy.malum.registry.common.item.MalumDataComponents;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.Util;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 //TODO: Define patterns actually as a data map or smth, storing the texturePath and translationKey here rather than just an id that points to said information kinda sucks
 public record SoulwovenBannerPatternDataComponent(ResourceLocation type, ResourceLocation texturePath, String translationKey) {
@@ -23,7 +27,11 @@ public record SoulwovenBannerPatternDataComponent(ResourceLocation type, Resourc
             ResourceLocation.CODEC.fieldOf("texture").forGetter(SoulwovenBannerPatternDataComponent::texturePath)
     ).apply(instance, SoulwovenBannerPatternDataComponent::new));
 
-    public static StreamCodec<ByteBuf, SoulwovenBannerPatternDataComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(SoulwovenBannerPatternDataComponent.CODEC);
+    public static StreamCodec<ByteBuf, SoulwovenBannerPatternDataComponent> STREAM_CODEC = StreamCodec.composite(
+        ResourceLocation.STREAM_CODEC, SoulwovenBannerPatternDataComponent::type,
+        ResourceLocation.STREAM_CODEC, SoulwovenBannerPatternDataComponent::texturePath,
+        SoulwovenBannerPatternDataComponent::new
+    );
 
     public static final List<SoulwovenBannerPatternDataComponent> REGISTERED_PATTERNS = new ArrayList<>();
 

@@ -1,9 +1,11 @@
 package com.sammy.malum.common.data.attachment.gear;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 public class CurioData {
 
@@ -12,7 +14,11 @@ public class CurioData {
             Codec.INT.optionalFieldOf("hiddenBladeNecklaceCooldown", 0).forGetter(c -> c.hiddenBladeNecklaceCooldown)
     ).apply(obj, CurioData::new));
 
-    public static StreamCodec<ByteBuf, CurioData> STREAM_CODEC = ByteBufCodecs.fromCodec(CurioData.CODEC);
+    public static StreamCodec<ByteBuf, CurioData> STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.VAR_INT, c -> c.watcherNecklaceCooldown,
+        ByteBufCodecs.VAR_INT, c -> c.hiddenBladeNecklaceCooldown,
+        CurioData::new
+    );
 
     public int watcherNecklaceCooldown;
     public int hiddenBladeNecklaceCooldown;

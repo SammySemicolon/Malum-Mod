@@ -4,10 +4,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.common.block.curiosities.sorcery.soul_brazier.SoulBrazierBlockEntity;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 
 public record SoulBrazierStateEffectData(
         SoulBrazierBlockEntity.BrazierState state) implements NetworkedParticleEffectExtraData {
@@ -15,5 +15,8 @@ public record SoulBrazierStateEffectData(
             StringRepresentable.fromEnum(SoulBrazierBlockEntity.BrazierState::values).fieldOf("size").forGetter(SoulBrazierStateEffectData::state)
     ).apply(instance, SoulBrazierStateEffectData::new));
 
-    public static final StreamCodec<ByteBuf, SoulBrazierStateEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, SoulBrazierStateEffectData> STREAM_CODEC = StreamCodec.composite(
+        SoulBrazierBlockEntity.BrazierState.STREAM_CODEC, SoulBrazierStateEffectData::state,
+        SoulBrazierStateEffectData::new
+    );
 }

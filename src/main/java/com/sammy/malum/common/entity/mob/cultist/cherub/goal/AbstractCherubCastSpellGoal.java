@@ -12,6 +12,7 @@ public abstract class AbstractCherubCastSpellGoal extends Goal {
 
     protected final CherubCultist cherub;
 
+    protected LivingEntity cachedTarget;
     protected int spellProgress;
 
     public AbstractCherubCastSpellGoal(CherubCultist cherub) {
@@ -23,15 +24,12 @@ public abstract class AbstractCherubCastSpellGoal extends Goal {
 
     protected abstract int getInterval();
 
-    protected abstract LivingEntity getTarget();
+    protected abstract LivingEntity findTarget();
 
     protected abstract void castSpell(@Nullable LivingEntity target);
 
     @Override
     public boolean canUse() {
-        if (getTarget() == null) {
-            return false;
-        }
         if (cherub.isScared()) {
             return false;
         }
@@ -39,14 +37,21 @@ public abstract class AbstractCherubCastSpellGoal extends Goal {
             return false;
         }
         if (cherub.getRandom().nextFloat() < 0.05f) {
-            return cherub.isTargetWithinRadius(getTarget(), getRange());
+            var target = findTarget();
+            if (target == null) {
+                return false;
+            }
+            if (cherub.isTargetWithinRadius(target, getRange())) {
+                cachedTarget = target;
+                return true;
+            }
         }
         return false;
     }
 
     @Override
     public boolean canContinueToUse() {
-        if (getTarget() == null) {
+        if (cachedTarget == null) {
             return false;
         }
         if (cherub.hasCastSpellRecently(getInterval())) {
@@ -63,17 +68,21 @@ public abstract class AbstractCherubCastSpellGoal extends Goal {
     }
 
     @Override
+    public void stop() {
+        cachedTarget = null;
+    }
+
+    @Override
     public void tick() {
         super.tick();
-        var target = getTarget();
-        if (target != null) {
-            cherub.faceTarget(target);
+        if (cachedTarget != null) {
+            cherub.faceTarget(cachedTarget);
         }
         spellProgress++;
         if (spellProgress >= CherubCultist.SPELL_DURATION) {
             spellProgress = 0;
-            if (target != null) {
-                castSpell(target);
+            if (cachedTarget != null) {
+                castSpell(cachedTarget);
             }
             stop();
         }

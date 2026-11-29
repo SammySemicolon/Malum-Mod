@@ -123,10 +123,16 @@ public class TotemPoleBlockEntity extends LodestoneBlockEntity {
     }
 
     public void bind(ServerLevel level, TotemBaseBlockEntity totemBase, int index) {
+        bind(level, totemBase, index, true);
+    }
+
+    public void bind(ServerLevel level, TotemBaseBlockEntity totemBase, int index, boolean playChargeSound) {
         float pitch = 0.8f + 0.2f * index;
         this.state = TotemPoleState.CHARGING;
         this.basePos = totemBase.getBlockPos();
-        level.playSound(null, worldPosition, MalumSoundEvents.TOTEM_CHARGE.get(), SoundSource.BLOCKS, 1, pitch);
+        if (playChargeSound) {
+            level.playSound(null, worldPosition, MalumSoundEvents.TOTEM_CHARGE.get(), SoundSource.BLOCKS, 1, pitch);
+        }
         MalumParticleEffectTypes.TOTEM_POLE_ACTIVATED.createEffect()
                 .at(worldPosition).color(spirit)
                 .spawn(level);

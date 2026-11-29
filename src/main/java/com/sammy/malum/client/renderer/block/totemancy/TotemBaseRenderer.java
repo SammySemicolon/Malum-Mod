@@ -33,74 +33,76 @@ public class TotemBaseRenderer implements BlockEntityRenderer<TotemBaseBlockEnti
 
     @Override
     public void render(TotemBaseBlockEntity blockEntityIn, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
-        if (STAFF_TRACKER.isVisible()) {
-            var riteType = blockEntityIn.getRite();
-            if (riteType == null) {
-                return;
-            }
-            float held = STAFF_TRACKER.getDelta(partialTicks);
-            float eased = Easing.SINE_IN_OUT.ease(held);
-            var spirit = riteType.getIdentifyingSpirit();
-            var riteEffect = riteType.getEffect();
-            if (riteEffect instanceof SpiritRiteEntityEffect<?> entityEffect) {
-                int size = entityEffect.getEffectRange();
-                if (size > 1) {
-                    size = size * 2 + 1;
-                }
-                float distortion = 6f + size;
-
-
-                var border = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_BORDER)
-                        .addUniformData(UniformData.create()
-                                .setUniform("Speed", 1500f)
-                                .setUniform("Distortion", distortion)
-                                .build()
-                        );
-                var squiggles = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_SQUIGGLES)
-                        .addUniformData(UniformData.create()
-                                .setUniform("Speed", 2500f)
-                                .setUniform("Distortion", distortion * 2f)
-                                .build()
-                        );
-                var checkerboard = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_CHECKERBOARD)
-                        .addUniformData(UniformData.create()
-                                .setUniform("Speed", 500f)
-                                .setUniform("Distortion", distortion / 2f)
-                                .build()
-                        );
-
-                poseStack.pushPose();
-                poseStack.translate(0.5f, 0.5f, 0.5f);
-                for (int i = 0; i < 2; i++) {
-                    float cubeSize = i == 0 ? size : -size;
-                    var primaryColor = i == 0 ? spirit.getPrimaryColor() : spirit.getSecondaryColor();
-                    var secondaryColor = i == 0 ? spirit.getSecondaryColor() : spirit.getPrimaryColor();
-                    CubeVertexData borderArea = CubeVertexData.makeCubePositions(cubeSize)
-                            .applyWobble(0, 0.5f, 0.01f)
-                            .scale(1.1f);
-                    CubeVertexData squiggleArea = CubeVertexData.makeCubePositions(cubeSize)
-                            .applyWobble(0.2f, 0.7f, 0.02f)
-                            .scale(1.09f);
-                    CubeVertexData checkerboardArea = CubeVertexData.makeCubePositions(cubeSize)
-                            .applyWobble(0.5f, 0, 0.03f)
-                            .scale(1.08f);
-
-                    var builder = SpiritBasedWorldVFXBuilder.create(spirit);
-                    builder
-                            .setRenderType(border)
-                            .setColor(primaryColor, 0.95f * eased)
-                            .renderCube(poseStack, borderArea);
-                    builder
-                            .setRenderType(squiggles)
-                            .setColor(secondaryColor, 0.8f * eased)
-                            .renderCube(poseStack, squiggleArea);
-                    builder
-                            .setRenderType(checkerboard)
-                            .setColor(primaryColor, 0.6f * eased)
-                            .renderCube(poseStack, checkerboardArea);
-                }
-                poseStack.popPose();
-            }
+        if (!STAFF_TRACKER.isVisible()) {
+            return;
         }
+        var riteType = blockEntityIn.getRite();
+        if (riteType == null) {
+            return;
+        }
+        float held = STAFF_TRACKER.getDelta(partialTicks);
+        float eased = Easing.SINE_IN_OUT.ease(held);
+        var spirit = riteType.getIdentifyingSpirit();
+        var riteEffect = riteType.getEffect();
+        if (!(riteEffect instanceof SpiritRiteEntityEffect<?> entityEffect)) {
+            return;
+        }
+        int size = entityEffect.getEffectRange();
+        if (size > 1) {
+            size = size * 2 + 1;
+        }
+        float distortion = 6f + size;
+
+
+        var border = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_BORDER)
+                .addUniformData(UniformData.create()
+                        .setUniform("Speed", 1500f)
+                        .setUniform("Distortion", distortion)
+                        .build()
+                );
+        var squiggles = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_SQUIGGLES)
+                .addUniformData(UniformData.create()
+                        .setUniform("Speed", 2500f)
+                        .setUniform("Distortion", distortion * 2f)
+                        .build()
+                );
+        var checkerboard = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_CHECKERBOARD)
+                .addUniformData(UniformData.create()
+                        .setUniform("Speed", 500f)
+                        .setUniform("Distortion", distortion / 2f)
+                        .build()
+                );
+
+        poseStack.pushPose();
+        poseStack.translate(0.5f, 0.5f, 0.5f);
+        for (int i = 0; i < 2; i++) {
+            float cubeSize = i == 0 ? size : -size;
+            var primaryColor = i == 0 ? spirit.getPrimaryColor() : spirit.getSecondaryColor();
+            var secondaryColor = i == 0 ? spirit.getSecondaryColor() : spirit.getPrimaryColor();
+            CubeVertexData borderArea = CubeVertexData.makeCubePositions(cubeSize)
+                    .applyWobble(0, 0.5f, 0.01f)
+                    .scale(1.1f);
+            CubeVertexData squiggleArea = CubeVertexData.makeCubePositions(cubeSize)
+                    .applyWobble(0.2f, 0.7f, 0.02f)
+                    .scale(1.09f);
+            CubeVertexData checkerboardArea = CubeVertexData.makeCubePositions(cubeSize)
+                    .applyWobble(0.5f, 0, 0.03f)
+                    .scale(1.08f);
+
+            var builder = SpiritBasedWorldVFXBuilder.create(spirit);
+            builder
+                    .setRenderType(border)
+                    .setColor(primaryColor, 0.95f * eased)
+                    .renderCube(poseStack, borderArea);
+            builder
+                    .setRenderType(squiggles)
+                    .setColor(secondaryColor, 0.8f * eased)
+                    .renderCube(poseStack, squiggleArea);
+            builder
+                    .setRenderType(checkerboard)
+                    .setColor(primaryColor, 0.6f * eased)
+                    .renderCube(poseStack, checkerboardArea);
+        }
+        poseStack.popPose();
     }
 }

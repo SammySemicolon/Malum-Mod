@@ -1,0 +1,30 @@
+{
+  "type": "malum:enscription",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:mushroom_fields",
+      "lakes": false,
+      "features": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "malum:composite_stone",
+          "height": 200
+        },
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:air",
+          "height": 20
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

@@ -1,63 +1,123 @@
 {
   "variants": {
-    "facing=east,open=false,powered=false": {
+    "facing=east,open=false,powered=false,powering=false": {
       "model": "malum:block/wavebanker",
       "y": 270
     },
-    "facing=east,open=false,powered=true": {
-      "model": "malum:block/wavebanker",
+    "facing=east,open=false,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_powering",
       "y": 270
     },
-    "facing=east,open=true,powered=false": {
-      "model": "malum:block/wavebanker",
+    "facing=east,open=false,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_powered",
       "y": 270
     },
-    "facing=east,open=true,powered=true": {
-      "model": "malum:block/wavebanker",
+    "facing=east,open=false,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_powered_and_powering",
       "y": 270
     },
-    "facing=north,open=false,powered=false": {
+    "facing=east,open=true,powered=false,powering=false": {
+      "model": "malum:block/wavebanker_open",
+      "y": 270
+    },
+    "facing=east,open=true,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_open",
+      "y": 270
+    },
+    "facing=east,open=true,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_open",
+      "y": 270
+    },
+    "facing=east,open=true,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_open",
+      "y": 270
+    },
+    "facing=north,open=false,powered=false,powering=false": {
       "model": "malum:block/wavebanker",
       "y": 180
     },
-    "facing=north,open=false,powered=true": {
-      "model": "malum:block/wavebanker",
+    "facing=north,open=false,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_powering",
       "y": 180
     },
-    "facing=north,open=true,powered=false": {
-      "model": "malum:block/wavebanker",
+    "facing=north,open=false,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_powered",
       "y": 180
     },
-    "facing=north,open=true,powered=true": {
-      "model": "malum:block/wavebanker",
+    "facing=north,open=false,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_powered_and_powering",
       "y": 180
     },
-    "facing=south,open=false,powered=false": {
+    "facing=north,open=true,powered=false,powering=false": {
+      "model": "malum:block/wavebanker_open",
+      "y": 180
+    },
+    "facing=north,open=true,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_open",
+      "y": 180
+    },
+    "facing=north,open=true,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_open",
+      "y": 180
+    },
+    "facing=north,open=true,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_open",
+      "y": 180
+    },
+    "facing=south,open=false,powered=false,powering=false": {
       "model": "malum:block/wavebanker"
     },
-    "facing=south,open=false,powered=true": {
-      "model": "malum:block/wavebanker"
+    "facing=south,open=false,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_powering"
     },
-    "facing=south,open=true,powered=false": {
-      "model": "malum:block/wavebanker"
+    "facing=south,open=false,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_powered"
     },
-    "facing=south,open=true,powered=true": {
-      "model": "malum:block/wavebanker"
+    "facing=south,open=false,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_powered_and_powering"
     },
-    "facing=west,open=false,powered=false": {
+    "facing=south,open=true,powered=false,powering=false": {
+      "model": "malum:block/wavebanker_open"
+    },
+    "facing=south,open=true,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_open"
+    },
+    "facing=south,open=true,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_open"
+    },
+    "facing=south,open=true,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_open"
+    },
+    "facing=west,open=false,powered=false,powering=false": {
       "model": "malum:block/wavebanker",
       "y": 90
     },
-    "facing=west,open=false,powered=true": {
-      "model": "malum:block/wavebanker",
+    "facing=west,open=false,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_powering",
       "y": 90
     },
-    "facing=west,open=true,powered=false": {
-      "model": "malum:block/wavebanker",
+    "facing=west,open=false,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_powered",
       "y": 90
     },
-    "facing=west,open=true,powered=true": {
-      "model": "malum:block/wavebanker",
+    "facing=west,open=false,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_powered_and_powering",
+      "y": 90
+    },
+    "facing=west,open=true,powered=false,powering=false": {
+      "model": "malum:block/wavebanker_open",
+      "y": 90
+    },
+    "facing=west,open=true,powered=false,powering=true": {
+      "model": "malum:block/wavebanker_open",
+      "y": 90
+    },
+    "facing=west,open=true,powered=true,powering=false": {
+      "model": "malum:block/wavebanker_open",
+      "y": 90
+    },
+    "facing=west,open=true,powered=true,powering=true": {
+      "model": "malum:block/wavebanker_open",
       "y": 90
     }
   }

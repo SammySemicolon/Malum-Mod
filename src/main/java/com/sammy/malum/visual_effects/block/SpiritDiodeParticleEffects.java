@@ -14,7 +14,6 @@ import team.lodestar.lodestone.modules.rendering.particle.standard.ParticleEffec
 import team.lodestar.lodestone.modules.rendering.particle.standard.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.modules.rendering.particle.standard.data.GenericParticleData;
 import team.lodestar.lodestone.modules.rendering.particle.standard.data.color.ColorParticleData;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.spin.SpinParticleData;
 import team.lodestar.lodestone.modules.rendering.particle.standard.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.modules.rendering.particle.standard.world.LodestoneWorldParticle;
 import team.lodestar.lodestone.modules.rendering.particle.standard.world.behaviors.*;
@@ -23,32 +22,21 @@ import java.util.function.Consumer;
 
 public class SpiritDiodeParticleEffects {
 
-    public static void openSpiritDiode(NetworkedParticleEffectPositionData positionData, MalumNetworkedParticleEffectColorData colorData) {
+    public static void toggleSpiritDiode(NetworkedParticleEffectPositionData positionData, MalumNetworkedParticleEffectColorData colorData, boolean state) {
         ClientLevel level = Minecraft.getInstance().level;
         var random = level.random;
 
-        for (int i = 0; i < 2; i++) {
+        var position = positionData.getAsBlockPos().getBottomCenter();
+        for (int i = 0; i < 4; i++) {
             int lifeDelay = i * 3;
-            float yVelocity = Easing.SINE_IN_OUT.asWeighedRandom(random, 0.01f, 0.02f);
-            var square = waveformSquare(level, positionData.getAsVector(), colorData.getColor());
+            float yVelocity = (state ? 1 : -1) * Easing.SINE_IN_OUT.asWeighedRandom(random, 0.02f, 0.04f);
+            float offset = state ? 0f : 0.4f;
+
+            var square = waveformSquare(level, position.add(0, offset, 0), colorData.getColor());
             square.getBuilder()
                     .setBehavior(DirectionalParticleBehavior.directional())
                     .setLifeDelay(lifeDelay)
                     .setMotion(0, yVelocity, 0);
-            square.spawnParticles();
-        }
-    }
-    public static void closeSpiritDiode(NetworkedParticleEffectPositionData positionData, MalumNetworkedParticleEffectColorData colorData) {
-        ClientLevel level = Minecraft.getInstance().level;
-        var random = level.random;
-
-        for (int i = 0; i < 4; i++) {
-            int lifeDelay = i * 2;
-            var square = waveformSquare(level, positionData.getAsVector(), colorData.getColor());
-            square.getBuilder()
-                    .setSpinData(SpinParticleData.createRandomDirection(random, 2f, 0).setEasing(Easing.EXPO_OUT).build())
-                    .modifyScaleData(d -> d.multiplyValue(2f))
-                    .setLifeDelay(lifeDelay);
             square.spawnParticles();
         }
     }

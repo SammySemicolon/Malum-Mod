@@ -11,6 +11,7 @@ import com.sammy.malum.registry.common.sound.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.resources.*;
+import net.minecraft.util.Mth;
 import org.joml.*;
 import org.lwjgl.opengl.*;
 import team.lodestar.lodestone.registry.client.*;
@@ -177,35 +178,35 @@ public class SubspaceEntryObject extends ProgressionEntryObject {
 
     public static void renderSubspace(GuiGraphics graphics, int x, int y, int size, float delta) {
         ExtendedShaderInstance shaderInstance = LodestoneShaders.MANUAL_NINE_SLICE.getShaderInstance();
-        shaderInstance.safeGetUniform("YFrequency").set(10f);
-        shaderInstance.safeGetUniform("XFrequency").set(10f);
-        shaderInstance.safeGetUniform("Speed").set(400f);
-        shaderInstance.safeGetUniform("Intensity").set(100f);
-        shaderInstance.safeGetUniform("UVCoordinates").set(new Vector4f(-1f, 2f, -1f, 2f));
-        shaderInstance.safeGetUniform("Size").set(3f,3f);
+//        shaderInstance.safeGetUniform("YFrequency").set(10f);
+//        shaderInstance.safeGetUniform("XFrequency").set(10f);
+//        shaderInstance.safeGetUniform("Speed").set(400f);
+//        shaderInstance.safeGetUniform("Intensity").set(100f);
+//        shaderInstance.safeGetUniform("UVCoordinates").set(new Vector4f(-1f, 2f, -1f, 2f));
+
+        float alpha = Easing.SINE_OUT.ease(delta);
+        float value = Mth.floor(size / 48f);
+
+
+        shaderInstance.safeGetUniform("Size").set(value,value);
 
         ScreenVFXBuilder builder = VFXBuilders.createScreen()
                 .setShader(shaderInstance)
-                .setAlpha(delta);
+                .setTexture(SUBSPACE_TEXTURE)
+                .setPositionWithWidth(x, y, size, size)
+                .setAlpha(alpha);
 
         RenderSystem.enableBlend();
-        RenderSystem.enableDepthTest();
-        renderSubspaceTexture(graphics, builder, x, y, size);
-        builder.setAlpha(0.2f * delta);
-        RenderSystem.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
-        shaderInstance.safeGetUniform("Speed").set(800f);
-        shaderInstance.applyUniformDefaults();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.disableDepthTest();
+
+        if (delta < 0.95f) {
+            float darken = delta / 0.95f;
+            float v = darken * darken;
+            builder.setColor(v, v, v);
+        }
+        builder.blit(graphics);
+
+        shaderInstance.applyUniformDefaults();
         RenderSystem.disableBlend();
     }
-
-    public static void renderSubspaceTexture(GuiGraphics graphics, ScreenVFXBuilder builder, int x, int y, int size) {
-        builder.setTexture(SUBSPACE_TEXTURE).setPositionWithWidth(x, y, size, size).blit(graphics.pose());
-    }
-
-    public static void renderGlowTexture(GuiGraphics graphics, ScreenVFXBuilder builder, int x, int y) {
-        builder.setTexture(GLOW_TEXTURE).setPositionWithWidth(x, y, 32, 32).blit(graphics.pose());
-    }
-
 }

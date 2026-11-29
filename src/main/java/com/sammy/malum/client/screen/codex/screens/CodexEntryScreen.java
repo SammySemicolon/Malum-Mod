@@ -160,7 +160,7 @@ public class CodexEntryScreen extends AbstractMalumCodexScreen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (ClientConfig.SCROLL_DIRECTION.getConfigValue()) {
+        if (ClientConfig.CONFIG.scrollDirection.getValue()) {
             scrollY = -scrollY;
         }
         if (scrollY > 0) {

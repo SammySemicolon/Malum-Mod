@@ -1,21 +1,15 @@
 package com.sammy.malum.client.scarf;
 
-import com.mojang.blaze3d.vertex.*;
 import com.sammy.malum.config.ClientConfig;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
-import net.minecraft.core.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.client.event.*;
-import org.joml.*;
-import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.registry.client.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
-import team.lodestar.lodestone.systems.rendering.*;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.*;
 import team.lodestar.lodestone.systems.rendering.trail.*;
@@ -135,7 +129,7 @@ public class ScarfRenderHandler {
             float alpha = this.alpha;
             if (entity.equals(minecraft.cameraEntity)) {
                 if (minecraft.options.getCameraType().isFirstPerson()) {
-                    alpha *= ClientConfig.SCARF_OPACITY.getConfigValue();
+                    alpha *= ClientConfig.CONFIG.scarfOpacity.getValue();
                 }
             }
             if (alpha <= 0) {

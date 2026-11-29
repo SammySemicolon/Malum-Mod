@@ -1,14 +1,18 @@
 package com.sammy.malum.core.systems.registry;
 
-import com.mojang.datafixers.util.*;
-import com.mojang.serialization.*;
-import io.netty.buffer.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.codec.*;
+import java.util.Optional;
+import java.util.function.Function;
 
-import java.util.*;
-import java.util.function.*;
+import com.mojang.datafixers.util.Pair;
+import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 //TODO: Move to lodestone
 public class RegistryCodecBuddy<T> {
@@ -22,7 +26,7 @@ public class RegistryCodecBuddy<T> {
     public RegistryCodecBuddy(Registry<T> registry, String defaultEntryName) {
         this.holderCodec = registry.holderByNameCodec();
         this.codec = registry.byNameCodec();
-        this.streamCodec = ByteBufCodecs.fromCodec(codec);
+        this.streamCodec = ByteBufCodecs.idMapper(registry);
         this.defaultEntryName = defaultEntryName;
     }
 

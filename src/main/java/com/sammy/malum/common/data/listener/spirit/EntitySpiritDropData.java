@@ -74,7 +74,7 @@ public class EntitySpiritDropData {
         if (entity.getMaxHealth() >= 60f)
             return Optional.of(SpiritDataReloadListener.DEFAULT_BOSS_SPIRIT_DATA);
 
-        if (!CommonConfig.USE_DEFAULT_SPIRIT_VALUES.getConfigValue())
+        if (!CommonConfig.CONFIG.USE_DEFAULT_SPIRIT_VALUES.getValue())
             return Optional.empty();
 
         return switch (entity.getType().getCategory()) {

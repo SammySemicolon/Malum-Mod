@@ -1,0 +1,27 @@
+{
+  "vertex": "lodestone:screen/screen_generic",
+  "fragment": "malum:waveform/redstone_oscillation",
+  "samplers": [
+    { "name": "Sampler0" }
+  ],
+  "uniforms": [
+    { "name": "GameTime", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    { "name": "ColorModulator", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+    { "name": "LumiTransparency", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "Width", "type": "float", "count": 1, "values": [ 32.0 ] },
+    { "name": "Height", "type": "float", "count": 1, "values": [ 32.0 ] },
+
+    { "name": "Speed", "type": "float", "count": 1, "values": [ 2000 ] },
+    { "name": "TimeOffset", "type": "float", "count": 1, "values": [ 0 ] },
+
+    { "name": "XFrequency", "type": "float", "count": 1, "values": [ 5 ] },
+    { "name": "YFrequency", "type": "float", "count": 1, "values": [ 5 ] },
+    { "name": "XIntensity", "type": "float", "count": 1, "values": [ 0.05 ] },
+    { "name": "YIntensity", "type": "float", "count": 1, "values": [ 0.05 ] },
+    { "name": "UVCoordinates", "type": "float", "count": 4, "values": [ 0.0, 1.0, 0.0, 1.0 ] },
+    { "name": "OscillationFrequency", "type": "float", "count": 1, "values": [ 0 ] },
+    { "name": "OscillationPullRadius", "type": "float", "count": 1, "values": [ 0.25 ] }
+  ]
+}

@@ -1,20 +1,21 @@
 package com.sammy.malum.visual_effects.networked.staff;
 
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
 import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
 import io.netty.buffer.ByteBuf;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
-
-import java.util.Optional;
 
 public abstract class BoltImpactParticleEffect extends MalumNetworkedParticleEffectType<BoltImpactParticleEffect.BoltImpactEffectData> {
 
@@ -23,7 +24,10 @@ public abstract class BoltImpactParticleEffect extends MalumNetworkedParticleEff
                 Vec3.CODEC.fieldOf("direction").forGetter(BoltImpactEffectData::direction)
         ).apply(instance, BoltImpactEffectData::new));
 
-        public static final StreamCodec<ByteBuf, BoltImpactEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, BoltImpactEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VECTOR3F.map(Vec3::new, Vec3::toVector3f), BoltImpactEffectData::direction,
+            BoltImpactEffectData::new
+        );
     }
 
     public BoltImpactParticleEffect(String id) {

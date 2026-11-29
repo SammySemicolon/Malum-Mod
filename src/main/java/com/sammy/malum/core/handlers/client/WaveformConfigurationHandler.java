@@ -60,7 +60,7 @@ public class WaveformConfigurationHandler {
                     screen = new GustGizmoConfigurationScreen(igniter, igniter != gustGizmo);
                 }
             }
-            else if (entity instanceof SpiritDiodeBlockEntity spiritDiode) {
+            else if (entity instanceof WaveformDiodeBlockEntity spiritDiode) {
                 screen = new DiodeValueConfigurationScreen(spiritDiode);
             }
             minecraft.setScreen(screen);

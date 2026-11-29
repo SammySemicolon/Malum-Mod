@@ -1,21 +1,24 @@
 package com.sammy.malum.visual_effects.networked.brazier;
 
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.sammy.malum.common.block.curiosities.sorcery.soul_brazier.*;
+import com.sammy.malum.common.block.curiosities.sorcery.soul_brazier.SoulBrazierBlockEntity;
 import com.sammy.malum.visual_effects.block.SoulBindingBrazierParticleEffects;
-import com.sammy.malum.visual_effects.networked.*;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.*;
-import net.neoforged.api.distmarker.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 
-import java.util.Optional;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 
 public class SoulBrazierAcceptSacrificeParticleEffect extends MalumNetworkedParticleEffectType<SoulBrazierAcceptSacrificeParticleEffect.SoulBrazierEntityEffectData> {
 
@@ -24,7 +27,10 @@ public class SoulBrazierAcceptSacrificeParticleEffect extends MalumNetworkedPart
                 Codec.INT.fieldOf("entityId").forGetter(SoulBrazierEntityEffectData::entityId)
         ).apply(instance, SoulBrazierEntityEffectData::new));
 
-        public static final StreamCodec<ByteBuf, SoulBrazierEntityEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, SoulBrazierEntityEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, SoulBrazierEntityEffectData::entityId,
+            SoulBrazierEntityEffectData::new
+        );
     }
 
     public SoulBrazierAcceptSacrificeParticleEffect(String id) {

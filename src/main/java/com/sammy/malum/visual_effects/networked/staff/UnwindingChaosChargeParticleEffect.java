@@ -1,32 +1,38 @@
 package com.sammy.malum.visual_effects.networked.staff;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
-import com.sammy.malum.registry.common.*;
-import com.sammy.malum.visual_effects.networked.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.util.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.phys.*;
-import net.neoforged.api.distmarker.*;
-import team.lodestar.lodestone.registry.common.particle.*;
-import team.lodestar.lodestone.modules.core.easing.Easing;
-import team.lodestar.lodestone.systems.network.particle.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.color.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.render_types.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.world.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.world.behaviors.*;
-import team.lodestar.lodestone.modules.rendering.particle.standard.world.options.*;
-
-import java.awt.*;
-import java.util.*;
-import java.util.function.*;
-
 import static com.sammy.malum.visual_effects.SpiritLightSpecs.spiritLightSpecs;
+
+import java.awt.Color;
+import java.util.Optional;
+import java.util.function.Consumer;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
+import com.sammy.malum.registry.common.MalumParticles;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectType;
+import io.netty.buffer.ByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.modules.rendering.particle.standard.data.GenericParticleData;
+import team.lodestar.lodestone.modules.rendering.particle.standard.data.color.ColorParticleData;
+import team.lodestar.lodestone.modules.rendering.particle.standard.render_types.LodestoneWorldParticleRenderType;
+import team.lodestar.lodestone.modules.rendering.particle.standard.world.LodestoneWorldParticle;
+import team.lodestar.lodestone.modules.rendering.particle.standard.world.behaviors.SparkParticleBehavior;
+import team.lodestar.lodestone.modules.rendering.particle.standard.world.options.WorldParticleOptions;
+import team.lodestar.lodestone.registry.common.particle.LodestoneParticleTypes;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 public class UnwindingChaosChargeParticleEffect extends MalumNetworkedParticleEffectType<UnwindingChaosChargeParticleEffect.UnwindingChaosChargeEffectData> {
 
@@ -35,7 +41,10 @@ public class UnwindingChaosChargeParticleEffect extends MalumNetworkedParticleEf
                 Codec.INT.fieldOf("entityId").forGetter(UnwindingChaosChargeEffectData::entityId)
         ).apply(instance, UnwindingChaosChargeEffectData::new));
 
-        public static final StreamCodec<ByteBuf, UnwindingChaosChargeEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, UnwindingChaosChargeEffectData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, UnwindingChaosChargeEffectData::entityId,
+            UnwindingChaosChargeEffectData::new
+        );
     }
 
     public UnwindingChaosChargeParticleEffect(String id) {

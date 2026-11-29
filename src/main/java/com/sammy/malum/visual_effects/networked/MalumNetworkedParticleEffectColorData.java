@@ -1,17 +1,21 @@
 package com.sammy.malum.visual_effects.networked;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
-import com.sammy.malum.core.systems.spirit.SpiritLike;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.color.*;
-
-import java.util.*;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
+import com.sammy.malum.core.systems.spirit.SpiritLike;
+import io.netty.buffer.ByteBuf;
+import team.lodestar.lodestone.modules.rendering.particle.standard.data.color.ColorParticleData;
+import team.lodestar.lodestone.modules.rendering.particle.standard.data.color.ColorParticleDataWrapper;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 public class MalumNetworkedParticleEffectColorData extends NetworkedParticleEffectColorData {
 
@@ -21,6 +25,11 @@ public class MalumNetworkedParticleEffectColorData extends NetworkedParticleEffe
     ).apply(instance, MalumNetworkedParticleEffectColorData::new));
 
     public static final StreamCodec<ByteBuf, MalumNetworkedParticleEffectColorData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+//    public static final StreamCodec<ByteBuf, MalumNetworkedParticleEffectColorData> STREAM_CODEC = StreamCodec.composite(
+//        ColorParticleData.STREAM_CODEC, data -> data.colors, // TODO: ColorParticleData.STREAM_CODEC needs to be impl'd first before using this
+//        ByteBufCodecs.<ByteBuf, SpiritArcanaType>list().apply(SpiritArcanaType.STREAM_CODEC), data -> data.spirits,
+//        MalumNetworkedParticleEffectColorData::new
+//    );
 
     private final List<SpiritArcanaType> spirits;
     public int colorCycleCounter;

@@ -104,18 +104,21 @@ public class MalumBlockSoundEvents {
     public static final MalumBlockSoundType ARCANE_ROCK_ARTIFICE = new MalumBlockSoundType("arcane_rock_artifice");
 
     //Spirit Diodes
-    public static final MalumBlockSoundType SPIRIT_DIODE = new MalumBlockSoundType("spirit_diode");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SPIRIT_DIODE_OPEN = MalumSoundEvents.registerVariable("spirit_diode_open");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SPIRIT_DIODE_CLOSE = MalumSoundEvents.registerVariable("spirit_diode_close");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SPIRIT_DIODE_CONFIGURATION_DRAG = MalumSoundEvents.registerVariable("spirit_diode_ticks");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SPIRIT_DIODE_CONFIGURATION_CLICK = MalumSoundEvents.registerVariable("spirit_diode_ticks_ferociously");
+    public static final MalumBlockSoundType WAVEFORM_DIODE = new MalumBlockSoundType("waveform_diode");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEFORM_CONFIG_OPEN = MalumSoundEvents.registerVariable("waveform_diode_opened");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEFORM_CONFIG_CLOSE = MalumSoundEvents.registerVariable("waveform_diode_closed");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEFORM_CONFIG_DRAG = MalumSoundEvents.registerVariable("waveform_diode_ticks");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEFORM_CONFIG_CLICK = MalumSoundEvents.registerVariable("waveform_diode_ticks_ferociously");
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> WAVECHARGER_CHARGE = MalumSoundEvents.registerFixed("wavecharger_charges", 8f);
-    public static final DeferredHolder<SoundEvent, SoundEvent> WAVECHARGER_RELEASE = MalumSoundEvents.registerFixed("wavecharger_releases", 8f);
-    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEBANKER_STORE = MalumSoundEvents.registerFixed("wavebanker_stores", 8f);
-    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEBANKER_RELEASE = MalumSoundEvents.registerFixed("wavebanker_releases", 8f);
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVECHARGER_GAIN = MalumSoundEvents.registerFixed("wavecharger_gains_charge", 8f);
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVECHARGER_DROP = MalumSoundEvents.registerFixed("wavecharger_drops_charge", 8f);
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEBANKER_STORE = MalumSoundEvents.registerFixed("wavebanker_stores_charge", 8f);
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVEBANKER_DROP = MalumSoundEvents.registerFixed("wavebanker_releases_charge", 8f);
+
     public static final DeferredHolder<SoundEvent, SoundEvent> WAVEBREAKER_STORE = MalumSoundEvents.registerFixed("wavebreaker_stores", 8f);
     public static final DeferredHolder<SoundEvent, SoundEvent> WAVEBREAKER_RELEASE = MalumSoundEvents.registerFixed("wavebreaker_releases", 8f);
+
     public static final DeferredHolder<SoundEvent, SoundEvent> WAVEMAKER_PULSE = MalumSoundEvents.registerFixed("wavemaker_pulses", 4f);
 
     //Decoration

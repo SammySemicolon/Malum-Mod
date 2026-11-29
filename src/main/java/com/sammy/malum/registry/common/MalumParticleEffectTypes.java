@@ -19,8 +19,7 @@ import com.sammy.malum.visual_effects.networked.nitrate.*;
 import com.sammy.malum.visual_effects.networked.repair_pylon.*;
 import com.sammy.malum.visual_effects.networked.runic_workbench.*;
 import com.sammy.malum.visual_effects.networked.sap.SapCollectionParticleEffect;
-import com.sammy.malum.visual_effects.networked.spirit_diode.WaveformDiodeCloseParticleEffect;
-import com.sammy.malum.visual_effects.networked.spirit_diode.WaveformDiodeOpenParticleEffect;
+import com.sammy.malum.visual_effects.networked.spirit_diode.WaveformDiodeToggleStateParticleEffect;
 import com.sammy.malum.visual_effects.networked.spirit_mote.*;
 import com.sammy.malum.visual_effects.networked.staff.*;
 import com.sammy.malum.visual_effects.networked.totem.*;
@@ -92,8 +91,7 @@ public class MalumParticleEffectTypes {
 //    public static final NetworkedParticleEffectType RITUAL_PLINTH_FAILURE = new RitualPlinthFailureParticleEffect("ritual_plinth_failure");
 
     //Waveform Diode
-    public static final WaveformDiodeOpenParticleEffect WAVEFORM_DIODE_OPEN = new WaveformDiodeOpenParticleEffect("waveform_diode_open");
-    public static final WaveformDiodeCloseParticleEffect WAVEFORM_DIODE_CLOSE = new WaveformDiodeCloseParticleEffect("waveform_diode_close");
+    public static final WaveformDiodeToggleStateParticleEffect WAVEFORM_DIODE_TOGGLE = new WaveformDiodeToggleStateParticleEffect("waveform_diode_toggle");
 
     //Slash Effects
     public static final ScytheSlashParticleEffect SCYTHE_SLASH = new ScytheSlashParticleEffect("scythe_slash");

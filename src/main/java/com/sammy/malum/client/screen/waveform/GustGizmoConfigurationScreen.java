@@ -40,6 +40,12 @@ public class GustGizmoConfigurationScreen extends AbstractValueConfigurationScre
         this.modified = gustIgniter.modified;
     }
 
+    @Override
+    protected void init() {
+        super.init();
+        updateMousePosition();
+    }
+
     public static Component getTitleComponent(LodestoneBlockEntity blockEntity) {
         if (blockEntity instanceof GustIgniterBlockEntity igniter) {
             var igniterPos = igniter.getBlockPos();
@@ -59,8 +65,8 @@ public class GustGizmoConfigurationScreen extends AbstractValueConfigurationScre
 
     @Override
     public void updateMousePosition(double mouseX, double mouseY) {
-        double newMouseX = Mth.clamp(mouseX, dialLeft, dialRight);
-        double newMouseY = dialBottom - strength * 2;
+        double newMouseX = Mth.clamp(mouseX, containerLeft, containerRight);
+        double newMouseY = containerBottom - strength * 2;
         setCursor(newMouseX, newMouseY);
     }
 
@@ -75,13 +81,13 @@ public class GustGizmoConfigurationScreen extends AbstractValueConfigurationScre
 
     @Override
     public void mouseMoved(double mouseX, double mouseY) {
-        if (!disableMouse) {
-            if (isHovering(mouseX, mouseY, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT)) {
-                double offsetY = (dialBottom - mouseY) / 2;
+        if (isNaturalMovement) {
+            if (isHovering(mouseX, mouseY, containerLeft, containerTop, DIAL_WIDTH, DIAL_HEIGHT)) {
+                double offsetY = (containerBottom - mouseY) / 2;
                 strength = clampStrength(Mth.ceil(offsetY));
             }
         }
-        disableMouse = false;
+        super.mouseMoved(mouseX, mouseY);
     }
 
     @Override
@@ -109,14 +115,14 @@ public class GustGizmoConfigurationScreen extends AbstractValueConfigurationScre
         for (int i = 0; i < 2; i++) {
             boolean isModified = i == 1;
             Component text = getModeText(isModified);
-            renderTextWidget(guiGraphics, text, dialLeft - BORDER_SIZE, dialTop + 13 * i, isModified == modified, partialTick);
+            renderTextWidget(guiGraphics, text, containerLeft - GRADIENT_PADDING, containerTop + 13 * i, isModified == modified, partialTick);
         }
 
-        renderBorderBackground(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
-        renderDial(guiGraphics, dialLeft, dialTop);
-        renderBorder(guiGraphics, dialLeft, dialTop, DIAL_WIDTH, DIAL_HEIGHT);
+        renderGradientBackground(guiGraphics, containerLeft, containerTop, DIAL_WIDTH, DIAL_HEIGHT);
+        renderDial(guiGraphics, containerLeft, containerTop);
+        renderContainer(guiGraphics, containerLeft, containerTop, DIAL_WIDTH, DIAL_HEIGHT);
         var text = Component.literal(FORMAT.format(strength));
-        renderText(guiGraphics, text, xDialCenter + 0.5f - font.width(text) / 2f, yDialCenter + 0.5f - font.lineHeight / 2f, true, partialTick);
+        renderRedstoneText(guiGraphics, text, xContainerCenter + 0.5f - font.width(text) / 2f, yContainerCenter + 0.5f - font.lineHeight / 2f, true, partialTick);
     }
 
     @Override
