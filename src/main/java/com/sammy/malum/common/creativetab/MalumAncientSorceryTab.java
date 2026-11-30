@@ -225,6 +225,8 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
                                 Materials.MALIGNANT_LEAD
                         ).nextLine()
                         .addItems(
+                                Materials.SOULED_IRON_INGOT,
+                                Materials.SOULED_IRON_NUGGET,
                                 Materials.SOUL_STAINED_STEEL_INGOT,
                                 Materials.SOUL_STAINED_STEEL_NUGGET,
                                 Materials.HALLOWED_GOLD_INGOT,
