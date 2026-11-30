@@ -8,7 +8,7 @@
   ],
   "input": {
     "count": 12,
-    "item": "malum:soul_stained_steel_plating"
+    "item": "malum:soul_stained_steel_ingot"
   },
   "result": "malum:pact_of_the_fortress",
   "spirits": [

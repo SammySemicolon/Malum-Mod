@@ -132,7 +132,7 @@ public class ArtificeSpiritInfusionRecipes {
 
         new SpiritInfusionRecipeBuilder(ALCHEMICAL_CALX, 4, MalumContent.Focusing.SHIELDING_APPARATUS, 1)
                 .addSpirit(ARCANE_SPIRIT, 8)
-                .addExtraItem(SOUL_STAINED_STEEL_PLATING, 2)
+                .addExtraItem(SOUL_STAINED_STEEL_INGOT, 2)
                 .addExtraItem(REFINED_SOULSTONE, 2)
                 .save(recipeOutput);
 

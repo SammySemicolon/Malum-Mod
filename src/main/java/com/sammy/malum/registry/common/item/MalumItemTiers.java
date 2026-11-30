@@ -9,9 +9,11 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 @SuppressWarnings("NullableProblems")
-public enum MalumItemTiers implements Tier{
+public enum MalumItemTiers implements Tier {
     ARCHAIC_SLATE(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 500, 4.5f, 4, MalumContent.Materials.CTHONIC_GOLD_FRAGMENT),
-    SOUL_STAINED_STEEL(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1250, 7.5f, 16, MalumContent.Materials.SOUL_STAINED_STEEL_INGOT),
+
+    SOULED_IRON(BlockTags.INCORRECT_FOR_IRON_TOOL, 600, 6.5f, 16, MalumContent.Materials.SOULED_IRON_INGOT),
+    SOUL_STAINED_STEEL(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1250, 7.5f, 24, MalumContent.Materials.SOUL_STAINED_STEEL_INGOT),
 
     RAVENOUS(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1500, 7.5f, 24, MalumContent.Materials.GRIM_TALC),
     SPELLWEAVING_TOOLS(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1500, 5f, 24, MalumContent.Materials.CTHONIC_GOLD),

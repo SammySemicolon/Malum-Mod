@@ -6,17 +6,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import team.lodestar.lodestone.registry.common.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
 import java.util.List;
 
-import static com.sammy.malum.registry.common.item.MalumArmorTiers.MALIGNANT_ALLOY;
+import static com.sammy.malum.registry.common.item.MalumArmorTiers.MALIGNANT_PEWTER;
 
 public class MalignantStrongholdArmorItem extends MalumArmorItem {
 
     public MalignantStrongholdArmorItem(Type slot, Properties builder) {
-        super(MALIGNANT_ALLOY, slot, 42, builder);
+        super(MALIGNANT_PEWTER, slot, 42, builder);
     }
 
     @Override

@@ -54,7 +54,7 @@ public class MalumVanillaRecipes implements IConditionBuilder {
                 .requires(REFINED_SOULSTONE)
                 .unlockedBy("has_soulstone", has(RAW_SOULSTONE))
                 .save(output);
-        shaped(RecipeCategory.MISC, MalumContent.Gear.CRUDE_SCYTHE)
+        shaped(RecipeCategory.MISC, MalumContent.Gear.SOULED_IRON_SCYTHE)
                 .define('#', Tags.Items.RODS_WOODEN)
                 .define('Y', REFINED_SOULSTONE)
                 .define('X', Tags.Items.INGOTS_IRON)
@@ -82,7 +82,7 @@ public class MalumVanillaRecipes implements IConditionBuilder {
                 .save(output);
         shaped(RecipeCategory.MISC, MalumContent.Sorcery.SOUL_BRAZIER)
                 .define('Z', CTHONIC_GOLD)
-                .define('Y', HALLOWED_GOLD_INLAY)
+                .define('Y', HALLOWED_GOLD_INGOT)
                 .define('X', RUNEWOOD_SET.planks.block)
                 .define('W', TAINTED_ROCK_SET.rock.block)
                 .pattern("YZY")
@@ -154,17 +154,17 @@ public class MalumVanillaRecipes implements IConditionBuilder {
         bannerRecipe(output, WARP_FLUX, SoulwovenBannerPatternDataComponent.HALLUCINATION);
 
         //SPIRIT METALS
+        RecipeDatagenCommons.blockIngotExchange(output, SOULED_IRON_INGOT, BLOCK_OF_SOULED_IRON);
+        RecipeDatagenCommons.ingotNuggetExchange(output, SOULED_IRON_NUGGET, SOULED_IRON_INGOT);
+
         RecipeDatagenCommons.blockIngotExchange(output, SOUL_STAINED_STEEL_INGOT, BLOCK_OF_SOUL_STAINED_STEEL);
         RecipeDatagenCommons.ingotNuggetExchange(output, SOUL_STAINED_STEEL_NUGGET, SOUL_STAINED_STEEL_INGOT);
-        plating(output, SOUL_STAINED_STEEL_NUGGET, SOUL_STAINED_STEEL_INGOT, SOUL_STAINED_STEEL_PLATING);
 
         RecipeDatagenCommons.blockIngotExchange(output, HALLOWED_GOLD_INGOT, BLOCK_OF_HALLOWED_GOLD);
         RecipeDatagenCommons.ingotNuggetExchange(output, HALLOWED_GOLD_NUGGET, HALLOWED_GOLD_INGOT);
-        plating(output, HALLOWED_GOLD_NUGGET, HALLOWED_GOLD_INGOT, HALLOWED_GOLD_INLAY);
 
         RecipeDatagenCommons.blockIngotExchange(output, MALIGNANT_PEWTER_INGOT, BLOCK_OF_MALIGNANT_PEWTER);
         RecipeDatagenCommons.ingotNuggetExchange(output, MALIGNANT_PEWTER_NUGGET, MALIGNANT_PEWTER_INGOT);
-        plating(output, MALIGNANT_PEWTER_NUGGET, MALIGNANT_PEWTER_INGOT, MALIGNANT_PEWTER_PLATING);
 
         //TOOLS
         shaped(RecipeCategory.MISC, MalumContent.Gear.SOUL_STAINED_STEEL_HOE).define('#', Tags.Items.RODS_WOODEN).define('X', SOUL_STAINED_STEEL_INGOT).pattern("XX").pattern(" #").pattern(" #").unlockedBy("has_soul_stained_steel", hasSoulStainedSteel).save(output);
@@ -175,13 +175,12 @@ public class MalumVanillaRecipes implements IConditionBuilder {
 
         //TRINKETS
         shaped(RecipeCategory.MISC, MalumContent.Gear.GILDED_RING).define('X', HALLOWED_GOLD_INGOT).define('Y', Tags.Items.LEATHERS).pattern("XY ").pattern("Y Y").pattern(" Y ").unlockedBy("has_hallowed_gold", hasHallowedGold).save(output);
-        shaped(RecipeCategory.MISC, MalumContent.Gear.GILDED_BELT).define('X', HALLOWED_GOLD_INLAY).define('Y', Tags.Items.LEATHERS).pattern(" Y ").pattern("Y Y").pattern(" X ").unlockedBy("has_hallowed_gold", hasHallowedGold).save(output);
+        shaped(RecipeCategory.MISC, MalumContent.Gear.GILDED_BELT).define('X', HALLOWED_GOLD_INGOT).define('Y', Tags.Items.LEATHERS).pattern(" Y ").pattern("Y Y").pattern(" X ").unlockedBy("has_hallowed_gold", hasHallowedGold).save(output);
+        shaped(RecipeCategory.MISC, MalumContent.Gear.RUNIC_BROOCH).define('X', HALLOWED_GOLD_INGOT).define('Y', BLOCK_OF_HALLOWED_GOLD).define('Z', Tags.Items.LEATHERS).pattern(" Z ").pattern("ZXZ").pattern(" Y ").unlockedBy("has_hallowed_gold", hasHallowedGold).save(output);
 
         shaped(RecipeCategory.MISC, MalumContent.Gear.ORNATE_RING).define('X', SOUL_STAINED_STEEL_INGOT).define('Y', Tags.Items.LEATHERS).pattern("XY ").pattern("Y Y").pattern(" Y ").unlockedBy("has_soul_stained_steel", hasSoulStainedSteel).save(output);
-        shaped(RecipeCategory.MISC, MalumContent.Gear.ORNATE_NECKLACE).define('X', SOUL_STAINED_STEEL_PLATING).define('Y', EERIE_WEAVE).pattern(" Y ").pattern("Y Y").pattern(" X ").unlockedBy("has_soul_stained_steel", hasSoulStainedSteel).save(output);
-
-        shaped(RecipeCategory.MISC, MalumContent.Gear.RUNIC_BROOCH).define('X', HALLOWED_GOLD_INLAY).define('Y', BLOCK_OF_HALLOWED_GOLD).define('Z', Tags.Items.LEATHERS).pattern(" Z ").pattern("ZXZ").pattern(" Y ").unlockedBy("has_hallowed_gold", hasHallowedGold).save(output);
-        shaped(RecipeCategory.MISC, MalumContent.Gear.ELABORATE_BROOCH).define('X', SOUL_STAINED_STEEL_PLATING).define('Y', BLOCK_OF_SOUL_STAINED_STEEL).define('Z', Tags.Items.LEATHERS).pattern(" Z ").pattern("ZXZ").pattern(" Y ").unlockedBy("has_soul_stained_steel", hasSoulStainedSteel).save(output);
+        shaped(RecipeCategory.MISC, MalumContent.Gear.ORNATE_NECKLACE).define('X', SOUL_STAINED_STEEL_INGOT).define('Y', EERIE_WEAVE).pattern(" Y ").pattern("Y Y").pattern(" X ").unlockedBy("has_soul_stained_steel", hasSoulStainedSteel).save(output);
+        shaped(RecipeCategory.MISC, MalumContent.Gear.ELABORATE_BROOCH).define('X', SOUL_STAINED_STEEL_INGOT).define('Y', BLOCK_OF_SOUL_STAINED_STEEL).define('Z', Tags.Items.LEATHERS).pattern(" Z ").pattern("ZXZ").pattern(" Y ").unlockedBy("has_soul_stained_steel", hasSoulStainedSteel).save(output);
 
         smeltAndBlast(output, malumPath("blazing_quartz_ore"), Ingredient.of(BLAZING_QUARTZ_ORE), RecipeCategory.MISC, hasBlazingQuartz, BLAZING_QUARTZ, 0.25f);
 

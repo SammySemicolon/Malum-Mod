@@ -3,7 +3,7 @@
   "durabilityPercentage": 0.75,
   "repairMaterial": {
     "count": 3,
-    "item": "malum:soul_stained_steel_plating"
+    "item": "malum:soul_stained_steel_ingot"
   },
   "spirits": [
     {

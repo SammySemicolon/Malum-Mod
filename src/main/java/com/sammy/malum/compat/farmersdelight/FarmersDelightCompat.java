@@ -19,9 +19,26 @@ public class FarmersDelightCompat {
         LOADED = ModList.get().isLoaded("farmersdelight");
     }
 
+
+    public static Item createSouledIronKnife(LodestoneItemProperties properties) {
+        if (LOADED) {
+            return LoadedOnly.createSouledIronKnife(properties);
+        }
+        return new Item(properties);
+    }
+    public static Item createSoulStainedSteelKnife(LodestoneItemProperties properties) {
+        if (LOADED) {
+            return LoadedOnly.createSoulStainedSteelKnife(properties);
+        }
+        return new Item(properties);
+    }
+
     public static class LoadedOnly {
 
-        public static Item makeMagicKnife(LodestoneItemProperties properties) {
+        public static Item createSouledIronKnife(LodestoneItemProperties properties) {
+            return new MagicKnifeItem(MalumItemTiers.SOULED_IRON, 1, 2, 2, properties);
+        }
+        public static Item createSoulStainedSteelKnife(LodestoneItemProperties properties) {
             return new MagicKnifeItem(MalumItemTiers.SOUL_STAINED_STEEL, 2, 2, 2, properties);
         }
     }

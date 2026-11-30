@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "malum:block/building/wool/black_alchemized_wool"
+  }
+}

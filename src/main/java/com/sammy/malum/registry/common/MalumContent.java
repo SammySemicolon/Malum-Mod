@@ -279,6 +279,7 @@ public class MalumContent {
         public static final BlockBlockItemHolder<Block, BlockItem> BLOCK_OF_AURIC_EMBERS = registerBlock("block_of_auric_embers", () -> new Block(MalumStorageBlockProperties.GENERIC_STORAGE_BLOCK(MalumBlockSoundEvents.STRANGE_CRYSTAL, DyeColor.YELLOW).requiresCorrectToolForDrops().needsPickaxe().noOcclusion().lightLevel(b -> 12)));
         public static final BlockBlockItemHolder<Block, BlockItem> BLOCK_OF_MALIGNANT_LEAD = registerBlock("block_of_malignant_lead", () -> new Block(MalumStorageBlockProperties.MALIGNANT_LEAD_BLOCK()));
 
+        public static final BlockBlockItemHolder<Block, BlockItem> BLOCK_OF_SOULED_IRON = registerBlock("block_of_souled_iron", () -> new Block(MalumStorageBlockProperties.SOULED_IRON_BLOCK()));
         public static final BlockBlockItemHolder<Block, BlockItem> BLOCK_OF_SOUL_STAINED_STEEL = registerBlock("block_of_soul_stained_steel", () -> new Block(MalumStorageBlockProperties.SOUL_STAINED_STEEL_BLOCK()));
         public static final BlockBlockItemHolder<Block, BlockItem> BLOCK_OF_HALLOWED_GOLD = registerBlock("block_of_hallowed_gold", () -> new Block(MalumStorageBlockProperties.HALLOWED_GOLD()));
         public static final BlockBlockItemHolder<Block, BlockItem> BLOCK_OF_MALIGNANT_PEWTER = registerBlock("block_of_malignant_pewter", () -> new Block(MalumStorageBlockProperties.MALIGNANT_PEWTER_BLOCK()));
@@ -364,16 +365,16 @@ public class MalumContent {
         public static final DeferredItem<Item> AURIC_EMBERS = register("auric_embers", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> MALIGNANT_LEAD = register("malignant_lead", () -> MalumItemProperties.DEFAULT().rarity(RARE), Item::new);
 
+        public static final DeferredItem<Item> SOULED_IRON_INGOT = register("souled_iron_ingot", MalumItemProperties::DEFAULT, Item::new);
+        public static final DeferredItem<Item> SOULED_IRON_NUGGET = register("souled_iron_nugget", MalumItemProperties::DEFAULT, Item::new);
+
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_INGOT = register("soul_stained_steel_ingot", MalumItemProperties::DEFAULT, Item::new);
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_PLATING = register("soul_stained_steel_plating", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_NUGGET = register("soul_stained_steel_nugget", MalumItemProperties::DEFAULT, Item::new);
 
         public static final DeferredItem<Item> HALLOWED_GOLD_INGOT = register("hallowed_gold_ingot", MalumItemProperties::DEFAULT, Item::new);
-        public static final DeferredItem<Item> HALLOWED_GOLD_INLAY = register("hallowed_gold_inlay", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> HALLOWED_GOLD_NUGGET = register("hallowed_gold_nugget", MalumItemProperties::DEFAULT, Item::new);
 
         public static final DeferredItem<Item> MALIGNANT_PEWTER_INGOT = register("malignant_pewter_ingot", MalumItemProperties::DEFAULT, Item::new);
-        public static final DeferredItem<Item> MALIGNANT_PEWTER_PLATING = register("malignant_pewter_plating", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> MALIGNANT_PEWTER_NUGGET = register("malignant_pewter_nugget", MalumItemProperties::DEFAULT, Item::new);
 
         public static final DeferredItem<Item> ALCHEMIZED_TEXTILE = register("alchemized_textile", MalumItemProperties::DEFAULT, Item::new);
@@ -672,8 +673,6 @@ public class MalumContent {
         public static final DeferredItem<Item> SOULWOVEN_POUCH = register("soulwoven_pouch", MalumItemProperties::GEAR, SoulwovenPouchItem::new);
         public static final DeferredItem<Item> RAVENOUS_POUCH = register("ravenous_pouch", MalumItemProperties::GEAR, RavenousPouchItem::new);
 
-        public static final DeferredItem<Item> CRUDE_SCYTHE = register("crude_scythe", MalumItemProperties::GEAR, (p) -> new MalumScytheItem(Tiers.IRON, 4, 1f, 0.5f, 1.5f, p.durability(500)));
-
         public static final DeferredItem<Item> SOUL_HUNTER_CLOAK = register("soul_hunter_cloak", MalumItemProperties::GEAR, (p) -> new SoulHunterArmorItem(ArmorItem.Type.HELMET, p));
         public static final DeferredItem<Item> SOUL_HUNTER_ROBE = register("soul_hunter_robe", MalumItemProperties::GEAR, (p) -> new SoulHunterArmorItem(ArmorItem.Type.CHESTPLATE, p));
         public static final DeferredItem<Item> SOUL_HUNTER_LEGGINGS = register("soul_hunter_leggings", MalumItemProperties::GEAR, (p) -> new SoulHunterArmorItem(ArmorItem.Type.LEGGINGS, p));
@@ -689,14 +688,23 @@ public class MalumContent {
         public static final DeferredItem<Item> MALIGNANT_STRONGHOLD_LEGGINGS = register("malignant_stronghold_leggings", MalumItemProperties::GEAR, (p) -> new MalignantStrongholdArmorItem(ArmorItem.Type.LEGGINGS, p));
         public static final DeferredItem<Item> MALIGNANT_STRONGHOLD_BOOTS = register("malignant_stronghold_boots", MalumItemProperties::GEAR, (p) -> new MalignantStrongholdArmorItem(ArmorItem.Type.BOOTS, p));
 
+        public static final DeferredItem<Item> SOULED_IRON_SCYTHE = register("souled_iron_scythe", MalumItemProperties::GEAR, (p) -> new MalumScytheItem(SOULED_IRON, 4, 1f, 0.5f, 1.5f, p.durability(500)));
+        public static final DeferredItem<Item> SOULED_IRON_KNIFE = register("souled_iron_knife", MalumItemProperties::GEAR, FarmersDelightCompat::createSouledIronKnife);
+        public static final DeferredItem<Item> SOULED_IRON_SWORD = register("souled_iron_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOULED_IRON, 2, 1.6f, 3, p));
+
+        public static final DeferredItem<Item> SOULED_IRON_PICKAXE = register("souled_iron_pickaxe", MalumItemProperties::GEAR, (p) -> new MagicPickaxeItem(SOULED_IRON, 1, 1.2f, 3, p));
+        public static final DeferredItem<Item> SOULED_IRON_AXE = register("souled_iron_axe", MalumItemProperties::GEAR, (p) -> new MagicAxeItem(SOULED_IRON, 2, 0.9f, 5, p));
+        public static final DeferredItem<Item> SOULED_IRON_SHOVEL = register("souled_iron_shovel", MalumItemProperties::GEAR, (p) -> new MagicShovelItem(SOULED_IRON, 1, 1, 3, p));
+        public static final DeferredItem<Item> SOULED_IRON_HOE = register("souled_iron_hoe", MalumItemProperties::GEAR, (p) -> new MagicHoeItem(SOULED_IRON, 1, 4f, 1, p));
+
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_SCYTHE = register("soul_stained_steel_scythe", MalumItemProperties::GEAR, (p) -> new MagicScytheItem(SOUL_STAINED_STEEL, 3f, 1.2f, 4, 0.5f, 1.5f, p));
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_KNIFE = register("soul_stained_steel_knife", MalumItemProperties::GEAR, (p) -> FarmersDelightCompat.LOADED ? FarmersDelightCompat.LoadedOnly.makeMagicKnife(p) : new Item(p));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_KNIFE = register("soul_stained_steel_knife", MalumItemProperties::GEAR, FarmersDelightCompat::createSoulStainedSteelKnife);
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_SWORD = register("soul_stained_steel_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOUL_STAINED_STEEL, 3, 1.6f, 3, p));
 
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_PICKAXE = register("soul_stained_steel_pickaxe", MalumItemProperties::GEAR, (p) -> new MagicPickaxeItem(SOUL_STAINED_STEEL, 2, 1.2f, 3, p));
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_AXE = register("soul_stained_steel_axe", MalumItemProperties::GEAR, (p) -> new MagicAxeItem(SOUL_STAINED_STEEL, 4, 0.9f, 5, p));
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_SHOVEL = register("soul_stained_steel_shovel", MalumItemProperties::GEAR, (p) -> new MagicShovelItem(SOUL_STAINED_STEEL, 2, 1, 3, p));
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_HOE = register("soul_stained_steel_hoe", MalumItemProperties::GEAR, (p) -> new MagicHoeItem(SOUL_STAINED_STEEL, 1, 4f, 1, p));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_HOE = register("soul_stained_steel_hoe", MalumItemProperties::GEAR, (p) -> new MagicHoeItem(SOUL_STAINED_STEEL, 1, 4f, 2, p));
 
         public static final DeferredItem<Item> SPELLWEAVING_PICKAXE = register("spellweaving_pickaxe", MalumItemProperties::GEAR, (p) -> new SpellweavingPickaxeItem(SPELLWEAVING_TOOLS, -3, 0, 4, p));
         public static final DeferredItem<Item> SPELLWEAVING_AXE = register("spellweaving_axe", MalumItemProperties::GEAR, (p) -> new SpellweavingAxeItem(SPELLWEAVING_TOOLS, -4, 0, 6, p));

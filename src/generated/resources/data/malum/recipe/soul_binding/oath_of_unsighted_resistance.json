@@ -12,7 +12,7 @@
   ],
   "input": {
     "count": 8,
-    "item": "malum:malignant_pewter_plating"
+    "item": "malum:malignant_pewter_ingot"
   },
   "result": "malum:oath_of_unsighted_resistance",
   "spirits": [

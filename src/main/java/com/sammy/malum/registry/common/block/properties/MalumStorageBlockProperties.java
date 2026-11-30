@@ -61,7 +61,6 @@ public class MalumStorageBlockProperties {
                 .strength(5.0F, 6.0F);
     }
 
-
     public static LodestoneBlockProperties IGNEOUS_CHITIN_BLOCK() {
         return GENERIC_STORAGE_BLOCK(MalumBlockSoundEvents.BLOCK_OF_ARCANE_CHARCOAL, DyeColor.GRAY)
                 .needsPickaxe()
@@ -76,10 +75,12 @@ public class MalumStorageBlockProperties {
                 .strength(5.0F, 6.0F);
     }
 
-    public static LodestoneBlockProperties WITCHHAZEL_CRATE() {
-        return GENERIC_STORAGE_BLOCK(MalumBlockSoundEvents.RUNEWOOD, DyeColor.PURPLE)
-                .needsAxe()
-                .strength(2.0f, 3.0F);
+    public static LodestoneBlockProperties SOULED_IRON_BLOCK() {
+        return GENERIC_STORAGE_BLOCK(MalumBlockSoundEvents.BLOCK_OF_SOUL_STAINED_STEEL, DyeColor.PURPLE)
+                .addTag(BEACON_BASE_BLOCKS)
+                .needsPickaxe()
+                .requiresCorrectToolForDrops()
+                .strength(4f, 64.0f);
     }
 
     public static LodestoneBlockProperties SOUL_STAINED_STEEL_BLOCK() {

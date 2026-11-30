@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:item/handheld",
+  "base": {
+    "parent": "malum:item/souled_iron_scythe_gui"
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "firstperson_lefthand": {
+      "parent": "malum:item/souled_iron_scythe_huge"
+    },
+    "firstperson_righthand": {
+      "parent": "malum:item/souled_iron_scythe_huge"
+    },
+    "thirdperson_lefthand": {
+      "parent": "malum:item/souled_iron_scythe_huge"
+    },
+    "thirdperson_righthand": {
+      "parent": "malum:item/souled_iron_scythe_huge"
+    }
+  }
+}

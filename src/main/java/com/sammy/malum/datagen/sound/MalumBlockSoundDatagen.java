@@ -141,6 +141,9 @@ public class MalumBlockSoundDatagen extends MalumSoundDatagenWrapper {
         add(MalumBlockSoundEvents.SOULWOOD_TRAPDOOR_CLOSE, s -> s.with(sounds("block/runewood/trapdoor/toggle", 3)));
         add(MalumBlockSoundEvents.SOULWOOD_TRAPDOOR_OPEN, s -> s.with(sounds("block/runewood/trapdoor/toggle", 3)));
 
+        //Wool
+        add(MalumBlockSoundEvents.ALCHEMIZED_WOOL, "minecraft:dig/", b -> b.setStepHitFallSoundPaths("minecraft:step/").setStepHitFallSoundNames("cloth").setBreakPlaceSoundNames("cloth").modifySounds(se -> se.pitch(0.9f)));
+
         //Tainted Rock
         addArcaneRockSounds(MalumBlockSoundEvents.TAINTED_ROCK, "block/arcane_rock", 1.1f);
         addArcaneRockSounds(MalumBlockSoundEvents.TAINTED_ROCK_BRICKS, "block/arcane_rock/bricks", 1.1f);

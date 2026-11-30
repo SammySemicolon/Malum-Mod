@@ -89,6 +89,10 @@ public class MalumBlockSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> SOULWOOD_TRAPDOOR_CLOSE = MalumSoundEvents.registerVariable("soulwood_trapdoor_close");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOULWOOD_TRAPDOOR_OPEN = MalumSoundEvents.registerVariable("soulwood_trapdoor_open");
 
+    //Wool
+    public static final MalumBlockSoundType ALCHEMIZED_WOOL = new MalumBlockSoundType("alchemized_wool");
+
+
     //Tainted Rock
     public static final MalumBlockSoundType TAINTED_ROCK = new MalumBlockSoundType("tainted_rock");
     public static final MalumBlockSoundType TAINTED_ROCK_BRICKS = new MalumBlockSoundType("tainted_rock_bricks");

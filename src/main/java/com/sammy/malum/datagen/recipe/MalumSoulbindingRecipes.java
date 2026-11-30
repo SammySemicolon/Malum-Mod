@@ -65,12 +65,12 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
                 .save(recipeOutput);
 
 
-        new SoulBindingRecipeBuilder(SOUL_STAINED_STEEL_PLATING, 12, MalumGeasEffectTypes.PACT_OF_THE_FORTRESS)
+        new SoulBindingRecipeBuilder(SOUL_STAINED_STEEL_INGOT, 12, MalumGeasEffectTypes.PACT_OF_THE_FORTRESS)
                 .addExtraItem(REFINED_SOULSTONE, 8)
                 .addSpirit(ARCANE_SPIRIT, 16)
                 .addSpirit(EARTHEN_SPIRIT, 16)
                 .save(recipeOutput);
-        new SoulBindingRecipeBuilder(SOUL_STAINED_STEEL_PLATING, 12, MalumGeasEffectTypes.PACT_OF_THE_SHIELD)
+        new SoulBindingRecipeBuilder(SOUL_STAINED_STEEL_INGOT, 12, MalumGeasEffectTypes.PACT_OF_THE_SHIELD)
                 .addExtraItem(REFINED_SOULSTONE, 8)
                 .addSpirit(ARCANE_SPIRIT, 16)
                 .addSpirit(AERIAL_SPIRIT, 16)
@@ -79,7 +79,7 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
         new SoulBindingRecipeBuilder(IMITATION_FLESH, 8, MalumGeasEffectTypes.PACT_OF_RECIPROCATION)
                 .addExtraItem(WARP_FLUX, 8)
                 .addExtraItem(REFINED_SOULSTONE, 8)
-                .addExtraItem(SOUL_STAINED_STEEL_PLATING, 8)
+                .addExtraItem(SOUL_STAINED_STEEL_INGOT, 8)
                 .addSpirit(ARCANE_SPIRIT, 32)
                 .addSpirit(AQUEOUS_SPIRIT, 32)
                 .addSpirit(EARTHEN_SPIRIT, 16)
@@ -95,7 +95,7 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
                 .save(recipeOutput);
         new SoulBindingRecipeBuilder(RAW_SOULSTONE, 12, MalumGeasEffectTypes.PACT_OF_THE_ARCANAPHAGE)
                 .addExtraItem(WARP_FLUX, 8)
-                .addExtraItem(SOUL_STAINED_STEEL_PLATING, 4)
+                .addExtraItem(SOUL_STAINED_STEEL_INGOT, 4)
                 .addSpirit(ELDRITCH_SPIRIT, 16)
                 .addSpirit(ARCANE_SPIRIT, 16)
                 .addSpirit(WICKED_SPIRIT, 16)
@@ -250,21 +250,21 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
                 .addSpirit(ELDRITCH_SPIRIT, 32)
                 .save(recipeOutput);
 
-        new SoulBindingRecipeBuilder(MALIGNANT_PEWTER_PLATING, 8, MalumGeasEffectTypes.OATH_OF_UNMAKERS_DISDAIN)
+        new SoulBindingRecipeBuilder(MALIGNANT_PEWTER_INGOT, 8, MalumGeasEffectTypes.OATH_OF_UNMAKERS_DISDAIN)
                 .addExtraItem(VOID_SALTS, 8)
                 .addExtraItem(IMITATION_FLESH, 4)
                 .addSpirit(WICKED_SPIRIT, 32)
                 .addSpirit(ARCANE_SPIRIT, 32)
                 .addSpirit(ELDRITCH_SPIRIT, 32)
                 .save(recipeOutput);
-        new SoulBindingRecipeBuilder(MALIGNANT_PEWTER_PLATING, 8, MalumGeasEffectTypes.OATH_OF_UNSIGHTED_RESISTANCE)
+        new SoulBindingRecipeBuilder(MALIGNANT_PEWTER_INGOT, 8, MalumGeasEffectTypes.OATH_OF_UNSIGHTED_RESISTANCE)
                 .addExtraItem(NETHERITE_SCRAP, 8)
                 .addExtraItem(IMITATION_FLESH, 4)
                 .addSpirit(EARTHEN_SPIRIT, 32)
                 .addSpirit(ARCANE_SPIRIT, 32)
                 .addSpirit(ELDRITCH_SPIRIT, 32)
                 .save(recipeOutput);
-        new SoulBindingRecipeBuilder(MALIGNANT_PEWTER_PLATING, 8, MalumGeasEffectTypes.OATH_OF_THE_UNDISCERNED_MAW)
+        new SoulBindingRecipeBuilder(MALIGNANT_PEWTER_INGOT, 8, MalumGeasEffectTypes.OATH_OF_THE_UNDISCERNED_MAW)
                 .addExtraItem(LIVING_FLESH, 8)
                 .addExtraItem(IMITATION_FLESH, 4)
                 .addSpirit(SACRED_SPIRIT, 32)
@@ -274,7 +274,7 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
 
 
         new SoulBindingRecipeBuilder(FUSED_CONSCIOUSNESS, 1, MalumGeasEffectTypes.AUTHORITY_OF_THE_GLEEFUL_TARGET)
-                .addExtraItem(MALIGNANT_PEWTER_PLATING, 16)
+                .addExtraItem(MALIGNANT_PEWTER_INGOT, 16)
                 .addExtraItem(IMITATION_FLESH, 16)
                 .addExtraItem(VOID_SALTS, 16)
                 .addSpirit(SACRED_SPIRIT, 32)
@@ -287,7 +287,7 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
                 .addSpirit(INFERNAL_SPIRIT, 32)
                 .save(recipeOutput);
         new SoulBindingRecipeBuilder(FUSED_CONSCIOUSNESS, 1, MalumGeasEffectTypes.AUTHORITY_OF_THE_INVERTED_HEART)
-                .addExtraItem(MALIGNANT_PEWTER_PLATING, 16)
+                .addExtraItem(MALIGNANT_PEWTER_INGOT, 16)
                 .addExtraItem(IMITATION_HEART, 16)
                 .addExtraItem(MNEMONIC_FRAGMENT, 16)
                 .addSpirit(SACRED_SPIRIT, 32)

@@ -59,7 +59,7 @@ public class CurioSpiritInfusionRecipes {
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(MalumContent.Gear.ORNATE_RING, 1, MalumContent.Gear.RING_OF_MANAWEAVING, 1)
-                .addExtraItem(SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(SOUL_STAINED_STEEL_INGOT, 6)
                 .addExtraItem(REFINED_SOULSTONE, 4)
                 .addSpirit(ARCANE_SPIRIT, 16)
                 .addSpirit(EARTHEN_SPIRIT, 16)
@@ -169,7 +169,7 @@ public class CurioSpiritInfusionRecipes {
                 .addSpirit(ELDRITCH_SPIRIT, 16)
                 .addExtraItem(TWISTED_ROCK_SET.rock.block, 16)
                 .addExtraItem(SOULWOOD_SET.planks.block, 8)
-                .addExtraItem(SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(SOUL_STAINED_STEEL_INGOT, 6)
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(MalumContent.Gear.RING_OF_ESOTERIC_SPOILS, 1, MalumContent.Gear.RING_OF_THE_ENDLESS_WELL, 1)

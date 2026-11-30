@@ -27,8 +27,9 @@ public class GearSpiritInfusionRecipes {
                 .addSpirit(EARTHEN_SPIRIT, 32)
                 .addSpirit(ARCANE_SPIRIT, 32)
                 .addSpirit(ELDRITCH_SPIRIT, 16)
-                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING, 6)
-                .addExtraItem(MalumContent.AlchemyAndMetallics.IRON_METALLICS.getNode().get(), 4)
+                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 6)
+                .addExtraItem(MalumContent.AlchemyAndMetallics.GOLD_METALLICS.getNode(), 4)
+                .addExtraItem(MalumContent.AlchemyAndMetallics.IRON_METALLICS.getNode(), 4)
                 .addExtraItem(MalumContent.Materials.CTHONIC_GOLD, 2)
                 .carryOverComponentData()
                 .save(recipeOutput);
@@ -36,7 +37,8 @@ public class GearSpiritInfusionRecipes {
                 .addSpirit(AQUEOUS_SPIRIT, 32)
                 .addSpirit(ARCANE_SPIRIT, 32)
                 .addSpirit(ELDRITCH_SPIRIT, 16)
-                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 6)
+                .addExtraItem(MalumContent.AlchemyAndMetallics.GOLD_METALLICS.getNode(), 4)
                 .addExtraItem(MalumContent.AlchemyAndMetallics.IRON_METALLICS.getNode(), 4)
                 .addExtraItem(MalumContent.Materials.CTHONIC_GOLD, 2)
                 .carryOverComponentData()
@@ -81,7 +83,7 @@ public class GearSpiritInfusionRecipes {
         new SpiritInfusionRecipeBuilder(MalumContent.Gear.MNEMONIC_HEX_STAFF, 1, MalumContent.Gear.UNWINDING_CHAOS, 1)
                 .addExtraItem(MalumContent.Materials.FUSED_CONSCIOUSNESS, 1)
                 .addExtraItem(MalumContent.Materials.AURIC_EMBERS, 8)
-                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_PLATING, 4)
+                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_INGOT, 4)
                 .addSpirit(WICKED_SPIRIT, 32)
                 .addSpirit(ARCANE_SPIRIT, 32)
                 .addSpirit(INFERNAL_SPIRIT, 32)
@@ -94,7 +96,7 @@ public class GearSpiritInfusionRecipes {
                 .addExtraItem(MalumContent.Materials.FUSED_CONSCIOUSNESS, 1)
                 .addExtraItem(Items.NAUTILUS_SHELL, 8)
                 .addExtraItem(MalumContent.Materials.LIVING_FLESH, 8)
-                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_PLATING, 4)
+                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_INGOT, 4)
                 .addSpirit(SACRED_SPIRIT, 32)
                 .addSpirit(WICKED_SPIRIT, 32)
                 .addSpirit(ARCANE_SPIRIT, 32)
@@ -103,7 +105,7 @@ public class GearSpiritInfusionRecipes {
                 .carryOverComponentData()
                 .save(recipeOutput);
 
-        new SpiritInfusionRecipeBuilder(MalumContent.Gear.CRUDE_SCYTHE, 1, MalumContent.Gear.SOUL_STAINED_STEEL_SCYTHE, 1)
+        new SpiritInfusionRecipeBuilder(MalumContent.Gear.SOULED_IRON_SCYTHE, 1, MalumContent.Gear.SOUL_STAINED_STEEL_SCYTHE, 1)
                 .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 4)
                 .addExtraItem(MalumContent.Materials.HEX_ASH, 2)
                 .addExtraItem(MalumContent.Materials.REFINED_SOULSTONE, 4)
@@ -114,7 +116,7 @@ public class GearSpiritInfusionRecipes {
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(Items.IRON_HELMET, 1, MalumContent.Gear.SOUL_STAINED_STEEL_HELMET, 1)
-                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 6)
                 .addExtraItem(MalumContent.Materials.REFINED_SOULSTONE, 4)
                 .addExtraItem(MalumContent.BuildingBlocks.TWISTED_ROCK_SET.rock.block, 8)
                 .addSpirit(EARTHEN_SPIRIT, 16)
@@ -124,7 +126,7 @@ public class GearSpiritInfusionRecipes {
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(Items.IRON_CHESTPLATE, 1, MalumContent.Gear.SOUL_STAINED_STEEL_CHESTPLATE, 1)
-                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 6)
                 .addExtraItem(MalumContent.Materials.REFINED_SOULSTONE, 4)
                 .addExtraItem(MalumContent.BuildingBlocks.TWISTED_ROCK_SET.rock.block, 8)
                 .addSpirit(EARTHEN_SPIRIT, 16)
@@ -134,7 +136,7 @@ public class GearSpiritInfusionRecipes {
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(Items.IRON_LEGGINGS, 1, MalumContent.Gear.SOUL_STAINED_STEEL_LEGGINGS, 1)
-                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 6)
                 .addExtraItem(MalumContent.Materials.REFINED_SOULSTONE, 4)
                 .addExtraItem(MalumContent.BuildingBlocks.TWISTED_ROCK_SET.rock.block, 8)
                 .addSpirit(EARTHEN_SPIRIT, 16)
@@ -144,7 +146,7 @@ public class GearSpiritInfusionRecipes {
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(Items.IRON_BOOTS, 1, MalumContent.Gear.SOUL_STAINED_STEEL_BOOTS, 1)
-                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 6)
                 .addExtraItem(MalumContent.Materials.REFINED_SOULSTONE, 4)
                 .addExtraItem(MalumContent.BuildingBlocks.TWISTED_ROCK_SET.rock.block, 8)
                 .addSpirit(EARTHEN_SPIRIT, 16)
@@ -191,7 +193,7 @@ public class GearSpiritInfusionRecipes {
 
         new SpiritInfusionRecipeBuilder(MalumContent.Gear.SOUL_STAINED_STEEL_HELMET, 1, MalumContent.Gear.MALIGNANT_STRONGHOLD_HELMET, 1)
                 .addExtraItem(MalumContent.Materials.SOULWOVEN_SILK, 8)
-                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_PLATING, 3)
+                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_INGOT, 2)
                 .addSpirit(EARTHEN_SPIRIT, 32)
                 .addSpirit(AQUEOUS_SPIRIT, 32)
                 .addSpirit(WICKED_SPIRIT, 16)
@@ -201,7 +203,7 @@ public class GearSpiritInfusionRecipes {
 
         new SpiritInfusionRecipeBuilder(MalumContent.Gear.SOUL_STAINED_STEEL_CHESTPLATE, 1, MalumContent.Gear.MALIGNANT_STRONGHOLD_CHESTPLATE, 1)
                 .addExtraItem(MalumContent.Materials.SOULWOVEN_SILK, 8)
-                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_PLATING, 3)
+                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_INGOT, 2)
                 .addSpirit(EARTHEN_SPIRIT, 32)
                 .addSpirit(AQUEOUS_SPIRIT, 32)
                 .addSpirit(WICKED_SPIRIT, 16)
@@ -211,7 +213,7 @@ public class GearSpiritInfusionRecipes {
 
         new SpiritInfusionRecipeBuilder(MalumContent.Gear.SOUL_STAINED_STEEL_LEGGINGS, 1, MalumContent.Gear.MALIGNANT_STRONGHOLD_LEGGINGS, 1)
                 .addExtraItem(MalumContent.Materials.SOULWOVEN_SILK, 8)
-                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_PLATING, 3)
+                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_INGOT, 2)
                 .addSpirit(EARTHEN_SPIRIT, 32)
                 .addSpirit(AQUEOUS_SPIRIT, 32)
                 .addSpirit(WICKED_SPIRIT, 16)
@@ -221,7 +223,7 @@ public class GearSpiritInfusionRecipes {
 
         new SpiritInfusionRecipeBuilder(MalumContent.Gear.SOUL_STAINED_STEEL_BOOTS, 1, MalumContent.Gear.MALIGNANT_STRONGHOLD_BOOTS, 1)
                 .addExtraItem(MalumContent.Materials.SOULWOVEN_SILK, 8)
-                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_PLATING, 3)
+                .addExtraItem(MalumContent.Materials.MALIGNANT_PEWTER_INGOT, 2)
                 .addSpirit(EARTHEN_SPIRIT, 32)
                 .addSpirit(AQUEOUS_SPIRIT, 32)
                 .addSpirit(WICKED_SPIRIT, 16)

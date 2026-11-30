@@ -21,6 +21,111 @@
     ],
     "subtitle": "malum.subtitle.alchemical_trinket_equipped"
   },
+  "alchemized_wool_break": {
+    "sounds": [
+      {
+        "name": "dig/cloth1",
+        "pitch": 0.9
+      },
+      {
+        "name": "dig/cloth2",
+        "pitch": 0.9
+      },
+      {
+        "name": "dig/cloth3",
+        "pitch": 0.9
+      },
+      {
+        "name": "dig/cloth4",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "malum.subtitle.alchemized_wool_break"
+  },
+  "alchemized_wool_fall": {
+    "sounds": [
+      {
+        "name": "step/cloth1",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth2",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth3",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth4",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "malum.subtitle.alchemized_wool_fall"
+  },
+  "alchemized_wool_hit": {
+    "sounds": [
+      {
+        "name": "step/cloth1",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth2",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth3",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth4",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "malum.subtitle.alchemized_wool_hit"
+  },
+  "alchemized_wool_place": {
+    "sounds": [
+      {
+        "name": "dig/cloth1",
+        "pitch": 0.9
+      },
+      {
+        "name": "dig/cloth2",
+        "pitch": 0.9
+      },
+      {
+        "name": "dig/cloth3",
+        "pitch": 0.9
+      },
+      {
+        "name": "dig/cloth4",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "malum.subtitle.alchemized_wool_place"
+  },
+  "alchemized_wool_step": {
+    "sounds": [
+      {
+        "name": "step/cloth1",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth2",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth3",
+        "pitch": 0.9
+      },
+      {
+        "name": "step/cloth4",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "malum.subtitle.alchemized_wool_step"
+  },
   "altar_bestows_blessing": {
     "sounds": [
       "malum:mob/cultist/altar/impact_bless1",
