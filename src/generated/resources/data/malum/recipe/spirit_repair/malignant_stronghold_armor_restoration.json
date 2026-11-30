@@ -3,7 +3,7 @@
   "durabilityPercentage": 0.75,
   "repairMaterial": {
     "count": 2,
-    "item": "malum:malignant_pewter_plating"
+    "item": "malum:malignant_pewter_ingot"
   },
   "spirits": [
     {

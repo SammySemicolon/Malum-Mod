@@ -17,7 +17,7 @@ public class MiscSpiritInfusionRecipes {
 
     public static void buildRecipes(RecipeOutput consumer) {
         new SpiritInfusionRecipeBuilder(RUNEWOOD_SET.planks.block, 2, RUNEWOOD_OBELISK, 1)
-                .addExtraItem(MalumContent.Materials.HALLOWED_GOLD_INLAY, 2)
+                .addExtraItem(MalumContent.Materials.HALLOWED_GOLD_INGOT, 2)
                 .addSpirit(AERIAL_SPIRIT, 16)
                 .addSpirit(SACRED_SPIRIT, 8)
                 .save(consumer);

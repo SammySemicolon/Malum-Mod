@@ -3,6 +3,7 @@ package com.sammy.malum.registry.common;
 import com.sammy.malum.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.*;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,7 +16,6 @@ import team.lodestar.lodestone.modules.core.attribute.LodestoneRangedAttribute;
 import static com.sammy.malum.MalumMod.MALUM;
 import static team.lodestar.lodestone.modules.core.attribute.LodestoneRangedAttribute.*;
 
-@EventBusSubscriber()
 public class MalumAttributes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, MALUM);
 
@@ -42,17 +42,18 @@ public class MalumAttributes {
     public static final DeferredHolder<Attribute, Attribute> MALIGNANT_AEGIS_RECOVERY_GAIN = registerAttribute(create(MalumMod.malumPath("malignant_aegis_recovery_gain"), 1.0D, 0.0D, 2048.0D).setSyncable(true));
     public static final DeferredHolder<Attribute, Attribute> MALIGNANT_AEGIS_CAPACITY = registerAttribute(create(MalumMod.malumPath("malignant_aegis_capacity"), 0D, 0.0D, 2048.0D).setSyncable(true));
 
-
     public static DeferredHolder<Attribute, Attribute> registerAttribute(LodestoneAttributeBuilder builder) {
         return ATTRIBUTES.register(builder.id.getPath(), builder::build);
     }
-    
-    @SubscribeEvent
+
     public static void modifyEntityAttributes(EntityAttributeModificationEvent event) {
-        event.getTypes().forEach(e -> {
+        for (EntityType<? extends LivingEntity> entityType : event.getTypes()) {
             for (DeferredHolder<Attribute, ? extends Attribute> entry : ATTRIBUTES.getEntries()) {
-                event.add(e, entry);
+                if (event.has(entityType, entry)) {
+                    continue;
+                }
+                event.add(entityType, entry);
             }
-        });
+        }
     }
 }

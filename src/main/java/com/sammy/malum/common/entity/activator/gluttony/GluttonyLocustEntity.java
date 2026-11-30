@@ -167,6 +167,9 @@ public class GluttonyLocustEntity extends FloatingEntity {
                 }
                 return Optional.empty();
             }
+            if (!attacker.hasData(MalumAttachmentTypes.GLUTTONY)) {
+                return Optional.empty();
+            }
             var gluttony = attacker.getData(MalumAttachmentTypes.GLUTTONY);
             var targetID = gluttony.getAttackedTarget();
             if (targetID == null) {
@@ -189,7 +192,7 @@ public class GluttonyLocustEntity extends FloatingEntity {
 
     @Override
     public int getWindUpDuration() {
-        return 20;
+        return 60;
     }
 
     @Override

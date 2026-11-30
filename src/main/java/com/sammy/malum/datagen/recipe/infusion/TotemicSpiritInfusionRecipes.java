@@ -81,7 +81,7 @@ public class TotemicSpiritInfusionRecipes {
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(RUNEWOOD_SET.planks.block, 4, MalumContent.Totemancy.RITE_UNWEAVER, 4)
-                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING, 6)
+                .addExtraItem(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT, 6)
                 .addExtraItem(SOULWOOD_SET.planks.block, 2)
                 .addExtraItem(TWISTED_ROCK_SET.rock.block, 2)
                 .addSpirit(WICKED_SPIRIT, 8)
@@ -98,7 +98,7 @@ public class TotemicSpiritInfusionRecipes {
                 .save(recipeOutput);
 
         new SpiritInfusionRecipeBuilder(RUNEWOOD_SET.planks.block, 4, MalumContent.Totemancy.RITE_CHANNEL, 4)
-                .addExtraItem(MalumContent.Materials.HALLOWED_GOLD_INLAY, 2)
+                .addExtraItem(MalumContent.Materials.HALLOWED_GOLD_INGOT, 2)
                 .addExtraItem(net.minecraft.world.item.Items.COPPER_INGOT, 4)
                 .addExtraItem(SOULWOOD_SET.planks.block, 2)
                 .addExtraItem(TAINTED_ROCK_SET.rock.block, 2)

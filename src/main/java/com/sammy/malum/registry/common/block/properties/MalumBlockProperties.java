@@ -117,4 +117,13 @@ public class MalumBlockProperties {
                 .noCollission()
                 .setCutout();
     }
+
+    public static LodestoneBlockProperties ALCHEMIZED_WOOL(DyeColor color) {
+        return new LodestoneBlockProperties()
+                .mapColor(color)
+                .instrument(NoteBlockInstrument.GUITAR)
+                .strength(0.8F)
+                .sound(SoundType.WOOL)
+                .ignitedByLava();
+    }
 }

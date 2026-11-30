@@ -98,7 +98,7 @@ public class MalumItemTagDatagen extends LodestoneItemTagsSystem {
                 .remove(EDGE_OF_DELIVERANCE.get());
 
         tag(SCYTHES)
-                .add(CRUDE_SCYTHE.get(), SOUL_STAINED_STEEL_SCYTHE.get(), RAVENOUS_SCYTHE.get(), EDGE_OF_DELIVERANCE.get());
+                .add(SOULED_IRON_SCYTHE.get(), SOUL_STAINED_STEEL_SCYTHE.get(), RAVENOUS_SCYTHE.get(), EDGE_OF_DELIVERANCE.get());
         tag(SCYTHES_COMMON).addTag(SCYTHES);
 
         tag(STAVES)
@@ -106,7 +106,7 @@ public class MalumItemTagDatagen extends LodestoneItemTagsSystem {
         tag(STAVES_COMMON).addTag(STAVES);
 
         tag(Tags.Items.MELEE_WEAPON_TOOLS).add(
-                CRUDE_SCYTHE.get(), SOUL_STAINED_STEEL_SCYTHE.get(), RAVENOUS_SCYTHE.get(), EDGE_OF_DELIVERANCE.get(),
+                SOULED_IRON_SCYTHE.get(), SOUL_STAINED_STEEL_SCYTHE.get(), RAVENOUS_SCYTHE.get(), EDGE_OF_DELIVERANCE.get(),
                 SOUL_STAINED_STEEL_KNIFE.get(), SOUL_STAINED_STEEL_SWORD.get(), SOUL_STAINED_STEEL_AXE.get(),
                 GLUTTONOUS_BLUDGEON.get(), TYRVING.get(),
                 MNEMONIC_HEX_STAFF.get(), EROSION_SCEPTER.get(),
@@ -163,9 +163,9 @@ public class MalumItemTagDatagen extends LodestoneItemTagsSystem {
                 ROTTING_ESSENCE.get(), GRIM_TALC.get(), EERIE_WEAVE.get(), WARP_FLUX.get(),
                 HEX_ASH.get(), LIVING_FLESH.get(), ALCHEMICAL_CALX.get(), BLIGHTED_GUNK.asItem(),
                 SOULWOVEN_SILK.get(), ETHER.asItem(), IRIDESCENT_ETHER.asItem(),
-                SOUL_STAINED_STEEL_INGOT.get(), SOUL_STAINED_STEEL_NUGGET.get(), SOUL_STAINED_STEEL_PLATING.get(),
+                SOUL_STAINED_STEEL_INGOT.get(), SOUL_STAINED_STEEL_NUGGET.get(),
                 HALLOWED_GOLD_INGOT.get(), HALLOWED_GOLD_NUGGET.get(),
-                MALIGNANT_PEWTER_INGOT.get(), MALIGNANT_PEWTER_NUGGET.get(), MALIGNANT_PEWTER_PLATING.get(),
+                MALIGNANT_PEWTER_INGOT.get(), MALIGNANT_PEWTER_NUGGET.get(),
                 NULL_SLATE.get(), VOID_SALTS.get(), MNEMONIC_FRAGMENT.get(), AURIC_EMBERS.get(), MALIGNANT_LEAD.get(),
                 ANOMALOUS_DESIGN.get(), COMPLETE_DESIGN.get(), FUSED_CONSCIOUSNESS.get());
         tag(MINERALS).add(
@@ -236,8 +236,7 @@ public class MalumItemTagDatagen extends LodestoneItemTagsSystem {
                 // Anomalous Design
                 .add(ANOMALOUS_DESIGN.get(), COMPLETE_DESIGN.get(), FUSED_CONSCIOUSNESS.get())
                 // Malignant Pewter
-                .add(MALIGNANT_PEWTER_INGOT.get(), MALIGNANT_PEWTER_PLATING.get(),
-                        MALIGNANT_PEWTER_NUGGET.get(), BLOCK_OF_MALIGNANT_PEWTER.asItem())
+                .add(MALIGNANT_PEWTER_INGOT.get(), MALIGNANT_PEWTER_NUGGET.get(), BLOCK_OF_MALIGNANT_PEWTER.asItem())
                 // Equipment
                 .add(MALIGNANT_STRONGHOLD_HELMET.get(), MALIGNANT_STRONGHOLD_CHESTPLATE.get(),
                         MALIGNANT_STRONGHOLD_LEGGINGS.get(), MALIGNANT_STRONGHOLD_BOOTS.get(),

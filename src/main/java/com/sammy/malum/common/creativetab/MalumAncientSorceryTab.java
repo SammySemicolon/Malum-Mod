@@ -61,18 +61,33 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
                                 Totemancy.RITE_CHANNEL
                         )
                         .bake();
+
+//                                Gear.SOUL_STAINED_STEEL_HELMET,
+//                                Gear.SOUL_STAINED_STEEL_CHESTPLATE,
+//                                Gear.SOUL_STAINED_STEEL_LEGGINGS,
+//                                Gear.SOUL_STAINED_STEEL_BOOTS,
+
                 createCategory("gear_and_trinkets")
                         .addItems(
-                                Gear.CRUDE_SCYTHE,
                                 Gear.SOULWOVEN_POUCH,
                                 Gear.RAVENOUS_POUCH
                         ).nextLine()
                         .addItems(
-                                Gear.SOUL_STAINED_STEEL_HELMET,
-                                Gear.SOUL_STAINED_STEEL_CHESTPLATE,
-                                Gear.SOUL_STAINED_STEEL_LEGGINGS,
-                                Gear.SOUL_STAINED_STEEL_BOOTS,
+                                Gear.SOULED_IRON_SCYTHE,
+                                Gear.SOULED_IRON_SWORD,
+                                Gear.SOULED_IRON_KNIFE,
+
+                                Gear.SOULED_IRON_PICKAXE,
+                                Gear.SOULED_IRON_AXE,
+                                Gear.SOULED_IRON_SHOVEL,
+                                Gear.SOULED_IRON_HOE
+                        )
+                        .nextLine()
+                        .addItems(
+                                Gear.SOUL_STAINED_STEEL_SCYTHE,
                                 Gear.SOUL_STAINED_STEEL_SWORD,
+                                Gear.SOUL_STAINED_STEEL_KNIFE,
+
                                 Gear.SOUL_STAINED_STEEL_PICKAXE,
                                 Gear.SOUL_STAINED_STEEL_AXE,
                                 Gear.SOUL_STAINED_STEEL_SHOVEL,
@@ -83,8 +98,6 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
                                 Gear.SOUL_HUNTER_ROBE,
                                 Gear.SOUL_HUNTER_LEGGINGS,
                                 Gear.SOUL_HUNTER_BOOTS,
-                                Gear.SOUL_STAINED_STEEL_SCYTHE,
-                                Gear.SOUL_STAINED_STEEL_KNIFE,
                                 Gear.TYRVING,
                                 Gear.RAVENOUS_SCYTHE,
                                 Gear.GLUTTONOUS_BLUDGEON
@@ -212,14 +225,13 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
                                 Materials.MALIGNANT_LEAD
                         ).nextLine()
                         .addItems(
+                                Materials.SOULED_IRON_INGOT,
+                                Materials.SOULED_IRON_NUGGET,
                                 Materials.SOUL_STAINED_STEEL_INGOT,
-                                Materials.SOUL_STAINED_STEEL_PLATING,
                                 Materials.SOUL_STAINED_STEEL_NUGGET,
                                 Materials.HALLOWED_GOLD_INGOT,
-                                Materials.HALLOWED_GOLD_INLAY,
                                 Materials.HALLOWED_GOLD_NUGGET,
                                 Materials.MALIGNANT_PEWTER_INGOT,
-                                Materials.MALIGNANT_PEWTER_PLATING,
                                 Materials.MALIGNANT_PEWTER_NUGGET
                         ).nextLine()
                         .addItems(

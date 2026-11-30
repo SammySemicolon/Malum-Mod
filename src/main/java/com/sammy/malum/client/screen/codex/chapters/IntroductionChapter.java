@@ -119,11 +119,11 @@ public class IntroductionChapter extends BookChapter {
                 .requires(soulstoneBuds);
 
         var scythes = addEntry("scythes", 0, 6)
-                .setIcon(item(Gear.CRUDE_SCYTHE))
-                .addPage(headlineTextGizmoPage("scythes", item(Gear.CRUDE_SCYTHE)))
+                .setIcon(item(Gear.SOULED_IRON_SCYTHE))
+                .addPage(headlineTextGizmoPage("scythes", item(Gear.SOULED_IRON_SCYTHE)))
                 .addPage(textPage("scythes.2"))
                 .addPage(textPage("scythes.3"))
-                .addPage(crafting(item(Gear.CRUDE_SCYTHE), c -> c
+                .addPage(crafting(item(Gear.SOULED_IRON_SCYTHE), c -> c
                         .fill(item(Items.IRON_INGOT), CraftingGridContents::topLeft, CraftingGridContents::top, CraftingGridContents::right)
                         .fill(item(Items.STICK), CraftingGridContents::middle, CraftingGridContents::bottomLeft)
                         .fill(item(REFINED_SOULSTONE), CraftingGridContents::topRight)

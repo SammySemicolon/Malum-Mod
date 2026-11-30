@@ -137,7 +137,7 @@ public abstract class AbstractScytheProjectileEntity extends ThrowableItemProjec
 
     @Override
     protected Item getDefaultItem() {
-        return MalumContent.Gear.CRUDE_SCYTHE.get();
+        return MalumContent.Gear.SOULED_IRON_SCYTHE.get();
     }
 
     @Override

@@ -48,7 +48,7 @@ public class MalumSpiritRepairRecipes implements IConditionBuilder {
 
         new SpiritRepairRecipeBuilder(SizedIngredient.of(Tags.Items.INGOTS_IRON, 2), 0.5f)
                 .withRegex(SpiritRepairRegexData.simple("iron_.+"))
-                .withValidItem(MalumContent.Gear.CRUDE_SCYTHE.get())
+                .withValidItem(MalumContent.Gear.SOULED_IRON_SCYTHE.get())
                 .addSpirit(EARTHEN_SPIRIT, 8)
                 .unlockedBy("has_pylon", has)
                 .save(recipeOutput, MalumMod.malumPath("iron_restoration"));
@@ -111,7 +111,7 @@ public class MalumSpiritRepairRecipes implements IConditionBuilder {
                 .unlockedBy("has_pylon", has)
                 .save(recipeOutput, MalumMod.malumPath("soul_stained_steel_restoration"));
 
-        new SpiritRepairRecipeBuilder(SizedIngredient.of(MalumContent.Materials.SOUL_STAINED_STEEL_PLATING.get(), 3), 0.75f)
+        new SpiritRepairRecipeBuilder(SizedIngredient.of(MalumContent.Materials.SOUL_STAINED_STEEL_INGOT.get(), 3), 0.75f)
                 .withValidItem(MalumContent.Gear.SOUL_STAINED_STEEL_HELMET.get())
                 .withValidItem(MalumContent.Gear.SOUL_STAINED_STEEL_CHESTPLATE.get())
                 .withValidItem(MalumContent.Gear.SOUL_STAINED_STEEL_LEGGINGS.get())
@@ -156,7 +156,7 @@ public class MalumSpiritRepairRecipes implements IConditionBuilder {
                 .unlockedBy("has_pylon", has)
                 .save(recipeOutput, MalumMod.malumPath("erosion_scepter_restoration"));
 
-        new SpiritRepairRecipeBuilder(SizedIngredient.of(MalumContent.Materials.MALIGNANT_PEWTER_PLATING.get(), 2), 0.75f)
+        new SpiritRepairRecipeBuilder(SizedIngredient.of(MalumContent.Materials.MALIGNANT_PEWTER_INGOT.get(), 2), 0.75f)
                 .withValidItem(MalumContent.Gear.MALIGNANT_STRONGHOLD_HELMET.get())
                 .withValidItem(MalumContent.Gear.MALIGNANT_STRONGHOLD_CHESTPLATE.get())
                 .withValidItem(MalumContent.Gear.MALIGNANT_STRONGHOLD_LEGGINGS.get())

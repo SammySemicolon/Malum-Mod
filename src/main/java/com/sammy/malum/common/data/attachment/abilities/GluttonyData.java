@@ -41,10 +41,8 @@ public class GluttonyData {
         if (!(source.getEntity() instanceof LivingEntity attacker)) {
             return;
         }
-        if (!attacker.hasData(MalumAttachmentTypes.GLUTTONY)) {
-            return;
-        }
-        var data = attacker.getData(MalumAttachmentTypes.GLUTTONY);
-        data.attackedTarget = event.getEntity().getUUID();
+        var target = event.getEntity().getUUID();
+        var data = new GluttonyData(target);
+        attacker.setData(MalumAttachmentTypes.GLUTTONY, data);
     }
 }

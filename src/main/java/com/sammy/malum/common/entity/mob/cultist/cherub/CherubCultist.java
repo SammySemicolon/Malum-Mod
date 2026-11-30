@@ -35,10 +35,10 @@ public class CherubCultist extends CultistMonster {
 
     public static final byte CAST_ANIMATION = 11;
 
-    public static final int LEADER_SEARCH_INTERVAL = 10;
+    public static final int LEADER_SEARCH_INTERVAL = 20;
     public static final float LEADER_SEARCH_RADIUS = 32f;
-    public static final float LEADER_ORBIT_RADIUS = 0.5f;
-    public static final float LEADER_ORBIT_RATE = 0.05f;
+    public static final float LEADER_ORBIT_RADIUS = 0.75f;
+    public static final float LEADER_ORBIT_RATE = 0.075f;
 
     public static final float EVASIVE_ENEMY_ORBIT_RADIUS = 12f;
     public static final float AGGRESSIVE_ENEMY_ORBIT_RADIUS = 3f;
@@ -54,7 +54,7 @@ public class CherubCultist extends CultistMonster {
     public static final int HEAL_INTERVAL = 60;
 
     public static final int DISRUPTIVE_FLIGHT_INTERVAL = 40;
-    public static final int SCARED_DURATION = 80;
+    public static final int SCARED_DURATION = 100;
 
     protected long mostRecentHurt;
     protected long mostRecentSpell;
