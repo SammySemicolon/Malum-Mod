@@ -153,7 +153,6 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
                         Integer::max,
                         HashMap::new
                 ));
-        var offset = randomSource.nextFloat();
         Collection<LodestoneWorldgenBuilderEntry> entries = leaves.getEntries();
         for (LodestoneWorldgenBuilderEntry entry : entries) {
             var state = entry.blockState();
@@ -168,7 +167,7 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
             int scale = stagedLeavesBlock.getColorProperty().getPossibleValues().size();
 
             Vector2i key = new Vector2i(x, z);
-            int stage = Mth.abs(max.get(key) - y - Math.round(offset * scale)) % scale;
+            int stage = Mth.abs(max.get(key) - y) % scale;
 
             IntegerProperty property = stagedLeavesBlock.getColorProperty();
 

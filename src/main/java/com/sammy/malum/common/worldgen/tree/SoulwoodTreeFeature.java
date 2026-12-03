@@ -239,15 +239,15 @@ public class SoulwoodTreeFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     public static void makeOverhang(LodestoneWorldgenBuilderLayer leaves, WorldGenLevel level, Vec2 center) {
-        RandomSource random = level.getRandom();
-        HashMap<BlockPos, BlockState> toAdd = new HashMap<>();
+        var random = level.getRandom();
+        var toAdd = new HashMap<BlockPos, BlockState>();
         for (LodestoneWorldgenBuilderEntry entry : leaves.getEntries()) {
-            BlockPos position = entry.position();
-            BlockPos below = position.below();
+            var position = entry.position();
+            var below = position.below();
             if (!canPlaceTree(level, below) || leaves.containsKey(below)) {
                 continue;
             }
-            BlockState state = entry.blockState();
+            var state = entry.blockState();
             if (!(state.getBlock() instanceof StagedLeavesBlock leavesBlock)) {
                 continue;
             }
@@ -255,8 +255,7 @@ public class SoulwoodTreeFeature extends Feature<NoneFeatureConfiguration> {
             var mutable = below.mutable();
             float xDifference = center.x - position.getX();
             float zDifference = center.y - position.getZ();
-            float rate = 1f + random.nextFloat() * 0.5f;
-            int hang = Math.round(Mth.sqrt(xDifference * xDifference + zDifference * zDifference) * rate) - 4;
+            int hang = Math.round(Mth.sqrt(xDifference * xDifference + zDifference * zDifference)) - 5;
             for (int i = 0; i <= hang; i++) {
                 if (!level.isEmptyBlock(mutable)) {
                     continue;
