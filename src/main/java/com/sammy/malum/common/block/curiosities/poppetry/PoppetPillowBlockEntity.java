@@ -105,7 +105,7 @@ public class PoppetPillowBlockEntity extends MalumItemHolderBlockEntity {
     }
 
     public static Optional<Entity> getLeashed(Player player) {
-        var nearby = player.level().getEntities((Entity) null, player.getBoundingBox().inflate(10), e -> true);
+        var nearby = player.level().getEntities(null, player.getBoundingBox().inflate(10));
         for (Entity entity : nearby) {
             if (!(entity instanceof Mob mob)) {
                 continue;
