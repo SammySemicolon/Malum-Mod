@@ -48,7 +48,7 @@ public class PoppetPillowBlockEntity extends MalumItemHolderBlockEntity {
             level.setBlockAndUpdate(getBlockPos(), newState);
             return ItemInteractionResult.SUCCESS;
         }
-        return super.onUseWithItem(player, stack, pHand);
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

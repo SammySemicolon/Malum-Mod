@@ -34,7 +34,7 @@ public class WoolRegistrySet extends MalumRegistrySet {
     public WoolRegistrySet(String id) {
         super(id);
         Function<DyeColor, LodestoneBlockProperties> woolProperties = MalumBlockProperties::ALCHEMIZED_WOOL;
-        block = new DyedVariantBundle<>(name("%c_%s_wool"), (s, c) -> MalumContent.registerBlock(s, () -> new Block(woolProperties.apply(c))));
+        block = new DyedVariantBundle<>(name("%c_%s_wool"), (s, c) -> MalumContent.registerBlock(s, () -> new LodestoneDirectionalBlock(woolProperties.apply(c))));
         carpet = new DyedVariantBundle<>(name("%c_%s_wool_carpet"), (s, c) -> MalumContent.registerBlock(s, () -> new WoolCarpetBlock(c, woolProperties.apply(c))));
         banner = new DyedVariantBundle<>(name("%c_%s_banner"), (s, c) -> MalumContent.registerBlock(s, () -> new AlchemizedBannerBlock(c, woolProperties.apply(c))));
     }
@@ -68,7 +68,7 @@ public class WoolRegistrySet extends MalumRegistrySet {
 
     public void addBlockStates(MalumBlockStateDatagen datagen, BlockStateSystemData<MalumBlockStateDatagen> data) {
         datagen.setTexturePath("building/wool");
-        block.forEachVariant((c, b) -> BlockStateSmithTypes.FULL_BLOCK.act(data, b));
+        block.forEachVariant((c, b) -> BlockStateSmithTypes.DIRECTIONAL_BLOCK.act(data, b));
         carpet.forEachVariant((c, b) -> BlockStateSmithTypes.CARPET_BLOCK.act(data, b));
         banner.forEachVariant((c, b) -> MalumBlockStateSmithTypes.BANNER.act(data, b));
         DatagenSystemCommons.BLOCK_TEXTURE.clearFolder();
