@@ -1,5 +1,6 @@
 package com.sammy.malum.common.worldgen.blight;
 
+import com.sammy.malum.common.block.blight.ColumnarBlightBlock;
 import com.sammy.malum.common.block.blight.scarstone.*;
 import com.sammy.malum.common.worldgen.WorldgenHelper;
 import com.sammy.malum.registry.common.*;
@@ -78,6 +79,9 @@ public class ScarstoneFeature extends Feature<NoneFeatureConfiguration> {
     public static List<BlockPos> fetchCoveringPositions(ServerLevelAccessor level, BlockPos center, int radius) {
         return BlightFeature.fetchCoveringPositions(level, center, radius, ScarstoneFeature::canBeRemoved).stream().filter(
                         p -> {
+                            if (level.getBlockState(p).getBlock() instanceof ColumnarBlightBlock) {
+                                return false;
+                            }
                             BlockState above = level.getBlockState(p.above());
                             return above.canBeReplaced() || above.is(MalumTags.Blocks.BLIGHT_REMOVABLE) || above.is(MalumTags.Blocks.BLIGHTED_PLANTS);
                         })
