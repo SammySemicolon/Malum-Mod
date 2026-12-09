@@ -172,6 +172,9 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         setTexturePath("artifice/crystallarium");
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::horizontalBlock, models()::predefinedModel, CONJUNCTURE_CRYSTALLARIUM);
 
+        setTexturePath("artifice/alchemical_furnace");
+        BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::horizontalBlock, models()::predefinedModel, ALCHEMICAL_FURNACE);
+
         setTexturePath("ether");
         itemModelProvider.setTexturePath("ether");
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, GENERATED_ITEM,

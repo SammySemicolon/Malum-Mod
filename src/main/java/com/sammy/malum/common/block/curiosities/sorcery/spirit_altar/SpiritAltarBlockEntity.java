@@ -4,7 +4,7 @@ import com.sammy.malum.common.block.MalumBlockItemStackHandler;
 import com.sammy.malum.common.block.storage.IMalumSpecialItemAccessPoint;
 import com.sammy.malum.common.block.storage.MalumItemHolderItemDisplayData;
 import com.sammy.malum.common.recipe.SpiritInfusionRecipe;
-import com.sammy.malum.core.systems.recipe.SpiritBasedRecipeInput;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
 import com.sammy.malum.registry.common.MalumParticleEffectTypes;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;

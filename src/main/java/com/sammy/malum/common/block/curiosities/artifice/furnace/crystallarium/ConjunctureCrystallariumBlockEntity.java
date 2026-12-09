@@ -4,7 +4,7 @@ import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumAbstractFu
 import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumFurnaceBlockItemStackHandler;
 import com.sammy.malum.common.block.soulstone.SoulstoneBudBlockEntity;
 import com.sammy.malum.common.recipe.furnace.crystallarium.ConjunctureCrystallariumRecipe;
-import com.sammy.malum.common.recipe.CrystalPropertyModifier;
+import com.sammy.malum.core.systems.recipe.CrystalPropertyModifier;
 import com.sammy.malum.registry.common.MalumDataMaps;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;
 import com.sammy.malum.registry.common.recipe.MalumRecipeTypes;
@@ -49,7 +49,7 @@ public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlo
 
     @Override
     public void clientTick(Level level) {
-        ConjunctureCrystallariumParticleEffects.passiveCrystallariumParticles(this); //TODO does this even work?
+        ConjunctureCrystallariumParticleEffects.passiveCrystallariumParticles(this);
     }
 
     @Override

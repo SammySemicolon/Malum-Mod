@@ -5,6 +5,7 @@ import com.sammy.malum.common.block.blight.scarstone.LargeStrangeCrystalBlock;
 import com.sammy.malum.common.block.blight.scarstone.ScarstoneBlock;
 import com.sammy.malum.common.block.blight.scarstone.StrangeCrystalBlock;
 import com.sammy.malum.common.block.blight.scarstone.StrangeRootBlock;
+import com.sammy.malum.common.block.curiosities.artifice.furnace.alchemical.AlchemicalFurnaceBlock;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.crystallarium.*;
 import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlock;
 import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlock;
@@ -589,6 +590,7 @@ public class MalumContent {
         }
 
         public static final BlockBlockItemHolder<Block, BlockItem> CONJUNCTURE_CRYSTALLARIUM = registerBlock("conjuncture_crystallarium", () -> new ConjunctureCrystallariumBlock<>(COPPER_ARTIFICE()));
+        public static final BlockBlockItemHolder<Block, BlockItem> ALCHEMICAL_FURNACE = registerBlock("alchemical_furnace", () -> new AlchemicalFurnaceBlock<>(COPPER_ARTIFICE()));
 
         public static final DeferredItem<Item> ARTIFICERS_CLAW = register("artificers_claw", MalumItemProperties::GEAR, TinkeringToolItem::new);
 

@@ -34,16 +34,19 @@ public class ConjunctureCrystallariumContainer extends LodestoneBlockEntityConta
         this.data = dataAccess;
         if (blockEntity != null) {
             var itemHandler = getItemStackHandler();
-            addSlot(new SlotItemHandler(itemHandler, 1, 80, 73));
-            addSlot(new SlotItemHandler(itemHandler, itemHandler.getFuelSlot(), 80, 109) {
+            addSlot(new SlotItemHandler(itemHandler, itemHandler.getFuelSlot(), 80, 102) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return isFuel(stack);
                 }
             });
 
+            //input
+            addSlot(new SlotItemHandler(itemHandler, 1, 80, 66));
+
+            //output
             for (int i = 0; i < 3; i++) {
-                addSlot(new SlotItemHandler(itemHandler, 2 + i, 135, 39 + 17 * i) {
+                addSlot(new SlotItemHandler(itemHandler, 2 + i, 142, 66 + 18 * i) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return false;

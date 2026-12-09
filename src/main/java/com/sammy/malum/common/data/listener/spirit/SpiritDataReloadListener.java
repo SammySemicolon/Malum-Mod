@@ -4,7 +4,7 @@ import com.google.gson.*;
 import com.mojang.datafixers.util.*;
 import com.mojang.serialization.JsonOps;
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.core.systems.recipe.SpiritIngredient;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import com.sammy.malum.core.systems.registry.*;
 import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
 import net.minecraft.core.registries.BuiltInRegistries;

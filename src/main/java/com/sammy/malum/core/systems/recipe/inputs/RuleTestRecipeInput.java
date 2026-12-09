@@ -1,4 +1,4 @@
-package com.sammy.malum.common.recipe.derealization;
+package com.sammy.malum.core.systems.recipe.inputs;
 
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;

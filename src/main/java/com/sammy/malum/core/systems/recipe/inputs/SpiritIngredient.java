@@ -1,4 +1,4 @@
-package com.sammy.malum.core.systems.recipe;
+package com.sammy.malum.core.systems.recipe.inputs;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;

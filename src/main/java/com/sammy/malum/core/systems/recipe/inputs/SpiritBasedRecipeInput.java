@@ -1,4 +1,4 @@
-package com.sammy.malum.core.systems.recipe;
+package com.sammy.malum.core.systems.recipe.inputs;
 
 import com.sammy.malum.common.block.MalumBlockItemStackHandler;
 import net.minecraft.world.item.*;
@@ -8,7 +8,7 @@ import org.jetbrains.annotations.*;
 
 import java.util.*;
 
-public class SpiritBasedRecipeInput implements RecipeInput {
+public class SpiritBasedRecipeInput implements ItemListRecipeInput {
 
     public final List<ItemStack> items;
     public final List<ItemStack> spirits;
@@ -40,6 +40,11 @@ public class SpiritBasedRecipeInput implements RecipeInput {
         return items.size() + spirits.size();
     }
 
+    @Override
+    public List<ItemStack> getStackList() {
+        return this.items;
+    }
+
     public boolean test(SizedIngredient mainIngredient, List<SizedIngredient> extraIngredients, List<SpiritIngredient> spirits) {
         final List<SizedIngredient> ingredients = new ArrayList<>(List.of(mainIngredient));
         ingredients.addAll(extraIngredients);
@@ -56,27 +61,6 @@ public class SpiritBasedRecipeInput implements RecipeInput {
 
     public boolean test(List<SizedIngredient> ingredients, List<SpiritIngredient> spirits) {
         return testItems(ingredients) && testSpirits(spirits);
-    }
-
-    public boolean testItems(List<SizedIngredient> ingredients) {
-        if (ingredients.isEmpty()) {
-            return true;
-        }
-        if (items.size() != ingredients.size()) {
-            return false;
-        }
-        List<ItemStack> sortedStacks = sortItems(ingredients);
-        if (sortedStacks.size() < items.size()) {
-            return false;
-        }
-        for (int i = 0; i < sortedStacks.size(); i++) {
-            SizedIngredient ingredient = ingredients.get(i);
-            ItemStack stack = sortedStacks.get(i);
-            if (!ingredient.test(stack)) {
-                return false;
-            }
-        }
-        return true;
     }
 
     public boolean testSpirits(List<SpiritIngredient> recipeSpirits) {
@@ -104,18 +88,6 @@ public class SpiritBasedRecipeInput implements RecipeInput {
         List<ItemStack> sortedStacks = new ArrayList<>();
         for (SpiritIngredient ingredient : recipeSpirits) {
             for (ItemStack stack : spirits) {
-                if (ingredient.test(stack)) {
-                    sortedStacks.add(stack);
-                    break;
-                }
-            }
-        }
-        return sortedStacks;
-    }
-    public List<ItemStack> sortItems(List<SizedIngredient> recipeIngredients) {
-        List<ItemStack> sortedStacks = new ArrayList<>();
-        for (SizedIngredient ingredient : recipeIngredients) {
-            for (ItemStack stack : items) {
                 if (ingredient.test(stack)) {
                     sortedStacks.add(stack);
                     break;

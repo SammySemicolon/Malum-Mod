@@ -63,6 +63,7 @@ public class MalumRecipes extends VanillaRecipeProvider {
         MalumSoulbindingRecipes.buildRecipes(recipeOutput);
 
         MalumConjunctureCrystallariumRecipes.buildRecipes(recipeOutput);
+        MalumAlchemicalFurnaceRecipes.buildRecipes(recipeOutput);
     }
 
     public static Criterion<EnterBlockTrigger.TriggerInstance> insideOf(Block block) {

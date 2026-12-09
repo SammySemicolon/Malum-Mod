@@ -3,7 +3,7 @@ package com.sammy.malum.datagen.recipe.builder;
 import com.google.common.collect.*;
 import com.sammy.malum.common.recipe.*;
 import com.sammy.malum.core.systems.geas.*;
-import com.sammy.malum.core.systems.recipe.*;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import com.sammy.malum.core.systems.registry.*;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import net.minecraft.core.*;
@@ -15,7 +15,6 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.crafting.*;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeBuilder;
-import team.lodestar.lodestone.modules.toolkit.recipe.*;
 
 import java.util.*;
 
