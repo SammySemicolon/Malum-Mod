@@ -2,7 +2,7 @@ package com.sammy.malum.common.block.curiosities.artifice.furnace;
 
 import com.sammy.malum.MalumMod;
 import com.sammy.malum.common.recipe.furnace.MalumAbstractFurnaceRecipe;
-import com.sammy.malum.common.recipe.furnace.crystallarium.MalumSizedChanceResult;
+import com.sammy.malum.core.systems.recipe.outputs.MalumSizedChanceResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;

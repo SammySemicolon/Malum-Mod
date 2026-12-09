@@ -2,8 +2,8 @@ package com.sammy.malum.datagen.recipe.builder;
 
 import com.sammy.malum.common.data.component.soulstone.StoredInSoulstoneMetal;
 import com.sammy.malum.common.recipe.furnace.crystallarium.ConjunctureCrystallariumRecipe;
-import com.sammy.malum.common.recipe.CrystalPropertyModifier;
-import com.sammy.malum.common.recipe.furnace.crystallarium.MalumSizedChanceResult;
+import com.sammy.malum.core.systems.recipe.CrystalPropertyModifier;
+import com.sammy.malum.core.systems.recipe.outputs.MalumSizedChanceResult;
 import net.minecraft.core.NonNullList;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;

@@ -1,4 +1,4 @@
-package com.sammy.malum.common.recipe.furnace.crystallarium;
+package com.sammy.malum.core.systems.recipe.outputs;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

@@ -5,6 +5,9 @@ import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandler;
 import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.BiPredicate;
 
 public class MalumFurnaceBlockItemStackHandler extends LodestoneItemStackBlockHandler {
@@ -39,6 +42,17 @@ public class MalumFurnaceBlockItemStackHandler extends LodestoneItemStackBlockHa
 
     public int getFuelSlot() {
         return this.fuelSlot;
+    }
+
+    public List<ItemStack> getInputStacks() {
+        var list = new ArrayList<ItemStack>();
+        Arrays.stream(this.inputSlots).forEach(i -> {
+            var stack = this.getStackInSlot(i);
+            if (!stack.isEmpty()) {
+                list.add(stack);
+            }
+        });
+        return list;
     }
 
     //TODO probably use the lodestone variants later

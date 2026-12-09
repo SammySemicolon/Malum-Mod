@@ -2,7 +2,7 @@ package com.sammy.malum.common.block.soulstone;
 
 import com.sammy.malum.common.data.map.*;
 import com.sammy.malum.common.recipe.derealization.OreDerealizationRecipe;
-import com.sammy.malum.common.recipe.derealization.RuleTestRecipeInput;
+import com.sammy.malum.core.systems.recipe.inputs.RuleTestRecipeInput;
 import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.recipe.MalumRecipeTypes;
 import net.minecraft.core.*;
