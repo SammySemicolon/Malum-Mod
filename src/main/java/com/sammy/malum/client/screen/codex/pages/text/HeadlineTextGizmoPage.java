@@ -11,11 +11,11 @@ public class HeadlineTextGizmoPage extends HeadlineTextPage {
 
     private final DisplayedGizmo icon;
 
-    public static HeadlineTextPage headlineTextGizmoPage(String text, DisplayedGizmo displayedGizmo) {
+    public static HeadlineTextPage headlineTextGizmo(String text, DisplayedGizmo displayedGizmo) {
         return new HeadlineTextGizmoPage(text, text +".1", displayedGizmo);
     }
 
-    public static HeadlineTextPage headlineTextGizmoPage(String headline, String text, DisplayedGizmo displayedGizmo) {
+    public static HeadlineTextPage headlineTextGizmo(String headline, String text, DisplayedGizmo displayedGizmo) {
         return new HeadlineTextGizmoPage(headline, text, displayedGizmo);
     }
 

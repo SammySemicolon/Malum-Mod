@@ -75,6 +75,7 @@ import com.sammy.malum.common.item.curiosities.TemporarilyDisabledItem;
 import com.sammy.malum.common.item.curiosities.armor.MalignantStrongholdArmorItem;
 import com.sammy.malum.common.item.curiosities.armor.SoulHunterArmorItem;
 import com.sammy.malum.common.item.curiosities.armor.SoulStainedSteelArmorItem;
+import com.sammy.malum.common.item.curiosities.armor.SouledIronArmorItem;
 import com.sammy.malum.common.item.curiosities.curios.CurioGildedBelt;
 import com.sammy.malum.common.item.curiosities.curios.CurioGildedRing;
 import com.sammy.malum.common.item.curiosities.curios.CurioOrnateNecklace;
@@ -365,6 +366,8 @@ public class MalumContent {
         public static final DeferredItem<Item> AURIC_EMBERS = register("auric_embers", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> MALIGNANT_LEAD = register("malignant_lead", () -> MalumItemProperties.DEFAULT().rarity(RARE), Item::new);
 
+
+        public static final DeferredItem<Item> SOULED_IRON_BLEND = register("souled_iron_blend", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> SOULED_IRON_INGOT = register("souled_iron_ingot", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> SOULED_IRON_NUGGET = register("souled_iron_nugget", MalumItemProperties::DEFAULT, Item::new);
 
@@ -672,6 +675,11 @@ public class MalumContent {
 
         public static final DeferredItem<Item> SOULWOVEN_POUCH = register("soulwoven_pouch", MalumItemProperties::GEAR, SoulwovenPouchItem::new);
         public static final DeferredItem<Item> RAVENOUS_POUCH = register("ravenous_pouch", MalumItemProperties::GEAR, RavenousPouchItem::new);
+
+        public static final DeferredItem<Item> SOULED_IRON_HELMET = register("souled_iron_helmet", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.HELMET, p));
+        public static final DeferredItem<Item> SOULED_IRON_CHESTPLATE = register("souled_iron_chestplate", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.CHESTPLATE, p));
+        public static final DeferredItem<Item> SOULED_IRON_LEGGINGS = register("souled_iron_leggings", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.LEGGINGS, p));
+        public static final DeferredItem<Item> SOULED_IRON_BOOTS = register("souled_iron_boots", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.BOOTS, p));
 
         public static final DeferredItem<Item> SOUL_HUNTER_CLOAK = register("soul_hunter_cloak", MalumItemProperties::GEAR, (p) -> new SoulHunterArmorItem(ArmorItem.Type.HELMET, p));
         public static final DeferredItem<Item> SOUL_HUNTER_ROBE = register("soul_hunter_robe", MalumItemProperties::GEAR, (p) -> new SoulHunterArmorItem(ArmorItem.Type.CHESTPLATE, p));

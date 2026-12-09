@@ -76,4 +76,8 @@ public class DisplayedItem extends DisplayedGizmo {
     public void gatherTooltip(IGizmoHolder holder, GizmoTooltipBuilder tooltip) {
         tooltip.addAll(Screen.getTooltipFromItem(Minecraft.getInstance(), itemDisplay));
     }
+
+    public ItemStack getDisplayedItem() {
+        return itemDisplay;
+    }
 }

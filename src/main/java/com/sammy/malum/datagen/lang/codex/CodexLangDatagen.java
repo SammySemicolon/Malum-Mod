@@ -1,10 +1,11 @@
-package com.sammy.malum.datagen.lang;
+package com.sammy.malum.datagen.lang.codex;
 
 import com.sammy.malum.client.screen.codex.display.gizmo.DisplayedGizmo;
 import com.sammy.malum.client.screen.codex.pages.*;
 import com.sammy.malum.core.systems.geas.*;
 import com.sammy.malum.core.systems.registry.rite.RiteHolder;
 import com.sammy.malum.core.systems.rite.*;
+import com.sammy.malum.datagen.lang.MalumLangDatagen;
 import com.sammy.malum.registry.common.magic.*;
 import net.minecraft.core.*;
 import team.lodestar.lodestone.helpers.DataHelper;

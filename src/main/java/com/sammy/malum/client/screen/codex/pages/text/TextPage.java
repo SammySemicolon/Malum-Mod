@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 public class TextPage extends BookPage {
     public final Component text;
 
-    public static TextPage textPage(String text) {
+    public static TextPage text(String text) {
         return new TextPage(text);
     }
 

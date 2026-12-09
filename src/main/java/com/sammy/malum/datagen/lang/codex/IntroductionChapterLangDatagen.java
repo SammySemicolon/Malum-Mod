@@ -1,4 +1,4 @@
-package com.sammy.malum.datagen.lang;
+package com.sammy.malum.datagen.lang.codex;
 
 public class IntroductionChapterLangDatagen extends CodexLangDatagen {
 

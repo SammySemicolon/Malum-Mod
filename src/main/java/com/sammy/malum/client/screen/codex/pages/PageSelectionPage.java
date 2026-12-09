@@ -1,9 +1,11 @@
 package com.sammy.malum.client.screen.codex.pages;
 
 import com.sammy.malum.client.screen.codex.display.gizmo.DisplayedGizmo;
+import com.sammy.malum.client.screen.codex.display.gizmo.DisplayedItem;
 import com.sammy.malum.client.screen.codex.handlers.BookObjectHandler;
 import com.sammy.malum.client.screen.codex.objects.button.PageSelectionObject;
 import com.sammy.malum.client.screen.codex.pages.recipe.vanilla.*;
+import com.sammy.malum.client.screen.codex.pages.text.HeadlineTextPage;
 import com.sammy.malum.client.screen.codex.screens.CodexEntryScreen;
 import net.minecraft.util.Mth;
 
@@ -12,7 +14,7 @@ import java.util.List;
 import java.util.function.*;
 
 import static com.sammy.malum.client.screen.codex.display.gizmo.DisplayedItem.item;
-import static com.sammy.malum.client.screen.codex.pages.text.HeadlineTextPage.headlineText;
+import static com.sammy.malum.client.screen.codex.pages.text.HeadlineTextPage.headline;
 
 public class PageSelectionPage extends CyclingPage {
 
@@ -70,7 +72,7 @@ public class PageSelectionPage extends CyclingPage {
         protected final List<Selection> data = new ArrayList<>();
 
         public PageSelectionBuilder addHeadline(DisplayedGizmo display, String text) {
-            return add(display, headlineText(text));
+            return add(display, HeadlineTextPage.headline(text));
         }
 
         public PageSelectionBuilder addSmelting(DisplayedGizmo input, DisplayedGizmo output) {
@@ -79,6 +81,13 @@ public class PageSelectionPage extends CyclingPage {
 
         public PageSelectionBuilder addCompacting(DisplayedGizmo input, DisplayedGizmo output) {
             return addTwoPiece(input, output, CraftingPage::compacting);
+        }
+
+        public PageSelectionBuilder addTools(DisplayedGizmo material, DisplayedGizmo stick, DisplayedItem... tools) {
+            for (DisplayedItem tool : tools) {
+                add(tool, CraftingPage.tool(tool, material, stick));
+            }
+            return this;
         }
 
         public PageSelectionBuilder addTwoPiece(DisplayedGizmo input, DisplayedGizmo output, BiFunction<DisplayedGizmo, DisplayedGizmo, ? extends BookPage> supplier) {
