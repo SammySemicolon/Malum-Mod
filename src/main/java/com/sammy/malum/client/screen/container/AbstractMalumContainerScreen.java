@@ -30,12 +30,6 @@ public abstract class AbstractMalumContainerScreen<T extends AbstractContainerMe
     }
 
     @Override
-    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        CodexTextRenderer.create().setScale(1.5f).setCentered(true).renderText(guiGraphics, title, titleLabelX, titleLabelY);
-        guiGraphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 4210752, false);
-    }
-
-    @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;

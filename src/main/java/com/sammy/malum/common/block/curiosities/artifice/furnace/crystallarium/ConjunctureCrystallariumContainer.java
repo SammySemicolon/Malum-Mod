@@ -34,34 +34,16 @@ public class ConjunctureCrystallariumContainer extends LodestoneBlockEntityConta
         this.data = dataAccess;
         if (blockEntity != null) {
             var itemHandler = getItemStackHandler();
-            addSlot(new SlotItemHandler(itemHandler, itemHandler.getFuelSlot(), 80, 102) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return isFuel(stack);
-                }
-            });
+            var grouping = itemHandler.getGroupingSystem();
 
+            //fuel
+            addSlot(0, 80, 102);
             //input
-            addSlot(new SlotItemHandler(itemHandler, 1, 80, 66));
-
-            //output
-            for (int i = 0; i < 3; i++) {
-                addSlot(new SlotItemHandler(itemHandler, 2 + i, 142, 66 + 18 * i) {
-                    @Override
-                    public boolean mayPlace(ItemStack stack) {
-                        return false;
-                    }
-                });
-
-            }
-
+            addSlot(1, 80, 66);
+            //outputs
+            grouping.processSlots(2, s -> addSlot(s.getSlotIndex(), 142, 66 + 18 * s.getRelativeIndex()));
             this.addDataSlots(dataAccess);
         }
-    }
-
-    //TODO handle next 4 methods in MalumAbstractFurnaceContainer later
-    private boolean isFuel(ItemStack stack) {
-        return stack.getItemHolder().getData(MalumDataMaps.CONJUNCTURE_CRYSTALLARIUM_FUEL) != null;
     }
 
     public float getBurnProgress() {

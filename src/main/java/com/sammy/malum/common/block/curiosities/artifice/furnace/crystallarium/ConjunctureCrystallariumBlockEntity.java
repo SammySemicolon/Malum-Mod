@@ -21,6 +21,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryGroupingSystem;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventorySection;
 
 import java.util.Collections;
 
@@ -28,7 +30,12 @@ import static com.sammy.malum.common.block.curiosities.artifice.furnace.crystall
 
 public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlockEntity<SingleRecipeInput, ConjunctureCrystallariumRecipe> {
 
-    private final MalumFurnaceBlockItemStackHandler inv = MalumFurnaceBlockItemStackHandler.create(this, 5).setOutputSlots(2, 3, 4).build();
+    private final MalumFurnaceBlockItemStackHandler inv = MalumFurnaceBlockItemStackHandler.create(this, new InventoryGroupingSystem(
+                    new InventorySection(0).addInsertCondition(this::isFuel),
+                    new InventorySection(1),
+                    new InventorySection(2, 4).outputOnly()
+            ))
+            .build();
 
     public ConjunctureCrystallariumBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state, MalumRecipeTypes.CONJUNCTURE_CRYSTALLARIUM.get());
@@ -128,5 +135,9 @@ public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlo
     protected int getBurnDuration(ItemStack fuel) {
         var burnData = fuel.getItemHolder().getData(MalumDataMaps.CONJUNCTURE_CRYSTALLARIUM_FUEL);
         return burnData != null ? burnData.burnTime() : 0;
+    }
+
+    private boolean isFuel(ItemStack stack) {
+        return stack.getItemHolder().getData(MalumDataMaps.CONJUNCTURE_CRYSTALLARIUM_FUEL) != null;
     }
 }

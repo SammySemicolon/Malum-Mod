@@ -21,10 +21,9 @@ import org.joml.*;
 import team.lodestar.lodestone.handlers.*;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 import team.lodestar.lodestone.registry.client.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
-import team.lodestar.lodestone.systems.rendering.*;
 import team.lodestar.lodestone.systems.rendering.wrapper.LodestoneBufferWrapper;
 
 import java.lang.Math;
@@ -43,9 +42,9 @@ public class SpiritCrucibleRenderer extends ArtificeAcceptorRenderer<SpiritCruci
     public void render(SpiritCrucibleCoreBlockEntity blockEntityIn, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
         renderModifiers(blockEntityIn, partialTicks, poseStack, bufferIn, combinedLightIn, combinedOverlayIn);
 
-        Level level = Minecraft.getInstance().level;
-        ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
-        LodestoneItemStackHandler inventory = blockEntityIn.spiritInventory;
+        var level = Minecraft.getInstance().level;
+        var itemRenderer = Minecraft.getInstance().getItemRenderer();
+        var inventory = blockEntityIn.spiritInventory;
         int spiritsRendered = 0;
         if (!inventory.isEmpty()) {
             for (int i = 0; i < inventory.getSlotCount(); i++) {

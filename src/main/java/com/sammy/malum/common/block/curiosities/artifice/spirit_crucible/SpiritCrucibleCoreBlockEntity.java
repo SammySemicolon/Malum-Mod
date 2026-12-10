@@ -26,8 +26,8 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.items.IItemHandler;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
-import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackMultiHandler;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.ItemStackMultiHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 import team.lodestar.lodestone.modules.toolkit.multiblock.*;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSearch;
 
@@ -62,10 +62,10 @@ public class SpiritCrucibleCoreBlockEntity extends MultiBlockCoreEntity implemen
 
     public SpiritCrucibleCoreBlockEntity(LodestoneBlockEntityType<? extends SpiritCrucibleCoreBlockEntity> type, MultiBlockStructure structure, BlockPos pos, BlockState state) {
         super(type, structure, pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).noSpirits().onContentsChanged(this::updateRecipe).build();
-        spiritInventory = MalumBlockItemStackHandler.create(this, 6).onlySpirits().onContentsChanged(this::updateRecipe).build();
-        augmentInventory = MalumBlockItemStackHandler.create(this, 4).onlyAugments().onContentsChanged(this::recalibrateAccelerators).build();
-        coreAugmentInventory = MalumBlockItemStackHandler.create(this, 1).onlyCoreAugments().onContentsChanged(this::recalibrateAccelerators).build();
+        inventory = MalumBlockItemStackHandler.create(this).noSpirits().onContentsChanged(this::updateRecipe).build();
+        spiritInventory = MalumBlockItemStackHandler.create(this).setSlotCount(6).onlySpirits().onContentsChanged(this::updateRecipe).build();
+        augmentInventory = MalumBlockItemStackHandler.create(this).setSlotCount(4).onlyAugments().onContentsChanged(this::recalibrateAccelerators).build();
+        coreAugmentInventory = MalumBlockItemStackHandler.create(this).onlyCoreAugments().onContentsChanged(this::recalibrateAccelerators).build();
         inventoryHandler = new ItemStackMultiHandler(inventory, spiritInventory, augmentInventory, coreAugmentInventory);
     }
 

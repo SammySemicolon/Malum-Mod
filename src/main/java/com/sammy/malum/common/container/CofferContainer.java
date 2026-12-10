@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneBlockEntityContainer;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 public class CofferContainer extends LodestoneBlockEntityContainer<CofferBlockEntity> {
     public CofferContainer(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf data) {

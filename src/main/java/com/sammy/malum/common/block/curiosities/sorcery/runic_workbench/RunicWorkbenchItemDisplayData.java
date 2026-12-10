@@ -4,6 +4,7 @@ import com.sammy.malum.common.block.storage.*;
 import net.minecraft.world.phys.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
 import team.lodestar.lodestone.modules.toolkit.inventory.*;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 public class RunicWorkbenchItemDisplayData extends MalumItemHolderItemDisplayData {
 

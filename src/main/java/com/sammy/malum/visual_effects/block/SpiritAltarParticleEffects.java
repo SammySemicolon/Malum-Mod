@@ -18,8 +18,6 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
-import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackHandlerItemDisplayData;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
 import team.lodestar.lodestone.modules.rendering.particle.standard.SimpleParticleOptions;
 import team.lodestar.lodestone.modules.rendering.particle.standard.builder.*;
 import team.lodestar.lodestone.modules.rendering.particle.standard.data.GenericParticleData;
@@ -35,7 +33,7 @@ import static com.sammy.malum.visual_effects.SpiritLightSpecs.*;
 public class SpiritAltarParticleEffects {
 
     public static SpiritLike getCentralSpiritType(SpiritAltarBlockEntity altar) {
-        final LodestoneItemStackHandler spiritInventory = altar.spiritInventory;
+        var spiritInventory = altar.spiritInventory;
         int spiritCount = spiritInventory.getFilledSlotCount();
         Item currentItem = spiritInventory.getStackInSlot(0).getItem();
         if (spiritCount > 1) {

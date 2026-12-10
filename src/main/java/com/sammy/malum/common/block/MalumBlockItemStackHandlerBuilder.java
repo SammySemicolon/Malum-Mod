@@ -4,14 +4,22 @@ import com.sammy.malum.registry.common.MalumTags;
 import net.minecraft.world.item.ItemStack;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 import team.lodestar.lodestone.modules.toolkit.inventory.*;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandlerBuilder;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 public class MalumBlockItemStackHandlerBuilder extends LodestoneItemStackBlockHandlerBuilder {
 
-    protected MalumBlockItemStackHandlerBuilder(LodestoneBlockEntity parent, int slotCount) {
-        super(parent, slotCount);
+    protected MalumBlockItemStackHandlerBuilder(LodestoneBlockEntity parent) {
+        super(parent);
+    }
+
+
+    @Override
+    public MalumBlockItemStackHandlerBuilder setSlotCount(int slotCount) {
+        return (MalumBlockItemStackHandlerBuilder) super.setSlotCount(slotCount);
     }
 
     @Override
@@ -25,35 +33,32 @@ public class MalumBlockItemStackHandlerBuilder extends LodestoneItemStackBlockHa
     }
 
     @Override
-    public MalumBlockItemStackHandlerBuilder setInputPredicate(Predicate<ItemStack> inputPredicate) {
-        return (MalumBlockItemStackHandlerBuilder) super.setInputPredicate(inputPredicate);
-    }
-
-    @Override
-    public MalumBlockItemStackHandlerBuilder setInputPredicate(BiPredicate<LodestoneItemStackHandler, ItemStack> inputPredicate) {
-        return (MalumBlockItemStackHandlerBuilder) super.setInputPredicate(inputPredicate);
+    public MalumBlockItemStackHandlerBuilder setInsertCondition(InventoryInsertCondition insertCondition) {
+        return (MalumBlockItemStackHandlerBuilder) super.setInsertCondition(insertCondition);
     }
 
     @Override
     public MalumBlockItemStackHandler build() {
-        return new MalumBlockItemStackHandler(parent, slotCount, allowedItemSize, inputPredicate,onContentsChanged);
+        return new MalumBlockItemStackHandler(parent, slotCount, allowedItemSize, groupingSystem, insertCondition, onContentsChanged);
     }
 
     public MalumBlockItemStackHandlerBuilder onlyAugments() {
-        setInputPredicate(p -> p.is(MalumTags.Items.AUGMENTS) && !p.is(MalumTags.Items.CORE_AUGMENTS));
+        setInsertCondition(p -> p.is(MalumTags.Items.AUGMENTS) && !p.is(MalumTags.Items.CORE_AUGMENTS));
         return this;
     }
+
     public MalumBlockItemStackHandlerBuilder onlyCoreAugments() {
-        setInputPredicate(p -> p.is(MalumTags.Items.CORE_AUGMENTS));
+        setInsertCondition(p -> p.is(MalumTags.Items.CORE_AUGMENTS));
         return this;
     }
 
     public MalumBlockItemStackHandlerBuilder onlySpirits() {
-        setInputPredicate(p -> p.is(MalumTags.Items.SPIRITS));
+        setInsertCondition(s -> s.is(MalumTags.Items.SPIRITS));
         return this;
     }
+
     public MalumBlockItemStackHandlerBuilder noSpirits() {
-        setInputPredicate(p -> !p.is(MalumTags.Items.SPIRITS));
+        setInsertCondition(p -> !p.is(MalumTags.Items.SPIRITS));
         return this;
     }
 }

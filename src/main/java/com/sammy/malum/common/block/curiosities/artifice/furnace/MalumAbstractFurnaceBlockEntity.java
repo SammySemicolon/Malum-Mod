@@ -59,7 +59,7 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
                             if (newLitTime > 0) {
                                 var stack = this.getFuelStack();
                                 var inv = this.inventory();
-                                int fuelSlot = inv.getFuelSlot();
+                                int fuelSlot = 0;
                                 if (stack.hasCraftingRemainingItem()) {
                                     inv.setStackInSlot(fuelSlot, stack.getCraftingRemainingItem());
                                 } else if (!stack.isEmpty()) {
@@ -128,6 +128,11 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
                 }
             }
             if (filledProgress < resultAmount) {
+                //TODO: furnace needs to enter a stalling state here.
+                // While stalling, the furnace will only ever tick to decrement its fuel
+                // progress is to be kept at max, indicating the furnace is done but cannot proceed for another reason
+                // stalling state is turned off as soon as there is room in the output menu, or the furnace stops burning
+                // (additional fuel items are not consumed if the furnace is stalling)
                 MalumMod.LOGGER.info("Was not able to insert all result items for recipetype {}", recipe.getType());
             }
             this.inventory().shrinkAllInputs();
@@ -143,11 +148,11 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
 
     @Override
     public IItemHandler getInventory(Direction direction) { //TODO check if we actually need this interface
-        return this.inventory();
+        return inventory();
     }
 
     public boolean isLit() {
-        return this.litTime > 0;
+        return litTime > 0;
     }
 
     public boolean hasFuel() {
@@ -155,17 +160,11 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
     }
 
     public ItemStack getFuelStack() {
-        return this.inventory().getStackInSlot(this.inventory().getFuelSlot());
+        return inventory().getStackInSlot(0);
     }
 
     public boolean hasInput() {
-        int[] inputSlots = this.inventory().getInputSlots();
-        for(int i : inputSlots) {
-            if (this.inventory().getStackInSlot(i).isEmpty()) {
-                return false;
-            }
-        }
-        return true;
+        return inventory().getItemsInSection(1).stream().noneMatch(ItemStack::isEmpty);
     }
 
     protected abstract MalumFurnaceBlockItemStackHandler inventory();

@@ -3,9 +3,7 @@ package com.sammy.malum.common.block.curiosities.artifice.furnace.alchemical;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumAbstractFurnaceBlockEntity;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumFurnaceBlockItemStackHandler;
 import com.sammy.malum.common.recipe.furnace.AlchemicalFurnaceRecipe;
-import com.sammy.malum.common.recipe.furnace.crystallarium.ConjunctureCrystallariumRecipe;
 import com.sammy.malum.core.systems.recipe.inputs.SimpleMultipleItemsInput;
-import com.sammy.malum.registry.common.MalumDataMaps;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;
 import com.sammy.malum.registry.common.recipe.MalumRecipeTypes;
 import net.minecraft.core.BlockPos;
@@ -16,15 +14,22 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryGroupingSystem;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventorySection;
 
 public class AlchemicalFurnaceBlockEntity extends MalumAbstractFurnaceBlockEntity<SimpleMultipleItemsInput, AlchemicalFurnaceRecipe> {
 
-    private final MalumFurnaceBlockItemStackHandler inv = MalumFurnaceBlockItemStackHandler.create(this, 7).setInputSlots(1, 2, 3).setOutputSlots(4, 5, 6).build();
+    private final MalumFurnaceBlockItemStackHandler inventory = MalumFurnaceBlockItemStackHandler.create(this, new InventoryGroupingSystem(
+                    new InventorySection(0).addInsertCondition(this::isFuel),
+                    new InventorySection(1, 9),
+                    new InventorySection(10, 11).outputOnly(),
+                    new InventorySection(12, 13).outputOnly() //TODO: augments and whatever
+            ))
+            .build();
 
     public AlchemicalFurnaceBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state, MalumRecipeTypes.ALCHEMICAL_FURNACE.get());
@@ -53,12 +58,12 @@ public class AlchemicalFurnaceBlockEntity extends MalumAbstractFurnaceBlockEntit
 
     @Override
     protected MalumFurnaceBlockItemStackHandler inventory() {
-        return inv;
+        return inventory;
     }
 
     @Override
     protected SimpleMultipleItemsInput getRecipeInput() {
-        var inputStack = this.inventory().getInputStacks();
+        var inputStack = inventory.getItemsInSection(1);
         return new SimpleMultipleItemsInput(inputStack);
     }
 
@@ -66,5 +71,9 @@ public class AlchemicalFurnaceBlockEntity extends MalumAbstractFurnaceBlockEntit
     protected int getBurnDuration(ItemStack fuel) {
         var burnData = fuel.getItemHolder().getData(NeoForgeDataMaps.FURNACE_FUELS);
         return burnData != null ? burnData.burnTime() : 0;
+    }
+
+    private boolean isFuel(ItemStack stack) {
+        return stack.getItemHolder().getData(NeoForgeDataMaps.FURNACE_FUELS) != null;
     }
 }

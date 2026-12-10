@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.items.IItemHandler;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
-import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackMultiHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.ItemStackMultiHandler;
 import team.lodestar.lodestone.modules.toolkit.multiblock.*;
 
 import javax.annotation.*;
@@ -37,8 +37,8 @@ public class SpiritCatalyzerCoreBlockEntity extends MultiBlockCoreEntity impleme
 
     public SpiritCatalyzerCoreBlockEntity(LodestoneBlockEntityType<? extends SpiritCatalyzerCoreBlockEntity> type, MultiBlockStructure structure, BlockPos pos, BlockState state) {
         super(type, structure, pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).noSpirits().onContentsChanged(this::triggerRecalibration).build();
-        augmentInventory = MalumBlockItemStackHandler.create(this, 1).onlyAugments().onContentsChanged(this::triggerRecalibration).build();
+        inventory = MalumBlockItemStackHandler.create(this).noSpirits().onContentsChanged(this::triggerRecalibration).build();
+        augmentInventory = MalumBlockItemStackHandler.create(this).onlyAugments().onContentsChanged(this::triggerRecalibration).build();
         inventoryHandler = new ItemStackMultiHandler(inventory, augmentInventory);
     }
 

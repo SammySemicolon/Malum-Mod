@@ -1,34 +1,19 @@
 package com.sammy.malum.common.block.curiosities.artifice.furnace;
 
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandlerBuilder;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryGroupingSystem;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryInsertCondition;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandlerBuilder;
 
 public class MalumFurnaceBlockItemStackHandlerBuilder extends LodestoneItemStackBlockHandlerBuilder {
-    private int fuelSlot = 0;
-    private int[] inputSlots = new int[]{1};
-    private int[] outputSlots = new int[]{2};
 
-    protected MalumFurnaceBlockItemStackHandlerBuilder(LodestoneBlockEntity parent, int slotCount) {
-        super(parent, slotCount);
-    }
-
-    public MalumFurnaceBlockItemStackHandlerBuilder setInputSlots(int... slots) {
-        this.inputSlots = slots;
-        return this;
-    }
-
-    public MalumFurnaceBlockItemStackHandlerBuilder setOutputSlots(int... slots) {
-        this.outputSlots = slots;
-        return this;
-    }
-
-    public MalumFurnaceBlockItemStackHandlerBuilder setFuelSlot(int slot) {
-        this.fuelSlot = slot;
-        return this;
+    protected MalumFurnaceBlockItemStackHandlerBuilder(LodestoneBlockEntity parent, InventoryGroupingSystem groupingSystem) {
+        super(parent);
+        setGroupingSystem(groupingSystem);
     }
 
     @Override
     public MalumFurnaceBlockItemStackHandler build() {
-        return new MalumFurnaceBlockItemStackHandler(parent, slotCount, allowedItemSize, inputPredicate, onContentsChanged, this.inputSlots, this.outputSlots, this.fuelSlot);
+        return new MalumFurnaceBlockItemStackHandler(parent, slotCount, allowedItemSize, groupingSystem, insertCondition, onContentsChanged);
     }
 }

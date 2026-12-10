@@ -34,42 +34,25 @@ public class AlchemicalFurnaceContainer extends LodestoneBlockEntityContainer<Al
         if (blockEntity != null) {
 
             var itemHandler = getItemStackHandler();
-            addSlot(new SlotItemHandler(itemHandler, itemHandler.getFuelSlot(), 80, 109) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return isFuel(stack);
-                }
+            var grouping = itemHandler.getGroupingSystem();
+
+            //fuel
+            addSlot(0, 80, 114);
+            //input
+            grouping.processSlots(1, s -> {
+                int relative = s.getRelativeIndex();
+                int x = relative % 3;
+                int y = relative / 3;
+                int slotX = 62 + x * 18;
+                int slotY = 40 + y * 18;
+                addSlot(s.getSlotIndex(), slotX, slotY);
             });
-
-            //inputs
-            for (int i = 0; i < 3; i++) {
-                addSlot(new SlotItemHandler(itemHandler, 1 + i, 90, 39 + 17 * i) {
-                    @Override
-                    public boolean mayPlace(ItemStack stack) {
-                        return true;
-                    }
-                });
-
-            }
-            //outputs
-            for (int i = 0; i < 3; i++) {
-                addSlot(new SlotItemHandler(itemHandler, 4 + i, 135, 39 + 17 * i) {
-                    @Override
-                    public boolean mayPlace(ItemStack stack) {
-                        return false;
-                    }
-                });
-
-            }
-
-            this.addDataSlots(dataAccess);
-
+            //output
+            grouping.processSlots(2, s -> addSlot(s.getSlotIndex(), 138, 49 + 18 * s.getRelativeIndex()));
+            //augments
+            grouping.processSlots(3, s -> addSlot(s.getSlotIndex(), 22, 49 + 18 * s.getRelativeIndex()));
         }
-    }
-
-    //TODO handle next 4 methods in MalumAbstractFurnaceContainer later
-    private boolean isFuel(ItemStack stack) {
-        return stack.getItemHolder().getData(NeoForgeDataMaps.FURNACE_FUELS) != null;
+        addDataSlots(dataAccess);
     }
 
     public float getBurnProgress() {

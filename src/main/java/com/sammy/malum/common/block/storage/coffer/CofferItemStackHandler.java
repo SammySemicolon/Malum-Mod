@@ -6,7 +6,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 import java.util.stream.Stream;
 
@@ -16,7 +16,7 @@ public class CofferItemStackHandler extends LodestoneItemStackBlockHandler {
     private boolean[] pins = new boolean[5];
 
     public CofferItemStackHandler(CofferBlockEntity parent) {
-        super(parent, 54, 64, (h, s) -> true, null);
+        super(parent, 54, 64, null, null, null);
         data = new ContainerData() {
             @Override
             public int get(int i) {

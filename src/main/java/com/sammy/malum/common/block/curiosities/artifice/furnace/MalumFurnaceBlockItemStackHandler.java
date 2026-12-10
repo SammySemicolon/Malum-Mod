@@ -1,29 +1,23 @@
 package com.sammy.malum.common.block.curiosities.artifice.furnace;
 
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandler;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryGroupingSystem;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryInsertCondition;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventorySection;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.function.BiPredicate;
 
 public class MalumFurnaceBlockItemStackHandler extends LodestoneItemStackBlockHandler {
-    private final int fuelSlot;
-    private final int[] inputSlots;
-    private final int[] outputSlots;
 
-    public static MalumFurnaceBlockItemStackHandlerBuilder create(LodestoneBlockEntity parent, int slotCount) {
-        return new MalumFurnaceBlockItemStackHandlerBuilder(parent, slotCount);
+    public static MalumFurnaceBlockItemStackHandlerBuilder create(LodestoneBlockEntity parent, InventoryGroupingSystem groupingSystem) {
+        return new MalumFurnaceBlockItemStackHandlerBuilder(parent, groupingSystem);
     }
 
-    public MalumFurnaceBlockItemStackHandler(LodestoneBlockEntity parent, int slotCount, int allowedItemSize, BiPredicate<LodestoneItemStackHandler, ItemStack> inputPredicate, Runnable contentsChangeBehavior, int[] inputSlots, int[] outputSlots, int fuelSlot) {
-        super(parent, slotCount, allowedItemSize, inputPredicate, contentsChangeBehavior);
-        this.inputSlots = inputSlots;
-        this.outputSlots = outputSlots;
-        this.fuelSlot = fuelSlot;
+    public MalumFurnaceBlockItemStackHandler(LodestoneBlockEntity parent, int slotCount, int allowedItemSize, InventoryGroupingSystem groupingSystem, InventoryInsertCondition insertCondition, Runnable contentsChangeBehavior) {
+        super(parent, slotCount, allowedItemSize, groupingSystem, insertCondition, contentsChangeBehavior);
     }
 
     @Override
@@ -32,30 +26,11 @@ public class MalumFurnaceBlockItemStackHandler extends LodestoneItemStackBlockHa
         parent.setDirty();
     }
 
-    public int[] getInputSlots() {
-        return this.inputSlots;
+    public List<ItemStack> getItemsInSection(int sectionIndex) {
+        return getGroupingSystem().getItemsInSection(this, sectionIndex);
     }
 
-    public int[] getOutputSlots() {
-        return this.outputSlots;
-    }
-
-    public int getFuelSlot() {
-        return this.fuelSlot;
-    }
-
-    public List<ItemStack> getInputStacks() {
-        var list = new ArrayList<ItemStack>();
-        Arrays.stream(this.inputSlots).forEach(i -> {
-            var stack = this.getStackInSlot(i);
-            if (!stack.isEmpty()) {
-                list.add(stack);
-            }
-        });
-        return list;
-    }
-
-    //TODO probably use the lodestone variants later
+    //TODO rewrite to use existing lodestone inventory infrastructure
     //Copied & modified from ItemHandlerHelper
     public ItemStack fillOutputSlots(ItemStack stack, boolean simulate) {
         if (stack.isEmpty()) {
@@ -72,6 +47,7 @@ public class MalumFurnaceBlockItemStackHandler extends LodestoneItemStackBlockHa
         return stack;
     }
 
+    //TODO rewrite to use existing lodestone inventory infrastructure
     /** Copied & modified from ItemHandlerHelper. Original javadoc: <br>
      * Inserts the ItemStack into the inventory, filling up already present stacks first.
      * This is equivalent to the behaviour of a player picking up an item. <br>
@@ -119,15 +95,19 @@ public class MalumFurnaceBlockItemStackHandler extends LodestoneItemStackBlockHa
     }
 
     public void shrinkAllInputs() {
-        int[] inputSlots = this.getInputSlots();
-        for (int i : inputSlots) {
-            ItemStack stack = this.getStackInSlot(i);
+        getGroupingSystem().processSlots(1, s -> {
+            int index = s.getSlotIndex();
+            var stack = this.getStackInSlot(index);
             if (stack.hasCraftingRemainingItem()) {
-                ItemStack remainder = stack.getCraftingRemainingItem();
-                this.setStackInSlot(i, remainder);
+                var remainder = stack.getCraftingRemainingItem();
+                setStackInSlot(index, remainder);
             } else {
                 stack.shrink(1);
             }
-        }
+        });
+    }
+
+    public int[] getOutputSlots() {
+        return getGroupingSystem().getSection(2).getSlotArray();
     }
 }
