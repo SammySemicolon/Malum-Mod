@@ -12,10 +12,10 @@ import net.minecraft.world.entity.player.Inventory;
 //TODO abstract this as well
 public class ConjunctureCrystallariumScreen extends AbstractMalumContainerScreen<ConjunctureCrystallariumContainer> {
 
-    private static final ResourceLocation TEXTURE = MalumMod.malumPath("textures/gui/container/conjuncture_crystallarium.png");
-    private static final ResourceLocation ARROW_LEFT = MalumMod.malumPath("textures/gui/container/conjuncture_arrow_left.png");
-    private static final ResourceLocation ARROW_RIGHT = MalumMod.malumPath("textures/gui/container/conjuncture_arrow_right.png");
-    private static final ResourceLocation BURN = MalumMod.malumPath("textures/gui/container/burn_overlay.png");
+    private static final ResourceLocation TEXTURE = MalumMod.malumPath("textures/gui/container/crystallarium/conjuncture_crystallarium.png");
+    private static final ResourceLocation ARROW_LEFT = MalumMod.malumPath("textures/gui/container/crystallarium/conjuncture_arrow_left.png");
+    private static final ResourceLocation ARROW_RIGHT = MalumMod.malumPath("textures/gui/container/crystallarium/conjuncture_arrow_right.png");
+    private static final ResourceLocation BURN = MalumMod.malumPath("textures/gui/container/crystallarium/burn_overlay.png");
 
     public ConjunctureCrystallariumScreen(ConjunctureCrystallariumContainer menu, Inventory pPlayerInventory, Component pTitle) {
         super(menu, pPlayerInventory, pTitle);
