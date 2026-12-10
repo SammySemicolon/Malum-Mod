@@ -1,5 +1,6 @@
 package com.sammy.malum.common.events;
 
+import com.sammy.malum.common.block.curiosities.weeping_well.VoidConduitBlockEntity;
 import com.sammy.malum.common.block.storage.jar.*;
 import com.sammy.malum.common.data.attachment.abilities.AvariceData;
 import com.sammy.malum.common.data.attachment.MyriadGatewayData;
@@ -33,6 +34,7 @@ import com.sammy.malum.common.item.curiosities.weapons.greatsword.*;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.MalumScytheItem;
 import com.sammy.malum.common.item.soulTags.SoulTagItem;
 import com.sammy.malum.core.handlers.*;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.*;
 import net.neoforged.neoforge.event.*;
@@ -41,6 +43,7 @@ import net.neoforged.neoforge.event.entity.item.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.*;
+import net.neoforged.neoforge.event.server.*;
 import net.neoforged.neoforge.event.tick.*;
 
 @EventBusSubscriber()
@@ -234,5 +237,17 @@ public class RuntimeEventHandler {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onExplosionKnockback(ExplosionKnockbackEvent event) {
         CurioWindweaverNecklace.onExplosionKnockback(event);
+    }
+
+    @SubscribeEvent
+    public static void onLevelUnload(LevelEvent.Unload event) {
+        if (event.getLevel() instanceof Level level) {
+            VoidConduitBlockEntity.clearLoadedConduits(level);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        VoidConduitBlockEntity.clearServerConduits();
     }
 }
