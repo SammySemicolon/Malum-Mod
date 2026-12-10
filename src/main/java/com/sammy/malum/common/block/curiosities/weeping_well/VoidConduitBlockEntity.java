@@ -23,10 +23,11 @@ import team.lodestar.lodestone.modules.toolkit.blockentity.*;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSearch;
 
 import java.util.*;
+import java.util.concurrent.*;
 
 public class VoidConduitBlockEntity extends LodestoneBlockEntity {
 
-
+    private static final Map<Level, Set<BlockPos>> LOADED_CONDUITS = new ConcurrentHashMap<>();
     private static final int PROCESSING_TIME = 80;
 
     public final List<ItemStack> eatenItems = new ArrayList<>();
@@ -34,6 +35,49 @@ public class VoidConduitBlockEntity extends LodestoneBlockEntity {
 
     public VoidConduitBlockEntity(BlockPos pos, BlockState state) {
         super(MalumBlockEntities.VOID_CONDUIT.get(), pos, state);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null) {
+            LOADED_CONDUITS.computeIfAbsent(level, ignored -> ConcurrentHashMap.newKeySet()).add(worldPosition.immutable());
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level != null) {
+            unregister(level, worldPosition);
+        }
+        super.setRemoved();
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        if (level != null) {
+            unregister(level, worldPosition);
+        }
+        super.onChunkUnloaded();
+    }
+
+    public static Set<BlockPos> getLoadedConduits(Level level) {
+        return LOADED_CONDUITS.getOrDefault(level, Set.of());
+    }
+
+    public static void clearLoadedConduits(Level level) {
+        LOADED_CONDUITS.remove(level);
+    }
+
+    public static void clearServerConduits() {
+        LOADED_CONDUITS.keySet().removeIf(level -> level instanceof ServerLevel);
+    }
+
+    private static void unregister(Level level, BlockPos pos) {
+        LOADED_CONDUITS.computeIfPresent(level, (ignored, positions) -> {
+            positions.remove(pos);
+            return positions.isEmpty() ? null : positions;
+        });
     }
 
     @Override
