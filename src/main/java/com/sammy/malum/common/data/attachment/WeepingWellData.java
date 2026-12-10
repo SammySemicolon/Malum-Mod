@@ -5,7 +5,6 @@ import com.mojang.serialization.codecs.*;
 import com.sammy.malum.common.block.curiosities.weeping_well.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.*;
-import team.lodestar.lodestone.helpers.block.*;
 
 import java.util.*;
 
@@ -80,6 +79,22 @@ public class WeepingWellData {
     }
 
     public static Optional<VoidConduitBlockEntity> checkForWeepingWell(LivingEntity livingEntity) {
-        return BlockEntityHelper.getBlockEntitiesStream(VoidConduitBlockEntity.class, livingEntity.level(), livingEntity.blockPosition(), 24).findFirst();
+        var level = livingEntity.level();
+        var conduits = VoidConduitBlockEntity.getLoadedConduits(level);
+        if (conduits.isEmpty()) {
+            return Optional.empty();
+        }
+        var origin = livingEntity.blockPosition();
+        for (var pos : conduits) {
+            if (Math.abs(pos.getX() - origin.getX()) <= 24
+                    && Math.abs(pos.getY() - origin.getY()) <= 24
+                    && Math.abs(pos.getZ() - origin.getZ()) <= 24
+                    && level.isLoaded(pos)
+                    && level.getBlockEntity(pos) instanceof VoidConduitBlockEntity conduit
+                    && !conduit.isRemoved()) {
+                return Optional.of(conduit);
+            }
+        }
+        return Optional.empty();
     }
 }
