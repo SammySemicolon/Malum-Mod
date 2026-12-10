@@ -21,10 +21,10 @@ public class AlchemicalFurnaceScreen extends AbstractMalumContainerScreen<Alchem
         super(menu, pPlayerInventory, pTitle);
         imageWidth = 176;
         imageHeight = 240;
-        titleLabelX = 8;
-        titleLabelY = 6;
+        titleLabelX = 9;
+        titleLabelY = 7;
         inventoryLabelX = 8;
-        inventoryLabelY = 133;
+        inventoryLabelY = 145;
     }
 
     @Override
@@ -43,6 +43,13 @@ public class AlchemicalFurnaceScreen extends AbstractMalumContainerScreen<Alchem
 
 //        guiGraphics.blit(ARROW_RIGHT, leftPos + 103, topPos + 56 + 27 - burnProgress, 0, (float)0, (float)27 - burnProgress, 19, burnProgress, 19, 27);
     }
+
+    @Override
+    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        guiGraphics.drawString(font, title, titleLabelX, titleLabelY, 2105376, false);
+        guiGraphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 4210752, false);
+    }
+
 
     @Override
     public ResourceLocation getBackgroundTexture() {

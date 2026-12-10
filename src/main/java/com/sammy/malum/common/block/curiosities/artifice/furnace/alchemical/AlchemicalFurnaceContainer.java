@@ -76,7 +76,7 @@ public class AlchemicalFurnaceContainer extends LodestoneBlockEntityContainer<Al
 
     @Override
     public int[] getPlayerInventoryTopLeft() {
-        return new int[]{8, 144};
+        return new int[]{8, 158};
     }
 
     @Override

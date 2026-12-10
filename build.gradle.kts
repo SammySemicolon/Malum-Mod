@@ -206,6 +206,10 @@ java {
     withSourcesJar()
 }
 
+tasks.named<Jar>("sourcesJar").configure {
+    exclude("*.ogg")
+}
+
 publishing {
     publications {
         register<MavenPublication>("mavenJava") {
