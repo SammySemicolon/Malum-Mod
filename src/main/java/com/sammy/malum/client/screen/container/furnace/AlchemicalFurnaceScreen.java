@@ -46,7 +46,9 @@ public class AlchemicalFurnaceScreen extends AbstractMalumContainerScreen<Alchem
 
     @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        guiGraphics.drawString(font, title, titleLabelX, titleLabelY, 2105376, false);
+        guiGraphics.drawString(font, title, titleLabelX, titleLabelY, 2893864, false);
+        guiGraphics.drawString(font, title, titleLabelX, titleLabelY+1, 3617587, false);
+
         guiGraphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 4210752, false);
     }
 

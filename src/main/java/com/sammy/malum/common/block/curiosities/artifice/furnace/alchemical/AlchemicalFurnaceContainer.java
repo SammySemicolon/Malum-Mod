@@ -43,8 +43,8 @@ public class AlchemicalFurnaceContainer extends LodestoneBlockEntityContainer<Al
                 int relative = s.getRelativeIndex();
                 int x = relative % 3;
                 int y = relative / 3;
-                int slotX = 62 + x * 18;
-                int slotY = 40 + y * 18;
+                int slotX = 71 + x * 18;
+                int slotY = 49 + y * 18;
                 addSlot(s.getSlotIndex(), slotX, slotY);
             });
             //output
