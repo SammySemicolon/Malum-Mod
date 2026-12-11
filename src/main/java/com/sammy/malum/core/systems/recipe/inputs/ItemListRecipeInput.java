@@ -15,14 +15,19 @@ public interface ItemListRecipeInput extends RecipeInput {
         if (ingredients.isEmpty()) {
             return true;
         }
-        if (getStackList().size() != ingredients.size()) {
+
+        var sanitizedList = getStackList().stream().filter(i -> !i.isEmpty()).toList();
+        var sanitizedListSize = sanitizedList.size();
+
+        if (sanitizedListSize != ingredients.size()) {
             return false;
         }
         List<ItemStack> sortedStacks = sortItems(ingredients);
-        if (sortedStacks.size() < getStackList().size()) {
+        var sortedStacksSize = sortedStacks.size();
+        if (sortedStacksSize < sanitizedListSize) {
             return false;
         }
-        for (int i = 0; i < sortedStacks.size(); i++) {
+        for (int i = 0; i < sortedStacksSize; i++) {
             SizedIngredient ingredient = ingredients.get(i);
             ItemStack stack = sortedStacks.get(i);
             if (!ingredient.test(stack)) {

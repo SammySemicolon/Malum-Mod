@@ -70,7 +70,7 @@ public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlo
      *
      */
     @Override
-    protected boolean optionalPreValidation(ServerLevel level, NonNullList<ItemStack> results, ConjunctureCrystallariumRecipe recipe) {
+    protected boolean optionalPreValidation(ServerLevel level, ConjunctureCrystallariumRecipe recipe) {
         var posAbove = this.getBlockPos().above();
         var stateAbove = level.getBlockState(posAbove);
         var optionalCrystal = recipe.getCrystalToGrow();
