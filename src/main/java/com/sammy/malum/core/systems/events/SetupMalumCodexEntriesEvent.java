@@ -1,9 +1,11 @@
 package com.sammy.malum.core.systems.events;
 
 
-import com.sammy.malum.client.screen.codex.pages.text.*;
+import com.sammy.malum.client.screen.codex.chapters.BookChapter;
 import com.sammy.malum.client.screen.codex.screens.progression.*;
 import net.neoforged.bus.api.*;
+
+import java.util.List;
 
 /**
  * Called when the book is opened for the first time per minecraft client instance, prior to setting up book objects.
@@ -18,5 +20,17 @@ public class SetupMalumCodexEntriesEvent extends Event {
 
     public AbstractProgressionCodexScreen getScreen() {
         return screen;
+    }
+
+    public boolean isFor(ProgressionScreenHolder<?> holder) {
+        return holder.isHolding(screen);
+    }
+
+    public List<BookChapter> getChapters() {
+        return screen.chapters;
+    }
+
+    public void addChapter(BookChapter chapter) {
+        screen.chapters.add(chapter);
     }
 }

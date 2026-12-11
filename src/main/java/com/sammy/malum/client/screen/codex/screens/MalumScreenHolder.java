@@ -1,14 +1,11 @@
 package com.sammy.malum.client.screen.codex.screens;
 
-import com.sammy.malum.client.screen.codex.screens.progression.*;
-import com.sammy.malum.common.item.codex.*;
-import com.sammy.malum.registry.common.*;
-
 import java.util.function.*;
 
 public class MalumScreenHolder<T extends AbstractMalumCodexScreen> {
 
     private T screen;
+    private boolean isCreatingScreen;
 
     protected final Supplier<T> screenSupplier;
 
@@ -18,8 +15,17 @@ public class MalumScreenHolder<T extends AbstractMalumCodexScreen> {
 
     public T getScreen() {
         if (screen == null) {
-            screen = screenSupplier.get();
+            isCreatingScreen = true;
+            try {
+                screen = screenSupplier.get();
+            } finally {
+                isCreatingScreen = false;
+            }
         }
         return screen;
+    }
+
+    public boolean isHolding(AbstractMalumCodexScreen screen) {
+        return isCreatingScreen || (this.screen != null && this.screen == screen);
     }
 }

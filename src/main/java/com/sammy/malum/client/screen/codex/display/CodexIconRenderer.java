@@ -79,6 +79,8 @@ public class CodexIconRenderer {
     }
 
     public void renderIcon(PoseStack stack, int x, int y) {
+        x -= offset;
+        y -= offset;
         var shader = LodestoneShaders.SCREEN_DISTORTED_TEXTURE.getShaderInstance();
         shader.safeGetUniform("YFrequency").set(10f);
         shader.safeGetUniform("XFrequency").set(20f);

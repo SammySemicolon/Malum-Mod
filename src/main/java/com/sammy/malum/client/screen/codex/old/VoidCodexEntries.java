@@ -1,3 +1,62 @@
+package com.sammy.malum.client.screen.codex.old;
+
+import com.sammy.malum.client.screen.codex.EntryWidgetDesign;
+import com.sammy.malum.client.screen.codex.chapters.BookChapter;
+import com.sammy.malum.client.screen.codex.display.CodexIconRenderer;
+import com.sammy.malum.client.screen.codex.screens.progression.ArcanaProgressionScreen;
+
+import static com.sammy.malum.client.screen.codex.display.gizmo.DisplayedItem.item;
+import static com.sammy.malum.client.screen.codex.display.gizmo.DisplayedTexture.texture;
+import static com.sammy.malum.client.screen.codex.pages.text.HeadlineTextGizmoPage.headlineTextGizmo;
+import static com.sammy.malum.client.screen.codex.pages.text.TextPage.text;
+import static com.sammy.malum.registry.common.MalumContent.Enscription.WEEPING_WELL_CENTERPIECE;
+import static com.sammy.malum.registry.common.MalumContent.Materials.*;
+
+public class VoidCodexEntries extends BookChapter {
+
+    @Override
+    public void init() {
+        addScreenOpenerEntry("chronicles_of_the_soul", 0, 0, () -> ArcanaProgressionScreen.SCREEN)
+                .setIcon(texture(CodexIconRenderer.create("arcana_button", 20, 20).setOffset(2)))
+                .setDesign(EntryWidgetDesign.LARGE);
+
+        var weepingWell = addEntry("void.the_weeping_well", 0, 1)
+                .setIcon(item(WEEPING_WELL_CENTERPIECE))
+                .addPage(headlineTextGizmo("void.the_weeping_well", item(WEEPING_WELL_CENTERPIECE)))
+                .addPage(text("void.the_weeping_well.2"))
+                .addPage(text("void.the_weeping_well.3"))
+                .addPage(text("void.the_weeping_well.4"))
+                .addPage(text("void.the_weeping_well.5"))
+                .addPage(text("void.the_weeping_well.6"))
+                .addPage(text("void.the_weeping_well.7"));
+
+        var soulstone = addEntry("void.material_study_soulstone", 0, 2)
+                .setIcon(item(RAW_SOULSTONE))
+                .setDesign(EntryWidgetDesign.SMALL)
+                .addPage(headlineTextGizmo("void.material_study_soulstone", item(RAW_SOULSTONE)))
+                .addPage(text("void.material_study_soulstone.2"))
+                .requires(weepingWell);
+
+        addEntry("void.material_study_void_salts", 0, 3)
+                .setIcon(item(VOID_SALTS))
+                .addPage(headlineTextGizmo("void.material_study_void_salts", item(VOID_SALTS)))
+                .addPage(text("void.material_study_void_salts.2"))
+                .requires(soulstone);
+
+        var nullSlate = addEntry("void.material_study_null_slate", -2, 3)
+                .setIcon(item(NULL_SLATE))
+                .addPage(headlineTextGizmo("void.material_study_null_slate", item(NULL_SLATE)))
+                .addPage(text("void.material_study_null_slate.2"))
+                .requires(soulstone);
+
+        addEntry("void.material_study_mnemonic_fragment", -3, 4)
+                .setIcon(item(MNEMONIC_FRAGMENT))
+                .addPage(headlineTextGizmo("void.material_study_mnemonic_fragment", item(MNEMONIC_FRAGMENT)))
+                .addPage(text("void.material_study_mnemonic_fragment.2"))
+                .requires(nullSlate);
+    }
+}
+
 //package com.sammy.malum.client.screen.codex.entries;
 //
 //import com.sammy.malum.client.screen.codex.*;

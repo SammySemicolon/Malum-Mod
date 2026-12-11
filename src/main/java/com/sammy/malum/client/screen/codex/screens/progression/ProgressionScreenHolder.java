@@ -14,6 +14,8 @@ public class ProgressionScreenHolder<T extends AbstractProgressionCodexScreen> e
 
     protected final Holder<SoundEvent> transitionSound;
 
+    protected boolean accessibleFromEsoterica;
+
     public ProgressionScreenHolder(Supplier<T> screenSupplier, Holder<SoundEvent> transitionSound) {
         super(screenSupplier);
         this.transitionSound = transitionSound;
@@ -21,6 +23,19 @@ public class ProgressionScreenHolder<T extends AbstractProgressionCodexScreen> e
 
     public static ProgressionScreenHolder<?> getAppropriateCodexScreen() {
         return mostRecentScreen != null ? mostRecentScreen : ArcanaProgressionScreen.SCREEN;
+    }
+
+    public static ProgressionScreenHolder<?> getAppropriateCodexScreen(Predicate<ProgressionScreenHolder<?>> canAccess, ProgressionScreenHolder<?> fallback) {
+        return mostRecentScreen != null && canAccess.test(mostRecentScreen) ? mostRecentScreen : fallback;
+    }
+
+    public ProgressionScreenHolder<T> setAccessibleFromEsoterica() {
+        this.accessibleFromEsoterica = true;
+        return this;
+    }
+
+    public boolean isAccessibleFromEsoterica() {
+        return accessibleFromEsoterica;
     }
 
     public void reopenCodexFromEntryScreen(boolean isVoidTouched, boolean ignoreNextMouseInput) {
@@ -43,8 +58,13 @@ public class ProgressionScreenHolder<T extends AbstractProgressionCodexScreen> e
     }
 
     public void openCodexViaTransition() {
+        openCodexViaTransition(getScreen().isVoidTouched());
+    }
+
+    public void openCodexViaTransition(boolean isVoidTouched) {
         var screen = getScreen();
         Minecraft.getInstance().setScreen(screen);
+        screen.setVoidTouched(isVoidTouched);
         screen.ignoreNextMouseInput = false;
         screen.voidFadeoutCounter++;
         screen.voidFadeoutTimer = screen.getVoidFadeoutDuration();

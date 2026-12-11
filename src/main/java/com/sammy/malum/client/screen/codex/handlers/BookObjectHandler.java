@@ -96,7 +96,7 @@ public class BookObjectHandler<T extends AbstractMalumCodexScreen> {
 
     public boolean hasVisibleObject(T screen) {
         for (BookObject<T> object : objects) {
-            if (object.isInView(screen)) {
+            if (object.isValid(screen) && object.isInView(screen)) {
                 return true;
             }
         }
