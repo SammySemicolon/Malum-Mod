@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 public class AlchemicalFurnaceScreen extends AbstractMalumContainerScreen<AlchemicalFurnaceContainer> {
 
     private static final ResourceLocation TEXTURE = MalumMod.malumPath("textures/gui/container/furnace/container.png");
-    private static final ResourceLocation BURN = MalumMod.malumPath("textures/gui/container/burn_overlay.png");
+    private static final ResourceLocation BURN = MalumMod.malumPath("textures/gui/container/furnace/burn_overlay.png");
 
     private static final ResourceLocation PROGRESS = MalumMod.malumPath("textures/gui/container/progress.png");
     private static final ResourceLocation PROGRESS_WEIGHT = MalumMod.malumPath("textures/gui/container/progress_weight.png");
@@ -34,8 +34,8 @@ public class AlchemicalFurnaceScreen extends AbstractMalumContainerScreen<Alchem
         if (menu.isLit()) {
             int textureSize = 14;
             float litProgress = menu.getLitProgress();
-            int height = Mth.ceil(litProgress * 13.0F) + 1;
-            guiGraphics.blit(BURN, leftPos + 81, topPos + 93 + 14 - height , 0, (float)0, (float)14 - height, 14, height, textureSize, textureSize);
+            int height = Mth.ceil(litProgress * (textureSize-1)) + 1;
+            guiGraphics.blit(BURN, leftPos + 81, topPos + 95 + textureSize - height , 0, (float)0, (float)14 - height, 14, height, textureSize, textureSize);
         }
 
 //        float burnProgress = menu.getBurnProgress();

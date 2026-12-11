@@ -1,4 +1,4 @@
-package com.sammy.malum.datagen.recipe.builder;
+package com.sammy.malum.datagen.recipe.builder.furnace;
 
 import com.sammy.malum.common.recipe.furnace.AlchemicalFurnaceRecipe;
 import com.sammy.malum.core.systems.recipe.outputs.MalumSizedChanceResult;
@@ -13,17 +13,14 @@ import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeBuilder;
 
 import java.util.Optional;
 
-public class AlchemicalFurnaceRecipeBuilder implements LodestoneRecipeBuilder<AlchemicalFurnaceRecipe> {
+public class AlchemicalFurnaceRecipeBuilder extends AbstractMalumFurnaceRecipeBuilder<AlchemicalFurnaceRecipe> {
 
     private final NonNullList<SizedIngredient> ingredients = NonNullList.create();
-    private final int processingTime;
-    private final NonNullList<MalumSizedChanceResult> results = NonNullList.create();
-    private Optional<ItemStack> resultFallback = Optional.empty();
 
     public AlchemicalFurnaceRecipeBuilder(Ingredient input, int count, MalumSizedChanceResult result, int processingTime) {
+        super(processingTime);
         this.ingredients.add(new SizedIngredient(input, count));
         this.results.add(result);
-        this.processingTime = processingTime;
     }
 
     public AlchemicalFurnaceRecipeBuilder addAdditionalIngredient(Ingredient item, int count) {
@@ -42,31 +39,35 @@ public class AlchemicalFurnaceRecipeBuilder implements LodestoneRecipeBuilder<Al
         return addAdditionalResult(item, 1, chance);
     }
 
-    public AlchemicalFurnaceRecipeBuilder addAdditionalResult(Item item) {
-        return addAdditionalResult(item, 1, 1.0F);
-    }
-
     public AlchemicalFurnaceRecipeBuilder addAdditionalResult(Item item, int count) {
-        return addAdditionalResult(item, count, 1.0F);
+        return addAdditionalResult(item, count, 1);
     }
 
-    public AlchemicalFurnaceRecipeBuilder addResultFallback(Item item) {
-        return addResultFallback(item, 1);
+    public AlchemicalFurnaceRecipeBuilder addAdditionalResult(Item item) {
+        return addAdditionalResult(item, 1);
     }
 
-    public AlchemicalFurnaceRecipeBuilder addResultFallback(Item item, int count) {
+    public AlchemicalFurnaceRecipeBuilder withResultFallback(Item item, int count, float chance) {
         ItemStack stack = new ItemStack(item, count);
-        this.resultFallback = Optional.of(stack);
+        resultFallback = new MalumSizedChanceResult(stack, chance);
         return this;
     }
 
-    public void save(RecipeOutput recipeOutput) {
-        this.save(recipeOutput, this.results.getFirst().result().getItem());
+    public AlchemicalFurnaceRecipeBuilder withResultFallback(Item item, float chance) {
+        return withResultFallback(item, 1, chance);
+    }
+
+    public AlchemicalFurnaceRecipeBuilder withResultFallback(Item item, int count) {
+        return withResultFallback(item, count, 1);
+    }
+
+    public AlchemicalFurnaceRecipeBuilder withResultFallback(Item item) {
+        return withResultFallback(item, 1);
     }
 
     @Override
     public AlchemicalFurnaceRecipe buildRecipe(ResourceLocation id) {
-        return new AlchemicalFurnaceRecipe(this.ingredients, this.processingTime, this.results, this.resultFallback);
+        return new AlchemicalFurnaceRecipe(ingredients, results, Optional.ofNullable(resultFallback), processingTime);
     }
 
     @Override

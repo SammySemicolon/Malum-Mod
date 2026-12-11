@@ -24,20 +24,21 @@ public class AlchemicalFurnaceRecipe extends MalumAbstractFurnaceRecipe<SimpleMu
 
     public static final MapCodec<AlchemicalFurnaceRecipe> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             SizedIngredient.FLAT_CODEC.listOf().fieldOf("ingredients").forGetter(r -> r.input),
-            Codec.INT.optionalFieldOf("processing_time", 0).forGetter(MalumAbstractFurnaceRecipe::getProcessingTime),
             NonNullList.codecOf(MalumSizedChanceResult.CODEC).validate(l ->
-                    !l.isEmpty() && l.size() <= 3 ?
-                            DataResult.success(l) :
-                            DataResult.error(() -> "The recipe must have at least 1 result but no more than 3"))
+                            !l.isEmpty() && l.size() <= 3 ?
+                                    DataResult.success(l) :
+                                    DataResult.error(() -> "The recipe must have at least 1 result but no more than 3"))
                     .fieldOf("results").forGetter(MalumAbstractFurnaceRecipe::getFurnaceResults),
-            ItemStack.CODEC.optionalFieldOf("fallback").forGetter(MalumAbstractFurnaceRecipe::getResultFallback)
+            MalumSizedChanceResult.CODEC.optionalFieldOf("fallback").forGetter(MalumAbstractFurnaceRecipe::getResultFallback),
+            Codec.INT.optionalFieldOf("processing_time", 0).forGetter(MalumAbstractFurnaceRecipe::getProcessingTime)
     ).apply(obj, AlchemicalFurnaceRecipe::new));
 
     public static final String NAME = "alchemical_furnace";
     public final List<SizedIngredient> input;
 
-    public AlchemicalFurnaceRecipe(List<SizedIngredient> input, int processingTime, NonNullList<MalumSizedChanceResult> results, Optional<ItemStack> resultFallback) {
-        super(processingTime, results, resultFallback);
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public AlchemicalFurnaceRecipe(List<SizedIngredient> input, NonNullList<MalumSizedChanceResult> results, Optional<MalumSizedChanceResult> resultFallback, int processingTime) {
+        super(results, resultFallback, processingTime);
         this.input = input;
     }
 

@@ -47,8 +47,8 @@ public class MalumSoundDatagen extends LodestoneBlockSoundEventSystem {
 
         add(ARCANA_SUBENTRY_OPEN, s -> s.with(allSounds("codex/book_subentry_open")));
         add(ARCANA_SUBENTRY_CLOSE, s -> s.with(allSounds("codex/book_subentry_close")));
-        add(ARCANA_SWEETENER_NORMAL, s -> s.with(allSounds("codex/book_swtnr_normal")));
-        add(ARCANA_SWEETENER_EVIL, s -> s.with(allSounds("codex/book_swtnr_evil")));
+        add(ARCANA_SWEETENER_NORMAL, s -> s.with(allSounds("codex/book_swtnr_normal")).subtitle(null));
+        add(ARCANA_SWEETENER_EVIL, s -> s.with(allSounds("codex/book_swtnr_evil")).subtitle(null));
         add(ARCANA_TRANSITION_NORMAL, s -> s.with(allSounds("codex/book_transition_normal")));
         add(ARCANA_TRANSITION_EVIL, s -> s.with(allSounds("codex/book_transition_evil")));
 

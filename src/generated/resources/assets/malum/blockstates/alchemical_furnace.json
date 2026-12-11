@@ -1,17 +1,32 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,lit=false": {
       "model": "malum:block/alchemical_furnace",
       "y": 90
     },
-    "facing=north": {
+    "facing=east,lit=true": {
+      "model": "malum:block/alchemical_furnace",
+      "y": 90
+    },
+    "facing=north,lit=false": {
       "model": "malum:block/alchemical_furnace"
     },
-    "facing=south": {
+    "facing=north,lit=true": {
+      "model": "malum:block/alchemical_furnace"
+    },
+    "facing=south,lit=false": {
       "model": "malum:block/alchemical_furnace",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,lit=true": {
+      "model": "malum:block/alchemical_furnace",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "malum:block/alchemical_furnace",
+      "y": 270
+    },
+    "facing=west,lit=true": {
       "model": "malum:block/alchemical_furnace",
       "y": 270
     }

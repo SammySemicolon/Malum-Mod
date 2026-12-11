@@ -1,0 +1,24 @@
+{
+  "type": "malum:conjuncture_crystallarium",
+  "crystal_to_grow": {
+    "block": "malum:soulstone_bud",
+    "int_operation": "add",
+    "int_property_name": "stage"
+  },
+  "input": {
+    "tag": "c:ores/silver"
+  },
+  "metal_data": {
+    "id": "silver",
+    "nuggetForm": "c:nuggets/silver"
+  },
+  "processing_time": 600,
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "malum:derealized_silver"
+      }
+    }
+  ]
+}

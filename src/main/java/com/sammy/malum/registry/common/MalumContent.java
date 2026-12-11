@@ -114,7 +114,6 @@ import com.sammy.malum.common.item.curiosities.weapons.*;
 import com.sammy.malum.common.item.curiosities.weapons.greatsword.*;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.EdgeOfDeliveranceItem;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.MagicScytheItem;
-import com.sammy.malum.common.item.curiosities.weapons.scythe.MalumScytheItem;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.RavenousScytheItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.ErosionScepterItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.HexStaffItem;
@@ -656,14 +655,14 @@ public class MalumContent {
         public static final DeferredItem<Item> IFRIT_IMPETUS = register("ifrit_impetus", MalumItemProperties::IMPETUS, ImpetusItem::new);
         public static final DeferredItem<Item> FRACTURED_IFRIT_IMPETUS = register("fractured_ifrit_impetus", MalumItemProperties::IMPETUS, FracturedImpetusItem::new);
 
-        public static final MetallicsItemRegistryBundle IRON_METALLICS = new MetallicsItemRegistryBundle("iron");
-        public static final MetallicsItemRegistryBundle COPPER_METALLICS = new MetallicsItemRegistryBundle("copper");
-        public static final MetallicsItemRegistryBundle GOLD_METALLICS = new MetallicsItemRegistryBundle("gold");
-        public static final MetallicsItemRegistryBundle ZINC_METALLICS = new MetallicsItemRegistryBundle("zinc");
-        public static final MetallicsItemRegistryBundle LEAD_METALLICS = new MetallicsItemRegistryBundle("lead");
-        public static final MetallicsItemRegistryBundle SILVER_METALLICS = new MetallicsItemRegistryBundle("silver");
-        public static final MetallicsItemRegistryBundle ALUMINIUM_METALLICS = new MetallicsItemRegistryBundle("aluminium");
-        public static final MetallicsItemRegistryBundle NICKEL_METALLICS = new MetallicsItemRegistryBundle("nickel");
+        public static final MetallicsRegistrySet IRON_METALLICS = new MetallicsRegistrySet("iron");
+        public static final MetallicsRegistrySet COPPER_METALLICS = new MetallicsRegistrySet("copper");
+        public static final MetallicsRegistrySet GOLD_METALLICS = new MetallicsRegistrySet("gold");
+        public static final MetallicsRegistrySet ZINC_METALLICS = new MetallicsRegistrySet("zinc");
+        public static final MetallicsRegistrySet LEAD_METALLICS = new MetallicsRegistrySet("lead");
+        public static final MetallicsRegistrySet SILVER_METALLICS = new MetallicsRegistrySet("silver");
+        public static final MetallicsRegistrySet ALUMINIUM_METALLICS = new MetallicsRegistrySet("aluminium");
+        public static final MetallicsRegistrySet NICKEL_METALLICS = new MetallicsRegistrySet("nickel");
 
     }
 

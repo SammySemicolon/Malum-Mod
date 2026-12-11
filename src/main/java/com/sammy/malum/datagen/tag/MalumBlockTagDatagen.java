@@ -1,7 +1,7 @@
 package com.sammy.malum.datagen.tag;
 
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.datagen.set.MalumMetallicsDatagen;
+import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.*;
@@ -34,7 +34,9 @@ public class MalumBlockTagDatagen extends LodestoneBlockTagsSystem {
     protected void addTags(HolderLookup.Provider pProvider) {
         var blocks = new HashSet<>(BLOCKS.getEntries());
 
-        MalumMetallicsDatagen.MALUM.addTags(this::tag);
+        for (MetallicsRegistrySet malumSet : MetallicsRegistrySet.getMalumSets()) {
+            malumSet.addTags(this::tag);
+        }
 
         tag(PREFERRED_SOULSTONE_BUD_SURFACE).addTags(NATURAL_SOULSTONE_BUD_SURFACE, BASE_STONE_OVERWORLD);
         tag(PREFERRED_WITCHHAZEL_SURFACE).addTags(BASE_STONE_OVERWORLD).add(Blocks.MYCELIUM);

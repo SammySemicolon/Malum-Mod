@@ -1,9 +1,9 @@
 package com.sammy.malum.datagen.recipe;
 
 import com.sammy.malum.datagen.set.MalumCrystalSetDatagen;
-import com.sammy.malum.datagen.set.MalumMetallicsDatagen;
 import com.sammy.malum.datagen.recipe.crafting.*;
 import com.sammy.malum.datagen.recipe.infusion.*;
+import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import com.sammy.malum.registry.common.util.building.*;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
@@ -40,8 +40,12 @@ public class MalumRecipes extends VanillaRecipeProvider {
         MalumWoodSetDatagen.buildRecipes(recipeOutput);
         MalumRockSetDatagen.buildRecipes(recipeOutput);
 
-        for (CommonStoneBuildingSet set : CommonStoneBuildingSet.getMalumSets()) {
-            set.addRecipes(recipeOutput);
+        for (CommonStoneBuildingSet malumSet : CommonStoneBuildingSet.getMalumSets()) {
+            malumSet.addRecipes(recipeOutput);
+        }
+
+        for (MetallicsRegistrySet malumSet : MetallicsRegistrySet.getMalumSets()) {
+            malumSet.addRecipes(recipeOutput);
         }
 
 
@@ -52,7 +56,6 @@ public class MalumRecipes extends VanillaRecipeProvider {
         TotemicSpiritInfusionRecipes.buildRecipes(recipeOutput);
         MiscSpiritInfusionRecipes.buildRecipes(recipeOutput);
 
-        MalumMetallicsDatagen.MALUM.buildMetallicsRecipes(recipeOutput);
         MalumCrystalSetDatagen.MALUM.buildCrystalRecipes(recipeOutput);
 
         MalumRuneworkingRecipes.buildRecipes(recipeOutput);

@@ -1,0 +1,19 @@
+{
+  "type": "malum:ore_derealization",
+  "conditions": {
+    "predicate_type": "minecraft:tag_match",
+    "tag": "c:ores/deepslate/zinc"
+  },
+  "crystal_to_grow": {
+    "block": "malum:soulstone_bud",
+    "int_operation": "add",
+    "int_property_name": "stage"
+  },
+  "metal_data": {
+    "id": "zinc",
+    "nuggetForm": "c:nuggets/zinc"
+  },
+  "result": {
+    "Name": "malum:deepslate_derealized_zinc_ore"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "malum:conjuncture_crystallarium",
+  "crystal_to_grow": {
+    "block": "malum:soulstone_bud",
+    "int_operation": "add",
+    "int_property_name": "stage"
+  },
+  "input": {
+    "tag": "c:ores/nickel"
+  },
+  "metal_data": {
+    "id": "nickel",
+    "nuggetForm": "c:nuggets/nickel"
+  },
+  "processing_time": 600,
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "malum:derealized_nickel"
+      }
+    }
+  ]
+}

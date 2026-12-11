@@ -2,20 +2,14 @@ package com.sammy.malum.datagen.magic.reaping;
 
 import com.sammy.malum.MalumMod;
 import com.sammy.malum.datagen.magic.MalumMagicDatagenProvider;
-import com.sammy.malum.datagen.magic.banner.BannerPatternJsonBody;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.entity.MalumCultistEntityTypes;
-import com.sammy.malum.registry.common.entity.MalumEntityTypes;
-import com.sammy.malum.registry.common.util.MetallicsItemRegistryBundle;
-import net.minecraft.tags.TagKey;
+import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
-import net.neoforged.neoforge.common.Tags;
 
 public class ReapingDropsDatagenData {
 
@@ -53,7 +47,7 @@ public class ReapingDropsDatagenData {
         createMetalDrops(provider, MalumContent.AlchemyAndMetallics.GOLD_METALLICS);
     }
 
-    public static void createMetalDrops(MalumMagicDatagenProvider provider, MetallicsItemRegistryBundle bundle) {
+    public static void createMetalDrops(MalumMagicDatagenProvider provider, MetallicsRegistrySet bundle) {
         var name = "derealized_" + bundle.id;
         create(provider, name)
                 .addBlockSource(new TagMatchTest(bundle.getOreTag()))

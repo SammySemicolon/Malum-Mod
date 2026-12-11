@@ -399,8 +399,7 @@
       "malum:codex/book_swtnr_evil6",
       "malum:codex/book_swtnr_evil7",
       "malum:codex/book_swtnr_evil8"
-    ],
-    "subtitle": "malum.subtitle.arcana_sweetener_evil"
+    ]
   },
   "arcana_sweetener_normal": {
     "sounds": [
@@ -412,8 +411,7 @@
       "malum:codex/book_swtnr_normal6",
       "malum:codex/book_swtnr_normal7",
       "malum:codex/book_swtnr_normal8"
-    ],
-    "subtitle": "malum.subtitle.arcana_sweetener_normal"
+    ]
   },
   "arcana_transition_evil": {
     "sounds": [

@@ -18,19 +18,18 @@ import net.minecraft.world.level.Level;
 
 import java.util.Optional;
 
+@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 public class ConjunctureCrystallariumRecipe extends MalumAbstractFurnaceRecipe<SingleRecipeInput> {
 
     public static final MapCodec<ConjunctureCrystallariumRecipe> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             Ingredient.CODEC.fieldOf("input").forGetter(recipe -> recipe.input),
             CrystalPropertyModifier.CODEC.optionalFieldOf("crystal_to_grow").forGetter(recipe -> recipe.crystalToGrow),
-            NonNullList.codecOf(MalumSizedChanceResult.CODEC).validate(l -> {
-                return !l.isEmpty() && l.size() <= 3
-                        ? DataResult.success(l)
-                        : DataResult.error(() -> "The recipe must have at least 1 result but no more than 3");
-            }).fieldOf("results").forGetter(MalumAbstractFurnaceRecipe::getFurnaceResults),
             StoredInSoulstoneMetal.CODEC.optionalFieldOf("metal_data").forGetter(recipe -> recipe.metalData),
-            Codec.INT.optionalFieldOf("processing_time", 0).forGetter(MalumAbstractFurnaceRecipe::getProcessingTime),
-            ItemStack.CODEC.optionalFieldOf("fallback").forGetter(MalumAbstractFurnaceRecipe::getResultFallback)
+            NonNullList.codecOf(MalumSizedChanceResult.CODEC).validate(l -> !l.isEmpty() && l.size() <= 3
+                    ? DataResult.success(l)
+                    : DataResult.error(() -> "The recipe must have at least 1 result but no more than 3")).fieldOf("results").forGetter(MalumAbstractFurnaceRecipe::getFurnaceResults),
+            MalumSizedChanceResult.CODEC.optionalFieldOf("fallback").forGetter(MalumAbstractFurnaceRecipe::getResultFallback),
+            Codec.INT.optionalFieldOf("processing_time", 0).forGetter(MalumAbstractFurnaceRecipe::getProcessingTime)
     ).apply(obj, ConjunctureCrystallariumRecipe::new));
 
     public static final String NAME = "conjuncture_crystallarium";
@@ -38,8 +37,8 @@ public class ConjunctureCrystallariumRecipe extends MalumAbstractFurnaceRecipe<S
     private final Optional<CrystalPropertyModifier> crystalToGrow;
     private final Optional<StoredInSoulstoneMetal> metalData;
 
-    public ConjunctureCrystallariumRecipe(Ingredient input, Optional<CrystalPropertyModifier> crystalToGrow, NonNullList<MalumSizedChanceResult> results, Optional<StoredInSoulstoneMetal> metalData, int processingTime, Optional<ItemStack> resultFallback) {
-        super(processingTime, results, resultFallback);
+    public ConjunctureCrystallariumRecipe(Ingredient input, Optional<CrystalPropertyModifier> crystalToGrow, Optional<StoredInSoulstoneMetal> metalData, NonNullList<MalumSizedChanceResult> results, Optional<MalumSizedChanceResult> resultFallback, int processingTime) {
+        super(results, resultFallback, processingTime);
         this.input = input;
         this.crystalToGrow = crystalToGrow;
         this.metalData = metalData;

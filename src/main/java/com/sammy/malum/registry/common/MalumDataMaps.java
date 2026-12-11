@@ -14,10 +14,6 @@ public class MalumDataMaps {
             MalumMod.malumPath("totem_wood_group"), Registries.BLOCK, TotemWoodGroupMap.CODEC).build();
     public static final DataMapType<Block, TotemPoleConversionMap> TOTEM_POLE_CONVERSION = DataMapType.builder(
             MalumMod.malumPath("totem_pole_conversion"), Registries.BLOCK, TotemPoleConversionMap.CODEC).build();
-
-    public static final DataMapType<Block, SoulstoneOreConversionMap> SOULSTONE_ORE_CONVERSION = DataMapType.builder(
-            MalumMod.malumPath("soulstone_ore_conversion"), Registries.BLOCK, SoulstoneOreConversionMap.CODEC).build();
-
     public static final DataMapType<Block, FluidTappingMap> FLUID_TAPPING = DataMapType.builder(
             MalumMod.malumPath("fluid_tapping"), Registries.BLOCK, FluidTappingMap.CODEC).build();
 
@@ -30,7 +26,6 @@ public class MalumDataMaps {
         event.register(TOTEM_WOOD_GROUP);
         event.register(TOTEM_POLE_CONVERSION);
 
-        event.register(SOULSTONE_ORE_CONVERSION);
         event.register(FLUID_TAPPING);
 
         event.register(CONJUNCTURE_CRYSTALLARIUM_FUEL);

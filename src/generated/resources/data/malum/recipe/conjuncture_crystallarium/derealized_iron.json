@@ -6,13 +6,13 @@
     "int_property_name": "stage"
   },
   "input": {
-    "item": "minecraft:raw_iron"
+    "tag": "c:ores/iron"
   },
   "metal_data": {
     "id": "iron",
     "nuggetForm": "c:nuggets/iron"
   },
-  "processing_time": 200,
+  "processing_time": 600,
   "results": [
     {
       "item": {

@@ -10,9 +10,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.SlotItemHandler;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneBlockEntityContainer;
 
 public class AlchemicalFurnaceContainer extends LodestoneBlockEntityContainer<AlchemicalFurnaceBlockEntity> {
@@ -41,8 +38,8 @@ public class AlchemicalFurnaceContainer extends LodestoneBlockEntityContainer<Al
             //input
             grouping.processSlots(1, s -> {
                 int relative = s.getRelativeIndex();
-                int x = relative % 3;
-                int y = relative / 3;
+                int x = relative % 2;
+                int y = relative / 2;
                 int slotX = 71 + x * 18;
                 int slotY = 49 + y * 18;
                 addSlot(s.getSlotIndex(), slotX, slotY);
@@ -86,7 +83,7 @@ public class AlchemicalFurnaceContainer extends LodestoneBlockEntityContainer<Al
 
     @Override
     public MalumFurnaceBlockItemStackHandler getItemStackHandler() {
-        return blockEntity.inventory();
+        return blockEntity.getInventory();
     }
 
     @Override

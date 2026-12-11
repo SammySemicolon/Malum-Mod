@@ -1,12 +1,12 @@
 
 package com.sammy.malum.datagen.block;
 import com.sammy.malum.datagen.set.MalumCrystalSetDatagen;
-import com.sammy.malum.datagen.set.MalumMetallicsDatagen;
 import com.sammy.malum.datagen.item.*;
 import com.sammy.malum.datagen.set.MalumPoppetrySetDatagen;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.MalumContent.*;
 import com.sammy.malum.registry.common.util.CofferRegistrySet;
+import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import com.sammy.malum.registry.common.util.building.CommonStoneBuildingSet;
 import com.sammy.malum.registry.common.util.building.RockBlockSet;
 import com.sammy.malum.registry.common.util.building.WoolRegistrySet;
@@ -84,6 +84,10 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
             malumSet.addBlockStates(this, data);
         }
 
+        for (MetallicsRegistrySet malumSet : MetallicsRegistrySet.getMalumSets()) {
+            malumSet.addBlockStates(this, data);
+        }
+
         setTexturePath("building/runewood");
         BuildingBlocks.RUNEWOOD_SET.generateWoodSet(data);
         BlockStateSmithTypes.POTTED_PLANT.act(data, BuildingBlocks.POTTED_RUNEWOOD_SAPLING, BuildingBlocks.POTTED_AZURE_RUNEWOOD_SAPLING);
@@ -131,9 +135,6 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         MalumBlockStateSmithTypes.STORAGE_BLOCK.act(data, BLOCK_OF_HEX_ASH, BLOCK_OF_LIVING_FLESH, BLOCK_OF_ALCHEMICAL_CALX, BLOCK_OF_ARCANE_CHARCOAL);
 
         MalumBlockStateSmithTypes.STORAGE_BLOCK.act(data, BLOCK_OF_EBONY);
-
-        setTexturePath("storage_blocks/metallics");
-        MalumMetallicsDatagen.MALUM.addBlockStates(data);
 
         setTexturePath("flora");
         BlockStateSmithTypes.CROSS_MODEL_BLOCK.act(data, NO_DATAGEN, EBONY_SAPLING);
