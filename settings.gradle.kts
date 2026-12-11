@@ -21,3 +21,11 @@ rootProject.name = "Malum"
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "0.5.0"
 }
+
+if (file("Lodestone").exists()) {
+    includeBuild("Lodestone") {
+        dependencySubstitution {
+            substitute(module("team.lodestar.lodestone:lodestone")).using(project(":"))
+        }
+    }
+}

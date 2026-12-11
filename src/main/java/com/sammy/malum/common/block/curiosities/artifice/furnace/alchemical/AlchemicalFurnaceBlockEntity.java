@@ -25,9 +25,9 @@ public class AlchemicalFurnaceBlockEntity extends MalumAbstractFurnaceBlockEntit
 
     private final MalumFurnaceBlockItemStackHandler inventory = MalumFurnaceBlockItemStackHandler.create(this, new InventoryGroupingSystem(
                     new InventorySection(0).addInsertCondition(this::isFuel),
-                    new InventorySection(1, 9),
-                    new InventorySection(10, 11).outputOnly(),
-                    new InventorySection(12, 13).outputOnly() //TODO: augments and whatever
+                    new InventorySection(1, 4),
+                    new InventorySection(5, 8).outputOnly(),
+                    new InventorySection(9, 10).outputOnly() //TODO: augments and whatever
             ))
             .build();
 
