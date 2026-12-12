@@ -11,17 +11,12 @@ import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
 
-public class MagicScytheItem extends MalumScytheItem implements ISpiritAffiliatedItem {
+public class MagicScytheItem extends MalumScytheItem {
 
     public MagicScytheItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, float sweepingDamage, float sweepingRadius, LodestoneItemProperties properties) {
         super(tier, attackDamage, attackSpeed, sweepingDamage, sweepingRadius, properties.mergeAttributes(
                 ItemAttributeModifiers.builder()
                         .add(WaywardAttributeTypes.MAGIC_DAMAGE, new AttributeModifier(WaywardAttributeTypes.BASE_MAGIC_DAMAGE, magicDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                         .build()));
-    }
-
-    @Override
-    public SpiritLike getDefiningSpiritType(ItemStack stack) {
-        return MalumSpiritTypes.WICKED_SPIRIT;
     }
 }

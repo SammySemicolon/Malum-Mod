@@ -115,6 +115,7 @@ import com.sammy.malum.common.item.curiosities.weapons.greatsword.*;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.EdgeOfDeliveranceItem;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.MagicScytheItem;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.RavenousScytheItem;
+import com.sammy.malum.common.item.curiosities.weapons.scythe.SoulStainedSteelScytheItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.ErosionScepterItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.HexStaffItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.UnwindingChaosStaffItem;
@@ -706,7 +707,7 @@ public class MalumContent {
         public static final DeferredItem<Item> SOULED_IRON_SHOVEL = register("souled_iron_shovel", MalumItemProperties::GEAR, (p) -> new MagicShovelItem(SOULED_IRON, 3, 1, 1, p));
         public static final DeferredItem<Item> SOULED_IRON_HOE = register("souled_iron_hoe", MalumItemProperties::GEAR, (p) -> new MagicHoeItem(SOULED_IRON, 1, 4f, 1, p));
 
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_SCYTHE = register("soul_stained_steel_scythe", MalumItemProperties::GEAR, (p) -> new MagicScytheItem(SOUL_STAINED_STEEL, 3, 1.2f, 4, 0.5f, 1.5f, p));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_SCYTHE = register("soul_stained_steel_scythe", MalumItemProperties::GEAR, (p) -> new SoulStainedSteelScytheItem(3, 1.2f, 4, 0.5f, 1.5f, p));
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_KNIFE = register("soul_stained_steel_knife", MalumItemProperties::GEAR, FarmersDelightCompat::createSoulStainedSteelKnife);
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_SWORD = register("soul_stained_steel_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOUL_STAINED_STEEL, 2, 1.6f, 5, p));
 
