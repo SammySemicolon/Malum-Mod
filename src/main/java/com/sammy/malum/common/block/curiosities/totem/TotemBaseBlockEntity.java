@@ -198,6 +198,17 @@ public class TotemBaseBlockEntity extends LodestoneBlockEntity {
         }
     }
 
+    public void onTotemPoleChanged(ServerLevel level, BlockPos polePos) {
+        if (!isActiveOrAssembling()) {
+            return;
+        }
+        int index = polePos.getY() - worldPosition.getY();
+        if (polePos.getX() != worldPosition.getX() || polePos.getZ() != worldPosition.getZ() || index < 1 || index > totemHeight) {
+            return;
+        }
+        setState(level, TotemBaseState.INACTIVE);
+    }
+
     public void receiveSparkUpdate() {
         timerPause = 100;
     }

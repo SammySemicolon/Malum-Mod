@@ -17,6 +17,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.state.*;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Optional;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
 
 import static com.sammy.malum.common.block.curiosities.totem.TotemPoleBlockEntity.TotemPoleState.*;
@@ -55,7 +57,17 @@ public class TotemPoleBlockEntity extends LodestoneBlockEntity {
 
     public void setState(TotemPoleState state) {
         this.state = state;
+        if (state.equals(INACTIVE)) {
+            basePos = null;
+        }
         setDirty();
+    }
+
+    public Optional<TotemBaseBlockEntity> getTotemBase() {
+        if (basePos == null || level == null || !(level.getBlockEntity(basePos) instanceof TotemBaseBlockEntity totemBase)) {
+            return Optional.empty();
+        }
+        return Optional.of(totemBase);
     }
 
     @Override
@@ -76,6 +88,9 @@ public class TotemPoleBlockEntity extends LodestoneBlockEntity {
     protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("state", state.ordinal());
         tag.putInt("glow", glow);
+        if (basePos != null) {
+            tag.putLong("basePos", basePos.asLong());
+        }
         super.saveAdditional(tag, registries);
     }
 
@@ -83,6 +98,7 @@ public class TotemPoleBlockEntity extends LodestoneBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider pRegistries) {
         state = TotemPoleState.values()[tag.getInt("state")];
         glow = tag.getInt("glow");
+        basePos = tag.contains("basePos") ? BlockPos.of(tag.getLong("basePos")) : null;
         super.loadAdditional(tag, pRegistries);
     }
 
