@@ -5,6 +5,8 @@ import com.sammy.malum.common.container.CofferContainer;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
@@ -17,7 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
-import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 public class CofferBlockEntity extends LodestoneBlockEntity implements MenuProvider, WorldlyContainer {
 
@@ -106,5 +107,22 @@ public class CofferBlockEntity extends LodestoneBlockEntity implements MenuProvi
         if (player instanceof ServerPlayer serverPlayer)
             serverPlayer.openMenu(this, worldPosition);
         return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void onBreak(@Nullable Player player) {
+        handler.dumpItems(level, worldPosition);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
+        handler.save(pRegistries, pTag);
+        super.saveAdditional(pTag, pRegistries);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
+        handler.load(pRegistries, pTag);
+        super.loadAdditional(pTag, pRegistries);
     }
 }

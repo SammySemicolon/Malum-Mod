@@ -62,7 +62,8 @@ public class CofferItemStackHandler extends LodestoneItemStackBlockHandler {
 
     @Override
     public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-        return super.isItemValid(slot, stack) && getValidItemsForRow(slot / 9).anyMatch((i) -> stack.getItem().equals(i));
+        //Temp removing the requirement that the item is valid for the row for testing purposes
+        return super.isItemValid(slot, stack); //&& getValidItemsForRow(slot / 9).anyMatch((i) -> stack.getItem().equals(i));
     }
 
     @Override

@@ -11,8 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CofferPinButton extends Button {
 
-    private static final ResourceLocation PIN_OFF = MalumMod.malumPath("textures/gui/container/coffer_pin_disabled.png");
-    private static final ResourceLocation PIN_ON = MalumMod.malumPath("textures/gui/container/coffer_pin_enabled.png");
+    private static final ResourceLocation PIN_OFF = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin_disabled.png");
+    private static final ResourceLocation PIN_ON = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin_enabled.png");
 
     private final CofferContainerScreen cofferContainerScreen;
     private final int row;

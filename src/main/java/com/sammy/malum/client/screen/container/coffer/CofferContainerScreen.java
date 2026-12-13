@@ -9,14 +9,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferContainer> {
-    private static final ResourceLocation TEXTURE = MalumMod.malumPath("textures/gui/container/coffer.png");
+    private static final ResourceLocation TEXTURE = MalumMod.malumPath("textures/gui/container/coffer/coffer.png");
     private static final ResourceLocation[] ROWS = {
-            MalumMod.malumPath("textures/gui/container/coffer_row1.png"),
-            MalumMod.malumPath("textures/gui/container/coffer_row2.png"),
-            MalumMod.malumPath("textures/gui/container/coffer_row3.png"),
-            MalumMod.malumPath("textures/gui/container/coffer_row4.png"),
-            MalumMod.malumPath("textures/gui/container/coffer_row5.png"),
-            MalumMod.malumPath("textures/gui/container/coffer_row6.png")};
+            MalumMod.malumPath("textures/gui/container/coffer/coffer_row1.png"),
+            MalumMod.malumPath("textures/gui/container/coffer/coffer_row2.png"),
+            MalumMod.malumPath("textures/gui/container/coffer/coffer_row3.png"),
+            MalumMod.malumPath("textures/gui/container/coffer/coffer_row4.png"),
+            MalumMod.malumPath("textures/gui/container/coffer/coffer_row5.png"),
+            MalumMod.malumPath("textures/gui/container/coffer/coffer_row6.png")};
 
     protected final CofferContainer container;
 
