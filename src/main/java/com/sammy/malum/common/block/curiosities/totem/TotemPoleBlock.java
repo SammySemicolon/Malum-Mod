@@ -3,6 +3,7 @@ package com.sammy.malum.common.block.curiosities.totem;
 import com.sammy.malum.core.systems.spirit.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,6 +34,22 @@ public class TotemPoleBlock<T extends TotemPoleBlockEntity> extends LodestoneEnt
             return totemPole.spirit.getAnalogSignal();
         }
         return 0;
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (level instanceof ServerLevel serverLevel && isTotemPoleChanged(state, newState)
+                && level.getBlockEntity(pos) instanceof TotemPoleBlockEntity totemPole) {
+            totemPole.getTotemBase().ifPresent(base -> base.onTotemPoleChanged(serverLevel, pos));
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    public static boolean isTotemPoleChanged(BlockState state, BlockState newState) {
+        if (!newState.is(state.getBlock())) {
+            return true;
+        }
+        return !newState.getValue(SPIRIT).equals(state.getValue(SPIRIT)) || !newState.getValue(FACING).equals(state.getValue(FACING));
     }
 
     @Override
