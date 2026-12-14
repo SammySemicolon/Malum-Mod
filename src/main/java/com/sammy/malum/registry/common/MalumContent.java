@@ -7,9 +7,8 @@ import com.sammy.malum.common.block.blight.scarstone.StrangeCrystalBlock;
 import com.sammy.malum.common.block.blight.scarstone.StrangeRootBlock;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.alchemical.AlchemicalFurnaceBlock;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.crystallarium.*;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlock;
-import com.sammy.malum.common.block.curiosities.artifice.soul_link.SoulLinkBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelBlock;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.wavebanker.*;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.wavebreaker.*;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.wavecharger.*;
@@ -594,7 +593,7 @@ public class MalumContent {
 
         public static final DeferredItem<Item> ARTIFICERS_CLAW = register("artificers_claw", MalumItemProperties::GEAR, TinkeringToolItem::new);
 
-        public static final BlockBlockItemHolder<Block, BlockItem> SOUL_LINK = registerBlock("soul_link", () -> new SoulLinkBlock(COPPER_ARTIFICE()));
+//        public static final BlockBlockItemHolder<Block, BlockItem> SOUL_LINK = registerBlock("soul_link", () -> new SoulLinkBlock(COPPER_ARTIFICE()));
 
         public static final BlockBlockItemHolder<Block, BlockItem> WAVECHARGER = registerBlock("wavecharger", () -> new WaveChargerBlock(COPPER_ARTIFICE()));
         public static final BlockBlockItemHolder<Block, BlockItem> WAVEBANKER = registerBlock("wavebanker", () -> new WaveBankerBlock(COPPER_ARTIFICE()));

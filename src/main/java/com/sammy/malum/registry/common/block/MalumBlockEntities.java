@@ -16,8 +16,8 @@ import com.sammy.malum.common.block.building.banner.alchemized.AlchemizedBannerB
 import com.sammy.malum.common.block.building.banner.alchemized.AlchemizedBannerBlockEntity;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.alchemical.AlchemicalFurnaceBlockEntity;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.crystallarium.ConjunctureCrystallariumBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelBlockEntity;
 import com.sammy.malum.common.block.building.banner.soulwoven.SoulwovenBannerBlock;
 import com.sammy.malum.common.block.building.banner.soulwoven.SoulwovenBannerBlockEntity;
 import com.sammy.malum.common.block.curiosities.escription.MyriadGatewayBlockEntity;

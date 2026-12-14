@@ -4,7 +4,7 @@ import java.util.Set;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.ArtificeBlockConnectionData;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.ArtificeBlockConnectionData;
 import com.sammy.malum.common.block.curiosities.escription.MyriadGatewayBlockEntity;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
 import io.netty.buffer.ByteBuf;

@@ -75,7 +75,7 @@ public class SoulWardData {
         addSoulWard(amount * multiplier);
         if (soulWard > previousSoulward) {
             if (!(entity instanceof Player player) || !player.isCreative()) {
-                var sound = soulWard >= capacity ? MalumSoundEvents.SOUL_WARD_FULLY_CHARGED : MalumSoundEvents.SOUL_WARD_GROW;
+                var sound = soulWard >= capacity ? MalumSoundEvents.SOUL_WARD_FULL : MalumSoundEvents.SOUL_WARD_GAIN;
                 double pitchOffset = (soulWard / capacity) * 0.5f + (Mth.ceil(soulWard) % 3) * 0.25f;
                 SoundPlayer.create(sound).volume(0.25f).pitch(1f + pitchOffset).play(entity);
             }
@@ -116,6 +116,6 @@ public class SoulWardData {
     }
 
     public float getRecoveryDuration() {
-        return Mth.floor(CommonConfig.CONFIG.soulWardRecoveryDuration.getValue());
+        return Mth.floor(CommonConfig.CONFIG.soulWardRecoveryInterval.getValue());
     }
 }

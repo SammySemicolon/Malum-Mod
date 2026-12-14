@@ -1,14 +1,11 @@
 package com.sammy.malum.datagen.sound;
 
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.registry.common.sound.*;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import team.lodestar.lodestone.modules.datagen.providers.sound.LodestoneBlockSoundEventSystem;
 
-import java.lang.reflect.*;
 import java.util.*;
-import java.util.function.*;
 
 import static com.sammy.malum.registry.common.sound.MalumSoundEvents.*;
 
@@ -90,8 +87,8 @@ public class MalumSoundDatagen extends LodestoneBlockSoundEventSystem {
         add(AVARICE_FORTUNE, s -> s.with(allSounds("curiosities/effects/avarice/fortune")));
 
         add(SOUL_WARD_HIT, s -> s.with(allSounds("curiosities/effects/soul_ward/block")));
-        add(SOUL_WARD_GROW, s -> s.with(allSounds("curiosities/effects/soul_ward/grow")));
-        add(SOUL_WARD_FULLY_CHARGED, s -> s.with(allSounds("curiosities/effects/soul_ward/full")));
+        add(SOUL_WARD_GAIN, s -> s.with(allSounds("curiosities/effects/soul_ward/grow")));
+        add(SOUL_WARD_FULL, s -> s.with(allSounds("curiosities/effects/soul_ward/full")));
         add(SOUL_WARD_DEPLETE, s -> s.with(allSounds("curiosities/effects/soul_ward/break")));
 
         add(MALIGNANT_AEGIS_HIT, s -> s.with(allSounds("curiosities/effects/malignant_aegis/block")));
@@ -99,8 +96,8 @@ public class MalumSoundDatagen extends LodestoneBlockSoundEventSystem {
         add(MALIGNANT_AEGIS_FULLY_CHARGED, s -> s.with(allSounds("curiosities/effects/malignant_aegis/full")));
         add(MALIGNANT_AEGIS_DEPLETE, s -> s.with(allSounds("curiosities/effects/malignant_aegis/break")));
 
-        add(SPELL_CHARGE_GROW, s -> s.with(allSounds("curiosities/effects/spell_charge/charge")));
-        add(SPELL_CHARGE_FULL, s -> s.with(allSounds("curiosities/effects/spell_charge/charge_full")));
+        add(WAND_CHARGE_GAIN, s -> s.with(allSounds("curiosities/effects/spell_charge/charge")));
+        add(WAND_CHARGE_FULL, s -> s.with(allSounds("curiosities/effects/spell_charge/charge_full")));
 
         add(OAKEN_MIGHT_HIT, s -> s.with(allSounds("curiosities/effects/potion/oaken_might")));
 

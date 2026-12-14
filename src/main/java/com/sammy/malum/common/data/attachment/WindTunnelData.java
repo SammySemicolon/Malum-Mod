@@ -8,9 +8,9 @@ import java.util.List;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.ArtificeBlockConnectionData;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelEntityInfluenceData;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.ArtificeBlockConnectionData;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelEntityInfluenceData;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
 import com.sammy.malum.registry.common.MalumParticleEffectTypes;
 import com.sammy.malum.visual_effects.networked.wind_gust.WindTrailParticleEffect;
@@ -133,8 +133,8 @@ public class WindTunnelData {
                 return false;
             }
         }
-        ArtificeBlockConnectionData data = igniter.getConnectionData();
-        influence.put(pos, new WindTunnelEntityInfluenceData(data.getArray(), data.getDefinedArea(), strength));
+        var data = igniter.getConnectionData();
+        influence.put(pos, new WindTunnelEntityInfluenceData(data, strength));
         return true;
     }
 

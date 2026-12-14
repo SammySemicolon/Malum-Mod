@@ -1,6 +1,6 @@
 package com.sammy.malum.common.block.curiosities.artifice.waveform;
 
-import com.sammy.malum.common.block.curiosities.artifice.ArtificeTinkeringInfo;
+import com.mojang.serialization.Codec;
 import com.sammy.malum.common.block.curiosities.artifice.ConfigurableArtificeBlockEntity;
 import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalType;
 import net.minecraft.core.BlockPos;
@@ -13,7 +13,7 @@ import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityT
 
 import static net.minecraft.network.chat.Component.translatable;
 
-public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
+public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity<WaveformDiodeUpdateData> {
 
     public RedstoneTimeIntervalType type = RedstoneTimeIntervalType.REDSTONE_TICK;
     public int frequency = 20;
@@ -29,18 +29,20 @@ public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
     }
 
     @Override
-    public SpiritDiodeConfigurationInfo defaultTinkeringState() {
-        return new SpiritDiodeConfigurationInfo(type, frequency);
+    public Codec<WaveformDiodeUpdateData> getStateDataCodec() {
+        return WaveformDiodeUpdateData.CODEC;
+    }
+
+    @Override
+    public WaveformDiodeUpdateData getDefaultStateData() {
+        return new WaveformDiodeUpdateData(type, frequency, false);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider pRegistries) {
         super.loadAdditional(tag, pRegistries);
-        type = RedstoneTimeIntervalType.valueOf(tag.getString("type"));
-        frequency = tag.getInt("frequency");
-
-        scheduledInput = ScheduledRedstoneValue.CODEC.parse(NbtOps.INSTANCE, tag.get("scheduled_input")).result().orElse(null);
-        scheduledOutput = ScheduledRedstoneValue.CODEC.parse(NbtOps.INSTANCE, tag.get("scheduled_output")).result().orElse(null);
+        scheduledInput = load(tag, ScheduledRedstoneValue.CODEC, "scheduled_input");
+        scheduledOutput = load(tag, ScheduledRedstoneValue.CODEC, "scheduled_output");
         inputSignal = tag.getInt("input_signal");
         outputSignal = tag.getInt("output_signal");
     }
@@ -48,26 +50,10 @@ public class WaveformDiodeBlockEntity extends ConfigurableArtificeBlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putString("type", type.name());
-        tag.putInt("frequency", frequency);
-
-
-        if (scheduledInput != null) {
-            ScheduledRedstoneValue.CODEC.encodeStart(NbtOps.INSTANCE, scheduledInput).result().ifPresent(nbt -> tag.put("scheduled_input", nbt));
-        }
-        if (scheduledOutput != null) {
-            ScheduledRedstoneValue.CODEC.encodeStart(NbtOps.INSTANCE, scheduledOutput).result().ifPresent(nbt -> tag.put("scheduled_output", nbt));
-        }
+        save(tag, ScheduledRedstoneValue.CODEC, "scheduled_input", scheduledInput);
+        save(tag, ScheduledRedstoneValue.CODEC, "scheduled_output", scheduledOutput);
         tag.putInt("input_signal", inputSignal);
         tag.putInt("output_signal", outputSignal);
-    }
-
-    @Override
-    public void setInfo(ArtificeTinkeringInfo info) {
-        if (info instanceof SpiritDiodeConfigurationInfo spiritDiodeConfigurationInfo) {
-            type = spiritDiodeConfigurationInfo.type();
-            frequency = spiritDiodeConfigurationInfo.frequency();
-        }
     }
 
     public void scheduleInputChange(int signalStrength) {

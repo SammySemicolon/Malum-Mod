@@ -84,7 +84,7 @@ public class StaffAbilityData {
             staffChargeDebt--;
             if (!(livingEntity instanceof Player player) || !player.isCreative()) {
                 double pitchOffset = 1.5f - (Mth.ceil(staffChargeDebt) % 3) * 0.25f;
-                var soundType = staffChargeDebt % 3 == 0 ? MalumSoundEvents.SPELL_CHARGE_FULL : MalumSoundEvents.SPELL_CHARGE_GROW;
+                var soundType = staffChargeDebt % 3 == 0 ? MalumSoundEvents.WAND_CHARGE_FULL : MalumSoundEvents.WAND_CHARGE_GAIN;
                 SoundPlayer.create(soundType).volume(0.75f).pitch(1f + pitchOffset).play(livingEntity);
             }
             setDirty(true);

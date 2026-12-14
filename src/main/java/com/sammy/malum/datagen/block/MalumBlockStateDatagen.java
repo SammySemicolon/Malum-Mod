@@ -163,7 +163,7 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         MalumBlockStateSmithTypes.WAVEFORM_DIODE.act(data, WAVECHARGER, WAVEBANKER, WAVEMAKER, WAVEBREAKER);
 
         setTexturePath("artifice/soul_link");
-        MalumBlockStateSmithTypes.SOUL_LINK.act(data, SOUL_LINK);
+//        MalumBlockStateSmithTypes.SOUL_LINK.act(data, SOUL_LINK);
 
         setTexturePath("artifice/wind_tunnel");
         MalumBlockStateSmithTypes.ELEMENTAL_ARTIFICE_BLOCK.act(data, WIND_TUNNEL);

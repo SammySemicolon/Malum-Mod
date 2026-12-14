@@ -1,13 +1,15 @@
 package com.sammy.malum.common.block.storage.coffer;
 
-import com.sammy.malum.MalumMod;
+import com.mojang.serialization.Codec;
 import com.sammy.malum.common.container.CofferContainer;
+import com.sammy.malum.common.payloads.block.BlockEntityDataUpdatePayload;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
@@ -20,9 +22,10 @@ import org.jetbrains.annotations.Nullable;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
 
-public class CofferBlockEntity extends LodestoneBlockEntity implements MenuProvider, WorldlyContainer {
+public class CofferBlockEntity extends LodestoneBlockEntity implements BlockEntityDataUpdatePayload.StateUpdatePayloadResponder<CofferStorageData>, MenuProvider, WorldlyContainer {
 
     private final CofferItemStackHandler handler = new CofferItemStackHandler(this);
+    private CofferStorageData pinStorageData = new CofferStorageData();
 
     public CofferBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -37,9 +40,54 @@ public class CofferBlockEntity extends LodestoneBlockEntity implements MenuProvi
     }
 
     @Override
-    public Component getDisplayName() {
-        //This is temp, we can replace it later
-        return Component.translatable(MalumMod.malumPath("coffer").toLanguageKey());
+    public void acceptStateData(ServerLevel level, CofferStorageData data) {
+        setStateData(data);
+    }
+
+    @Override
+    public void setStateData(CofferStorageData data) {
+        pinStorageData = data;
+    }
+
+    @Override
+    public CofferStorageData getStateData() {
+        return pinStorageData;
+    }
+
+    @Override
+    public Codec<CofferStorageData> getStateDataCodec() {
+        return CofferStorageData.CODEC;
+    }
+
+    @Override
+    public @Nullable AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new CofferContainer(id, inventory, ContainerLevelAccess.create(player.level(), getBlockPos()));
+    }
+
+    @Override
+    public ItemInteractionResult onUse(Player player, InteractionHand pHand) {
+        if (player instanceof ServerPlayer serverPlayer)
+            serverPlayer.openMenu(this, worldPosition);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void onBreak(@Nullable Player player) {
+        handler.dumpItems(level, worldPosition);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        handler.save(registries, tag);
+        save(tag, CofferStorageData.CODEC, "pin_data", pinStorageData);
+        super.saveAdditional(tag, registries);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        handler.load(registries, tag);
+        pinStorageData = load(tag, CofferStorageData.CODEC, "pin_data");
+        super.loadAdditional(tag, registries);
     }
 
     @Override
@@ -73,8 +121,8 @@ public class CofferBlockEntity extends LodestoneBlockEntity implements MenuProvi
     }
 
     @Override
-    public ItemStack removeItem(int index, int amt) {
-        return handler.extractItem(index, amt, false);
+    public ItemStack removeItem(int index, int amount) {
+        return handler.extractItem(index, amount, false);
     }
 
     @Override
@@ -98,31 +146,7 @@ public class CofferBlockEntity extends LodestoneBlockEntity implements MenuProvi
     }
 
     @Override
-    public @Nullable AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return new CofferContainer(id, inventory, ContainerLevelAccess.create(player.level(), getBlockPos()));
-    }
-
-    @Override
-    public ItemInteractionResult onUse(Player player, InteractionHand pHand) {
-        if (player instanceof ServerPlayer serverPlayer)
-            serverPlayer.openMenu(this, worldPosition);
-        return ItemInteractionResult.SUCCESS;
-    }
-
-    @Override
-    public void onBreak(@Nullable Player player) {
-        handler.dumpItems(level, worldPosition);
-    }
-
-    @Override
-    protected void saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
-        handler.save(pRegistries, pTag);
-        super.saveAdditional(pTag, pRegistries);
-    }
-
-    @Override
-    protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
-        handler.load(pRegistries, pTag);
-        super.loadAdditional(pTag, pRegistries);
+    public Component getDisplayName() {
+        return Component.empty();
     }
 }

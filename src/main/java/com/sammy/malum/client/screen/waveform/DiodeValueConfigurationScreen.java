@@ -2,15 +2,12 @@ package com.sammy.malum.client.screen.waveform;
 
 import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalType;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.*;
-import com.sammy.malum.common.payloads.waveform.*;
+import com.sammy.malum.common.payloads.block.waveform.WaveformDiodeStateUpdatePayload;
 import net.minecraft.client.gui.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.*;
 import net.neoforged.neoforge.network.*;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
-
-import static com.sammy.malum.client.screen.codex.helper.CodexRenderHelper.renderTexture;
-import static net.minecraft.util.FastColor.ARGB32.color;
 
 public class DiodeValueConfigurationScreen extends AbstractValueConfigurationScreen {
 
@@ -48,7 +45,7 @@ public class DiodeValueConfigurationScreen extends AbstractValueConfigurationScr
 
     @Override
     protected void notifyServer(boolean isOpen) {
-        PacketDistributor.sendToServer(new SpiritDiodeStateUpdatePayload(diode.getBlockPos(), isOpen, new SpiritDiodeConfigurationInfo(timeInterval, frequency)));
+        PacketDistributor.sendToServer(new WaveformDiodeStateUpdatePayload(diode.getBlockPos(), new WaveformDiodeUpdateData(timeInterval, frequency, isOpen)));
     }
 
     @Override

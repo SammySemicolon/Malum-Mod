@@ -9,7 +9,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferContainer> {
-    private static final ResourceLocation TEXTURE = MalumMod.malumPath("textures/gui/container/coffer/coffer.png");
+    private static final ResourceLocation TEXTURE = MalumMod.malumPath("textures/gui/container/coffer/container.png");
+
+    private static final ResourceLocation DEFAULT_ROW = MalumMod.malumPath("textures/gui/container/coffer/coffer_row_default.png");
+
     private static final ResourceLocation[] ROWS = {
             MalumMod.malumPath("textures/gui/container/coffer/coffer_row1.png"),
             MalumMod.malumPath("textures/gui/container/coffer/coffer_row2.png"),
@@ -23,11 +26,9 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
     public CofferContainerScreen(CofferContainer container, Inventory inventory, Component title) {
         super(container, inventory, title);
         this.container = container;
-        this.width = 176;
-        this.height = 239;
+        this.imageWidth = 176;
         this.imageHeight = 256;
-        this.imageWidth = 256;
-        this.inventoryLabelY = 144;
+        this.inventoryLabelY = 145;
     }
 
     @Override

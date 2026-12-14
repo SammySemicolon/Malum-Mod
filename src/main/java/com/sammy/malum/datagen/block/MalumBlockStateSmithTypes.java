@@ -4,10 +4,9 @@ import com.sammy.malum.*;
 import com.sammy.malum.common.block.blight.*;
 import com.sammy.malum.common.block.blight.scarstone.*;
 import com.sammy.malum.common.block.building.banner.MalumBannerBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.ElementalArtificeBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.PrimaryArtificeBlock;
-import com.sammy.malum.common.block.curiosities.artifice.soul_link.SoulLinkBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.base.ElementalArtificeBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.base.PrimaryArtificeBlock;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.WaveformDiodeBlock;
 import com.sammy.malum.common.block.curiosities.artifice.repair_pylon.*;
 import com.sammy.malum.common.block.curiosities.totem.TotemPoleBlock;
@@ -32,7 +31,6 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.neoforged.neoforge.client.model.generators.*;
 import team.lodestar.lodestone.modules.datagen.DatagenSystemCommons;
 import team.lodestar.lodestone.modules.datagen.ItemModelSmithTypes;
-import team.lodestar.lodestone.modules.datagen.providers.block.LodestoneBlockModelProvider;
 import team.lodestar.lodestone.modules.datagen.providers.block.LodestoneBlockStateSystem;
 import team.lodestar.lodestone.modules.datagen.smith.blockstate.BlockStateSmith;
 
@@ -330,34 +328,34 @@ public class MalumBlockStateSmithTypes {
         });
     });
 
-    public static BlockStateSmith<SoulLinkBlock> SOUL_LINK = new BlockStateSmith<>(SoulLinkBlock.class, ItemModelSmithTypes.BLOCK_MODEL_ITEM, (block, provider) -> {
-        var name = provider.getBlockName(block);
-
-        var base = malumPath("block/soul_link/soul_link");
-        var slotted = malumPath("block/soul_link/soul_link_slotted");
-
-        var models = new HashMap<String, BlockModelBuilder>();
-        provider.getVariantBuilder(block).forAllStates(s -> {
-            ConfiguredModel.Builder<?> builder = ConfiguredModel.builder();
-
-            if (!SoulLinkBlock.OPTIONAL_SPIRIT.hasSpirit(s)) {
-                return builder.modelFile(provider.models().getExistingFile(base)).build();
-            }
-
-            if (s.getValue(SoulLinkBlock.OPEN)) {
-                return builder.modelFile(provider.models().getExistingFile(base)).build();
-            }
-            var spirit = s.getValue(SoulLinkBlock.OPTIONAL_SPIRIT);
-            var modelName = name + spirit;
-            if (!models.containsKey(modelName)) {
-                var insideTexture = "glow_" + spirit;
-                var model = provider.models().withExistingParent(modelName, slotted)
-                        .texture("glow", provider.getBlockTexture(insideTexture));
-                models.put(modelName, model);
-            }
-            return builder.modelFile(models.get(modelName)).build();
-        });
-    });
+//    public static BlockStateSmith<SoulLinkBlock> SOUL_LINK = new BlockStateSmith<>(SoulLinkBlock.class, ItemModelSmithTypes.BLOCK_MODEL_ITEM, (block, provider) -> {
+//        var name = provider.getBlockName(block);
+//
+//        var base = malumPath("block/soul_link/soul_link");
+//        var slotted = malumPath("block/soul_link/soul_link_slotted");
+//
+//        var models = new HashMap<String, BlockModelBuilder>();
+//        provider.getVariantBuilder(block).forAllStates(s -> {
+//            ConfiguredModel.Builder<?> builder = ConfiguredModel.builder();
+//
+//            if (!SoulLinkBlock.OPTIONAL_SPIRIT.hasSpirit(s)) {
+//                return builder.modelFile(provider.models().getExistingFile(base)).build();
+//            }
+//
+//            if (s.getValue(SoulLinkBlock.OPEN)) {
+//                return builder.modelFile(provider.models().getExistingFile(base)).build();
+//            }
+//            var spirit = s.getValue(SoulLinkBlock.OPTIONAL_SPIRIT);
+//            var modelName = name + spirit;
+//            if (!models.containsKey(modelName)) {
+//                var insideTexture = "glow_" + spirit;
+//                var model = provider.models().withExistingParent(modelName, slotted)
+//                        .texture("glow", provider.getBlockTexture(insideTexture));
+//                models.put(modelName, model);
+//            }
+//            return builder.modelFile(models.get(modelName)).build();
+//        });
+//    });
 
     public static BlockStateSmith<RepairPylonComponentBlock> REPAIR_PYLON_COMPONENT = new BlockStateSmith<>(RepairPylonComponentBlock.class, ItemModelSmithTypes.NO_DATAGEN, (block, provider) -> {
         ModelFile model = provider.models().getExistingFile(malumPath("block/repair_pylon_component_middle"));
