@@ -10,6 +10,8 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
@@ -21,6 +23,7 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
 
     protected final CofferContainer container;
     protected final CofferPinButton[] buttons = new CofferPinButton[5];
+    protected final int[] offsets = new int[6];
 
     public CofferContainerScreen(CofferContainer container, Inventory inventory, Component title) {
         super(container, inventory, title);
@@ -35,10 +38,12 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
         for (int i = 0; i < 5; i++) {
             var button = buttons[i];
             var result = countPins(i, true);
-            int yPos = topPos + 45 + 18 * i;
-            yPos += result.pinsAbove() * 2;
-            yPos -= result.pinsBelow() * 2;
+            int yPos = button.getBaseY() + result.getOffset();
             button.setY(yPos);
+        }
+        for (int i = 0; i < 6; i++) {
+            var result = countPins(i, false);
+            offsets[i] = result.getOffset();
         }
     }
 
@@ -92,6 +97,33 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
         }
     }
 
+    @Override
+    protected void renderSlot(GuiGraphics guiGraphics, Slot slot) {
+        super.renderSlot(guiGraphics, applySlotOffset(slot));
+    }
+
+    @Override
+    protected void renderSlotHighlight(GuiGraphics guiGraphics, Slot slot, int mouseX, int mouseY, float partialTick) {
+        super.renderSlotHighlight(guiGraphics, applySlotOffset(slot), mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public ResourceLocation getBackgroundTexture() {
+        return TEXTURE;
+    }
+
+    private Slot applySlotOffset(Slot slot) {
+        var toRender = slot;
+        if (slot.index >= 36) {
+            int row = slot.getSlotIndex() / 9;
+            int offset = offsets[row];
+            var copy = new SlotWrapper(slot, slot.getItem(), slot.x, slot.y + offset);
+            copy.index = slot.index;
+            toRender = copy;
+        }
+        return toRender;
+    }
+
     public @NotNull CofferContainerScreen.CountedPins countPins(int index, boolean pinMode) {
         var data = getStateData();
         var pinArray = data.createPinArray();
@@ -122,15 +154,31 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
         return new CountedPins(pressedAbove, pressedBelow, isHeader);
     }
 
-    @Override
-    public ResourceLocation getBackgroundTexture() {
-        return TEXTURE;
-    }
-
     public CofferStorageData getStateData() {
         return container.blockEntity.getStateData();
     }
 
     public record CountedPins(int pinsAbove, int pinsBelow, boolean isHeader) {
+
+        public int getOffset() {
+            return getOffset(2);
+        }
+        public int getOffset(int ratio) {
+            return (pinsAbove() - pinsBelow()) * ratio;
+        }
+    }
+
+    public static class SlotWrapper extends Slot {
+
+        private final ItemStack displayedItem;
+        public SlotWrapper(Slot slot, ItemStack displayedItem, int x, int y) {
+            super(slot.container, slot.getSlotIndex(), x, y);
+            this.displayedItem = displayedItem;
+        }
+
+        @Override
+        public ItemStack getItem() {
+            return displayedItem;
+        }
     }
 }

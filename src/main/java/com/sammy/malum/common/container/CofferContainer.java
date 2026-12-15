@@ -11,6 +11,7 @@ import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneBlockEntityCon
 import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 public class CofferContainer extends LodestoneBlockEntityContainer<CofferBlockEntity> {
+
     public CofferContainer(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf data) {
         this(containerId, playerInventory, ContainerLevelAccess.create(playerInventory.player.level(), data.readBlockPos()));
     }
@@ -25,7 +26,7 @@ public class CofferContainer extends LodestoneBlockEntityContainer<CofferBlockEn
             var itemHandler = getItemStackHandler();
             for (int i = 0; i < itemHandler.getSlotCount(); i++) {
                 int x = 42 + (i % 9) * 18;
-                int y = 35 + (i / 9) * 18;
+                int y = 33 + (i / 9) * 18;
                 addSlot(i, x, y);
             }
         }
@@ -44,15 +45,6 @@ public class CofferContainer extends LodestoneBlockEntityContainer<CofferBlockEn
     @Override
     public LodestoneItemStackBlockHandler getItemStackHandler() {
         return blockEntity.getInventory();
-    }
-
-    public CofferStorageData getStateData() {
-        return blockEntity.getStateData();
-    }
-
-    public boolean[] createPinArray() {
-        var stateData = blockEntity.getStateData();
-        return stateData.createPinArray();
     }
 
     @Override

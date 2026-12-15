@@ -21,11 +21,13 @@ public class CofferPinButton extends AbstractButton {
 
     private final CofferContainerScreen screen;
     private final int index;
+    private final int baseY;
 
     protected CofferPinButton(CofferContainerScreen screen, int x, int y, int index) {
         super(x, y, 10, 10, CommonComponents.EMPTY);
         this.screen = screen;
         this.index = index;
+        this.baseY = y;
     }
 
     @Override
@@ -59,5 +61,9 @@ public class CofferPinButton extends AbstractButton {
     @Override
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
 
+    }
+
+    public int getBaseY() {
+        return baseY;
     }
 }
