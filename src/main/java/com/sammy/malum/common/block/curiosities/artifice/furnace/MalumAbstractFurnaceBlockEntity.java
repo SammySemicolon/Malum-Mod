@@ -41,18 +41,18 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         this.getInventory().save(registries, tag);
-        tag.putInt("BurnTime", this.litTime);
-        tag.putInt("CookTime", this.cookingProgress);
-        tag.putInt("CookTimeTotal", this.cookingTotalTime);
+        tag.putInt("BurnTime", litTime);
+        tag.putInt("CookTime", cookingProgress);
+        tag.putInt("CookTimeTotal", cookingTotalTime);
     }
 
     @Override
     public void loadAdditional(CompoundTag compound, HolderLookup.Provider pRegistries) {
         this.getInventory().load(pRegistries, compound);
         super.loadAdditional(compound, pRegistries);
-        this.litTime = compound.getInt("BurnTime");
-        this.cookingProgress = compound.getInt("CookTime");
-        this.cookingTotalTime = compound.getInt("CookTimeTotal");
+        litTime = compound.getInt("BurnTime");
+        cookingProgress = compound.getInt("CookTime");
+        cookingTotalTime = compound.getInt("CookTimeTotal");
         this.litDuration = this.getBurnDuration(this.getFuelStack());
     }
 
@@ -68,12 +68,6 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
 
     protected void onRecipeCompletion(R recipe, ServerLevel level) {}
 
-    //TODO:
-    // 1. Pre-validation should also be checked right before the recipe finishes, in case the condition isn't true anymore.
-    //    Enter stalling mode in that case probably.
-    // 2. Removing the current input doesn't stop the process, cuz of the caching
-    // 3. Rn, when stalling mode is entered the progress stops right there.
-    //    Instead it should probably proceed until the end and then wait.
     @Override
     public void serverTick(ServerLevel level) {
         boolean shouldSync = false;
@@ -198,7 +192,7 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
     }
 
     @Override
-    public IItemHandler getInventory(Direction direction) { //TODO check if we actually need this interface
+    public IItemHandler getInventory(Direction direction) {
         return getInventory();
     }
 

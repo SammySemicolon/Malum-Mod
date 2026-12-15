@@ -1,6 +1,8 @@
 package com.sammy.malum.common.block.storage.coffer;
 
 import com.mojang.serialization.Codec;
+import com.sammy.malum.common.block.MalumBlockItemStackHandler;
+import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumFurnaceBlockItemStackHandler;
 import com.sammy.malum.common.container.CofferContainer;
 import com.sammy.malum.common.payloads.block.BlockEntityDataUpdatePayload;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;
@@ -17,15 +19,26 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import team.lodestar.lodestone.modules.toolkit.blockentity.IInventoryCapabilityProvider;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryGroupingSystem;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventorySection;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
-public class CofferBlockEntity extends LodestoneBlockEntity implements BlockEntityDataUpdatePayload.StateUpdatePayloadResponder<CofferStorageData>, MenuProvider, WorldlyContainer {
+public class CofferBlockEntity extends LodestoneBlockEntity implements BlockEntityDataUpdatePayload.StateUpdatePayloadResponder<CofferStorageData>, MenuProvider, Nameable, IInventoryCapabilityProvider {
 
-    private final CofferItemStackHandler handler = new CofferItemStackHandler(this);
+    private final MalumBlockItemStackHandler inventory = MalumBlockItemStackHandler.create(this)
+            .setSlotCount(54)
+            .build();
+
     private CofferStorageData pinStorageData = new CofferStorageData();
+    private Component name;
 
     public CofferBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -35,8 +48,40 @@ public class CofferBlockEntity extends LodestoneBlockEntity implements BlockEnti
         super(MalumBlockEntities.COFFER.get(), pos, state);
     }
 
-    public CofferItemStackHandler getItemHandler() {
-        return handler;
+    public MalumBlockItemStackHandler getInventory() {
+        return inventory;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        inventory.save(registries, tag);
+        save(tag, CofferStorageData.CODEC, "pin_data", pinStorageData);
+        if (name != null) {
+            tag.putString("CustomName", Component.Serializer.toJson(name, registries));
+        }
+        super.saveAdditional(tag, registries);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        inventory.load(registries, tag);
+        pinStorageData = load(tag, CofferStorageData.CODEC, "pin_data");
+        if (tag.contains("CustomName", 8)) {
+            name = parseCustomNameSafe(tag.getString("CustomName"), registries);
+        }
+        super.loadAdditional(tag, registries);
+    }
+
+    @Override
+    public ItemInteractionResult onUse(Player player, InteractionHand pHand) {
+        if (player instanceof ServerPlayer serverPlayer)
+            serverPlayer.openMenu(this, worldPosition);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public @Nullable AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new CofferContainer(id, inventory, ContainerLevelAccess.create(player.level(), getBlockPos()));
     }
 
     @Override
@@ -60,93 +105,25 @@ public class CofferBlockEntity extends LodestoneBlockEntity implements BlockEnti
     }
 
     @Override
-    public @Nullable AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return new CofferContainer(id, inventory, ContainerLevelAccess.create(player.level(), getBlockPos()));
-    }
-
-    @Override
-    public ItemInteractionResult onUse(Player player, InteractionHand pHand) {
-        if (player instanceof ServerPlayer serverPlayer)
-            serverPlayer.openMenu(this, worldPosition);
-        return ItemInteractionResult.SUCCESS;
+    public IItemHandler getInventory(Direction direction) {
+        return inventory;
     }
 
     @Override
     public void onBreak(@Nullable Player player) {
-        handler.dumpItems(level, worldPosition);
+        inventory.dumpItems(level, worldPosition);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        handler.save(registries, tag);
-        save(tag, CofferStorageData.CODEC, "pin_data", pinStorageData);
-        super.saveAdditional(tag, registries);
+    public @NotNull Component getName() {
+        if (name == null) {
+            return getBlock().getName();
+        }
+        return name;
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        handler.load(registries, tag);
-        pinStorageData = load(tag, CofferStorageData.CODEC, "pin_data");
-        super.loadAdditional(tag, registries);
-    }
-
-    @Override
-    public int[] getSlotsForFace(Direction direction) {
-        return new int[0];
-    }
-
-    @Override
-    public boolean canPlaceItemThroughFace(int index, ItemStack itemStack, @Nullable Direction direction) {
-        return direction != Direction.DOWN;
-    }
-
-    @Override
-    public boolean canTakeItemThroughFace(int index, ItemStack itemStack, Direction direction) {
-        return direction == Direction.DOWN;
-    }
-
-    @Override
-    public int getContainerSize() {
-        return 54;
-    }
-
-    @Override
-    public boolean isEmpty() {
-        return handler.isEmpty();
-    }
-
-    @Override
-    public ItemStack getItem(int index) {
-        return handler.getStackInSlot(index);
-    }
-
-    @Override
-    public ItemStack removeItem(int index, int amount) {
-        return handler.extractItem(index, amount, false);
-    }
-
-    @Override
-    public ItemStack removeItemNoUpdate(int index) {
-        return handler.extractItem(index, handler.getStackInSlot(index).getCount(), false);
-    }
-
-    @Override
-    public void setItem(int index, ItemStack itemStack) {
-        handler.setStackInSlot(index, itemStack);
-    }
-
-    @Override
-    public boolean stillValid(Player player) {
-        return Container.stillValidBlockEntity(this, player);
-    }
-
-    @Override
-    public void clearContent() {
-        handler.clear();
-    }
-
-    @Override
-    public Component getDisplayName() {
-        return Component.empty();
+    public @NotNull Component getDisplayName() {
+        return getName();
     }
 }

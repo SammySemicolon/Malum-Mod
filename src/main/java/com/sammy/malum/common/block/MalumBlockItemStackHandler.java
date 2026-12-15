@@ -32,12 +32,6 @@ public class MalumBlockItemStackHandler extends LodestoneItemStackBlockHandler {
     }
 
     @Override
-    public void onContentsChanged(int slot) {
-        super.onContentsChanged(slot);
-        parent.setDirty();
-    }
-
-    @Override
     protected void processResult(ServerLevel level, InventoryInteractionResult result) {
         var stack = result.getTransferredItem();
         boolean insert = result.interactionType().equals(InventoryInteractionResult.InteractionType.INSERT);
@@ -49,11 +43,14 @@ public class MalumBlockItemStackHandler extends LodestoneItemStackBlockHandler {
     public boolean isItemValid(int slot, @NotNull ItemStack stack) {
         if (stack.is(MalumTags.Items.SPIRITS)) {
             for (int i = 0; i < getSlots(); i++) {
-                if (i != slot) {
-                    ItemStack stackInSlot = getStackInSlot(i);
-                    if (!stackInSlot.isEmpty() && stackInSlot.is(stack.getItem()))
-                        return false;
+                if (i == slot) {
+                    continue;
                 }
+                ItemStack stackInSlot = getStackInSlot(i);
+                if (stackInSlot.isEmpty() || !stackInSlot.is(stack.getItem())) {
+                    continue;
+                }
+                return false;
             }
         }
         return super.isItemValid(slot, stack);

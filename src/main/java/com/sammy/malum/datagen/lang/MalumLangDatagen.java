@@ -65,10 +65,9 @@ public class MalumLangDatagen extends LanguageProvider {
         GeasEffectLangDatagen.addTranslations();
         ItemEffectLangDatagen.addTranslations();
 
-        add("container.malum.magehand_coffer", "Magehand Coffer");
+        add("container.malum.alchemical_furnace", "Alchemical Furnace");
         add("container.malum.wand_tinkerer", "Wand Tinkerer");
         add("container.malum.conjuncture_crystallarium", "Conjuncture Crystallarium");
-        add("container.malum.alchemical_furnace", "Alchemical Furnace");
 
         var blocks = new HashSet<>(BLOCKS.getEntries());
         var items = new HashSet<>(MalumContent.ITEMS.getEntries());

@@ -50,8 +50,12 @@ public class CofferStorageData implements BlockEntityDataUpdatePayload.StateUpda
         return pinStates;
     }
 
+    public PinState getPinState(int index) {
+        return getPinStates().get(index);
+    }
+
     public void modifyPin(int index, Consumer<PinState> modifier) {
-        modifier.accept(pinStates.get(index));
+        modifier.accept(getPinState(index));
     }
 
     public ImmutableList<PinState> validate(List<PinState> pinStates) {
@@ -97,8 +101,16 @@ public class CofferStorageData implements BlockEntityDataUpdatePayload.StateUpda
             return active;
         }
 
+        public void flipActive() {
+            active = !active;
+        }
+
         public boolean isLocked() {
             return locked;
+        }
+
+        public void flipLocked() {
+            locked = !locked;
         }
     }
 }

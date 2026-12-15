@@ -53,8 +53,8 @@ public class CherubCultist extends CultistMonster {
     public static final float HEAL_AMOUNT = 4f;
     public static final int HEAL_INTERVAL = 60;
 
-    public static final int DISRUPTIVE_FLIGHT_INTERVAL = 40;
-    public static final int SCARED_DURATION = 100;
+    public static final int DISRUPTIVE_FLIGHT_INTERVAL = 60;
+    public static final int SCARED_DURATION = 160;
 
     protected long mostRecentHurt;
     protected long mostRecentSpell;

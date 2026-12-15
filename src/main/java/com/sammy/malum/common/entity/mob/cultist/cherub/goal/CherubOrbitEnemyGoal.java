@@ -23,6 +23,7 @@ public class CherubOrbitEnemyGoal extends Goal {
 
     private int flightTime;
     private int randomizedFlightInterval;
+    private int stockedRepositioning;
     private float orbitRate;
 
     public static CherubOrbitEnemyGoal aggressive(CherubCultist cherub, double speedModifier) {
@@ -67,17 +68,12 @@ public class CherubOrbitEnemyGoal extends Goal {
     @Override
     public void start() {
         var target = cherub.getTarget();
-        if (target != null) {
-            var moveControl = cherub.getMoveControl();
-            setRandomizedFlightInterval();
-            scrambleMovement(moveControl);
-            flyTowardsTarget(moveControl, target);
+        if (target == null) {
+            return;
         }
-    }
-
-    @Override
-    public void stop() {
-        super.stop();
+        var moveControl = cherub.getMoveControl();
+        scrambleMovement(moveControl);
+        flyTowardsTarget(moveControl, target);
     }
 
     @Override
@@ -88,32 +84,43 @@ public class CherubOrbitEnemyGoal extends Goal {
     @Override
     public void tick() {
         var target = cherub.getTarget();
-        if (target != null) {
-            var moveControl = cherub.getMoveControl();
-            flightTime++;
-            if (flightTime >= randomizedFlightInterval) {
-                scrambleMovement(moveControl);
-                setRandomizedFlightInterval();
-                flightTime = 0;
-            }
-            flyTowardsTarget(moveControl, target);
+        if (target == null) {
+            return;
         }
+        var moveControl = cherub.getMoveControl();
+        flightTime++;
+        if (flightTime >= randomizedFlightInterval) {
+            scrambleMovement(moveControl);
+            flightTime = 0;
+        }
+        flyTowardsTarget(moveControl, target);
     }
 
     public void flyTowardsTarget(CherubMoveControl moveControl, LivingEntity target) {
-        var vec3 = target.position().add(0, target.getBbHeight()/2f, 0);
-        moveControl.setWantedPosition(vec3.x, vec3.y, vec3.z, speedModifier);
-        moveControl.adjustOrbitAngle(a -> a + orbitRate);
+        var targetPosition = target.position().add(0, target.getBbHeight()/2f, 0);
+        float orbit = orbitRate;
+        double speed = speedModifier;
+
+        if (randomizedFlightInterval < 10) {
+            float delta = 1 - (randomizedFlightInterval / 10f);
+
+            orbit /= Easing.CIRC_IN_OUT.lerp(delta, 1f, 16f);
+            speed /= Easing.CIRC_OUT.lerp(delta, 1f, 4f);
+        }
+        moveControl.setWantedPosition(targetPosition.x, targetPosition.y, targetPosition.z, speed);
+        moveControl.stepAngle(orbit);
     }
 
     public void scrambleMovement(CherubMoveControl moveControl) {
         moveControl.setRandomOrbitOffset(orbitRadius);
         orbitRate = Easing.SINE_IN_OUT.asWeighedRandom(cherub.getRandom(), -0.05f, 0.05f);
-    }
 
-    public void setRandomizedFlightInterval() {
         float min = flightInterval * 0.8f;
-        float max = flightInterval * 1.2f;
+        float max = flightInterval * 1.8f;
         randomizedFlightInterval = Mth.floor(Easing.SINE_IN_OUT.asWeighedRandom(cherub.getRandom(), min, max));
+        if (stockedRepositioning > 0) {
+            randomizedFlightInterval /= 3;
+            stockedRepositioning--;
+        }
     }
 }
