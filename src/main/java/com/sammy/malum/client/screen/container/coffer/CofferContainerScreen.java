@@ -21,7 +21,7 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
     public CofferContainerScreen(CofferContainer container, Inventory inventory, Component title) {
         super(container, inventory, title);
         this.container = container;
-        this.imageWidth = 230;
+        this.imageWidth = 246;
         this.imageHeight = 256;
         this.inventoryLabelX = 43;
         this.inventoryLabelY = 162;
@@ -33,7 +33,7 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
         for (int i = 0; i < 5; i++) {
             int xPos = leftPos + 28;
             int yPos = topPos + 39 + 18 * i;
-            addRenderableWidget(new CofferPinButton(this, xPos, yPos, i));
+//            addRenderableWidget(new CofferPinButton(this, xPos, yPos, i));
         }
     }
 
