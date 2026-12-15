@@ -1,11 +1,7 @@
 package com.sammy.malum.client.screen.container.coffer;
 
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.common.block.curiosities.artifice.elemental.ElementalArtificeUpdateData;
-import com.sammy.malum.common.block.storage.coffer.CofferBlockEntity;
 import com.sammy.malum.common.block.storage.coffer.CofferStorageData;
-import com.sammy.malum.common.payloads.block.coffer.CofferStateUpdatePayload;
-import com.sammy.malum.common.payloads.block.waveform.GustGizmoStateUpdatePayload;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -14,19 +10,20 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 public class CofferPinButton extends AbstractButton {
 
-    private static final ResourceLocation PIN_OFF = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin_disabled.png");
-    private static final ResourceLocation PIN_ON = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin_enabled.png");
+    private static final ResourceLocation PIN = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin.png");
+    private static final ResourceLocation PIN_HOVERED = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin_hovered.png");
+    private static final ResourceLocation PIN_ACTIVE = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin_active.png");
+    private static final ResourceLocation PIN_ACTIVE_HOVERED = MalumMod.malumPath("textures/gui/container/coffer/coffer_pin_active_hovered.png");
 
     private final CofferContainerScreen screen;
     private final int index;
 
     protected CofferPinButton(CofferContainerScreen screen, int x, int y, int index) {
-        super(x, y, 15, 11, CommonComponents.EMPTY);
+        super(x, y, 10, 10, CommonComponents.EMPTY);
         this.screen = screen;
         this.index = index;
     }
@@ -35,9 +32,8 @@ public class CofferPinButton extends AbstractButton {
     public void onPress() {
         var pinData = screen.getStateData();
         pinData.modifyPin(index, CofferStorageData.PinState::flipActive);
-        //TODO: This is a bit ineffective, we're sending the entire updated pin data which consists of 90% the same exact data already on the server
-        // Ideally our payload would instead communicate an index and an operation and that is it, the server would resolve everything else on its own
-        PacketDistributor.sendToServer(new CofferStateUpdatePayload(screen.container.blockEntity.getBlockPos(), pinData));
+        screen.updateCofferState();
+        screen.notifyServer();
     }
 
     @Override
@@ -50,24 +46,14 @@ public class CofferPinButton extends AbstractButton {
         var pinData = screen.getStateData();
         var state = pinData.getPinState(index);
         boolean isActive = state.isActive();
-        var texture = isActive ? PIN_ON : PIN_OFF;
 
-        int xOffset = -2;
-        int yOffset = 1;
+        var texture = isActive ? (isHovered ? PIN_ACTIVE_HOVERED : PIN_ACTIVE) : (isHovered ? PIN_HOVERED : PIN);
 
-        if (isActive) {
-            xOffset += 4;
-        }
+        int yPos = getY();
         if (isHovered) {
-            yOffset -= 1;
+            yPos -= 1;
         }
-        for (int i = 0; i < index; i++) {
-            if (pinData.getPinState(i).isActive()) {
-                yOffset += 2;
-            }
-        }
-
-        guiGraphics.blit(texture, getX() + xOffset, getY() + yOffset, 0, 0, 15, 11, 15, 11  );
+        guiGraphics.blit(texture, getX(), yPos, 0, 0, 10, 10, 10, 10);
     }
 
     @Override

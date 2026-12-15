@@ -9,6 +9,7 @@ import com.sammy.malum.common.payloads.block.BlockEntityDataUpdatePayload;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -72,6 +73,10 @@ public class CofferStorageData implements BlockEntityDataUpdatePayload.StateUpda
             builder.add(new PinState());
         }
         return builder.build();
+    }
+
+    public boolean[] createPinArray() {
+        return ArrayUtils.toPrimitive(pinStates.stream().map(PinState::isActive).toArray(Boolean[]::new));
     }
 
     public static class PinState {

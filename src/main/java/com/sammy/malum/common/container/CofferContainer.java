@@ -1,6 +1,7 @@
 package com.sammy.malum.common.container;
 
 import com.sammy.malum.common.block.storage.coffer.CofferBlockEntity;
+import com.sammy.malum.common.block.storage.coffer.CofferStorageData;
 import com.sammy.malum.registry.common.MalumContainers;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,7 +25,7 @@ public class CofferContainer extends LodestoneBlockEntityContainer<CofferBlockEn
             var itemHandler = getItemStackHandler();
             for (int i = 0; i < itemHandler.getSlotCount(); i++) {
                 int x = 42 + (i % 9) * 18;
-                int y = 34 + (i / 9) * 18;
+                int y = 35 + (i / 9) * 18;
                 addSlot(i, x, y);
             }
         }
@@ -45,10 +46,13 @@ public class CofferContainer extends LodestoneBlockEntityContainer<CofferBlockEn
         return blockEntity.getInventory();
     }
 
-    public boolean isPinPressed(int index) {
+    public CofferStorageData getStateData() {
+        return blockEntity.getStateData();
+    }
+
+    public boolean[] createPinArray() {
         var stateData = blockEntity.getStateData();
-        var pinState = stateData.getPinState(index);
-        return pinState.isActive();
+        return stateData.createPinArray();
     }
 
     @Override

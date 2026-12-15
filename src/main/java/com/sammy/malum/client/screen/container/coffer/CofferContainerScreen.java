@@ -4,11 +4,14 @@ import com.sammy.malum.MalumMod;
 import com.sammy.malum.client.screen.container.AbstractMalumContainerScreen;
 import com.sammy.malum.common.block.storage.coffer.CofferStorageData;
 import com.sammy.malum.common.container.CofferContainer;
+import com.sammy.malum.common.payloads.block.coffer.CofferStateUpdatePayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.NotNull;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 
 public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferContainer> {
@@ -17,6 +20,7 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
     private static final ResourceLocation ROW = MalumMod.malumPath("textures/gui/container/coffer/coffer_row.png");
 
     protected final CofferContainer container;
+    protected final CofferPinButton[] buttons = new CofferPinButton[5];
 
     public CofferContainerScreen(CofferContainer container, Inventory inventory, Component title) {
         super(container, inventory, title);
@@ -27,39 +31,56 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
         this.inventoryLabelY = 162;
     }
 
+    public void updateCofferState() {
+        for (int i = 0; i < 5; i++) {
+            var button = buttons[i];
+            var result = countPins(i, true);
+            int yPos = topPos + 45 + 18 * i;
+            yPos += result.pinsAbove() * 2;
+            yPos -= result.pinsBelow() * 2;
+            button.setY(yPos);
+        }
+    }
+
+    public void notifyServer() {
+        //TODO: This is a bit ineffective, we're sending the entire updated pin data which consists of 90% the same exact data already on the server
+        // Ideally our payload would instead communicate a pin index and an enum defining the desired operation and that is it, the server would resolve everything else on its own
+        PacketDistributor.sendToServer(new CofferStateUpdatePayload(container.blockEntity.getBlockPos(), getStateData()));
+    }
+
     @Override
     protected void init() {
         super.init();
         for (int i = 0; i < 5; i++) {
-            int xPos = leftPos + 28;
-            int yPos = topPos + 39 + 18 * i;
-//            addRenderableWidget(new CofferPinButton(this, xPos, yPos, i));
+            int xPos = leftPos + 207;
+            int yPos = topPos + 45 + 18 * i;
+            var button = new CofferPinButton(this, xPos, yPos, i);
+            addRenderableWidget(button);
+            buttons[i] = button;
         }
+        updateCofferState();
     }
 
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
         super.renderBg(guiGraphics, partialTick, mouseX, mouseY);
-        int passedGroups = 0;
-        int xPos = leftPos + 39;
-        int yPos = topPos + 26;
+        int xPos = leftPos + 40;
+        int yPos = topPos + 33;
         int yStep = 2;
 
         var builder = VFXBuilders.createScreen()
                 .setShader(GameRenderer::getPositionTexShader)
                 .setTexture(ROW);
-        for (int i = 0; i < 6; i++) {
-            boolean header = i == 0 || container.isPinPressed(i-1);
-            boolean tail = i == 5 || container.isPinPressed(i);
+        for (int pinIndex = 0; pinIndex < 6; pinIndex++) {
+            var result = countPins(pinIndex, false);
 
-            int finalYPos = yPos + 18 * i + passedGroups * yStep;
+            int finalYPos = yPos + 18 * pinIndex;
+            finalYPos += result.pinsAbove * yStep;
+            finalYPos -= result.pinsBelow * yStep;
             int trimming = 2;
-            if (header) {
+            if (result.isHeader) {
                 trimming = 0;
-                passedGroups++;
-            }
-            if (tail) {
-                passedGroups++;
+                finalYPos -= 2;
             }
 
 
@@ -71,6 +92,36 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
         }
     }
 
+    public @NotNull CofferContainerScreen.CountedPins countPins(int index, boolean pinMode) {
+        var data = getStateData();
+        var pinArray = data.createPinArray();
+        int pressedAbove = 0;
+        int pressedBelow = 0;
+        for (int pinIndex = 0; pinIndex < pinArray.length; pinIndex++) {
+            if (!pinArray[pinIndex]) {
+                continue;
+            }
+            if (pinMode) {
+                if (pinIndex > index) {
+                    pressedBelow++;
+                }
+                else if (pinIndex < index) {
+                    pressedAbove++;
+                }
+                continue;
+            }
+
+            if (pinIndex >= index) {
+                pressedBelow++;
+            }
+            else {
+                pressedAbove++;
+            }
+        }
+        boolean isHeader = index == 0 || pinArray[index-1];
+        return new CountedPins(pressedAbove, pressedBelow, isHeader);
+    }
+
     @Override
     public ResourceLocation getBackgroundTexture() {
         return TEXTURE;
@@ -78,5 +129,8 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
 
     public CofferStorageData getStateData() {
         return container.blockEntity.getStateData();
+    }
+
+    public record CountedPins(int pinsAbove, int pinsBelow, boolean isHeader) {
     }
 }
