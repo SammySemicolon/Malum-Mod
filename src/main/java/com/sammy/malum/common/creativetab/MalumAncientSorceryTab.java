@@ -36,6 +36,7 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
                         .addItems(
                                 Artifice.ARTIFICERS_CLAW,
                                 Artifice.CONJUNCTURE_CRYSTALLARIUM,
+                                Artifice.ALCHEMICAL_FURNACE,
                                 Artifice.WAVECHARGER,
                                 Artifice.WAVEBANKER,
                                 Artifice.WAVEMAKER,

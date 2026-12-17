@@ -3,7 +3,7 @@ package com.sammy.malum.common.block.storage.stand;
 import com.sammy.malum.common.block.storage.MalumItemHolderItemDisplayData;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 public class ItemStandDisplayData extends MalumItemHolderItemDisplayData {
 

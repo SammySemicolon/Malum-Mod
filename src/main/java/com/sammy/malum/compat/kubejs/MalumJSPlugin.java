@@ -3,7 +3,7 @@ package com.sammy.malum.compat.kubejs;
 import com.sammy.malum.common.recipe.spirit_repair.*;
 import com.sammy.malum.compat.kubejs.component.*;
 import com.sammy.malum.compat.kubejs.wrapper.*;
-import com.sammy.malum.core.systems.recipe.*;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import dev.latvian.mods.kubejs.plugin.*;
 import dev.latvian.mods.kubejs.recipe.component.*;
 import dev.latvian.mods.kubejs.script.*;

@@ -1,11 +1,11 @@
 package com.sammy.malum.client.screen.waveform;
 
 import com.mojang.blaze3d.platform.*;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.ElementalArtificeTinkeringInfo;
-import com.sammy.malum.common.payloads.waveform.*;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.ElementalArtificeUpdateData;
+import com.sammy.malum.common.payloads.block.waveform.GustGizmoStateUpdatePayload;
 import com.sammy.malum.core.handlers.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
@@ -36,8 +36,8 @@ public class GustGizmoConfigurationScreen extends AbstractValueConfigurationScre
     public GustGizmoConfigurationScreen(GustIgniterBlockEntity gustIgniter, boolean isTunnel) {
         super(getTitleComponent(gustIgniter), 180+DIAL_WIDTH, 60+DIAL_HEIGHT, DIAL_WIDTH, DIAL_HEIGHT);
         this.gustIgniter = gustIgniter;
-        this.strength = gustIgniter.strength;
-        this.modified = gustIgniter.modified;
+        this.strength = gustIgniter.getStateData().getStrength();
+        this.modified = gustIgniter.getStateData().isModified();
     }
 
     @Override
@@ -60,7 +60,7 @@ public class GustGizmoConfigurationScreen extends AbstractValueConfigurationScre
 
     @Override
     protected void notifyServer(boolean isOpen) {
-        PacketDistributor.sendToServer(new GustGizmoStateUpdatePayload(gustIgniter.getBlockPos(), isOpen, new ElementalArtificeTinkeringInfo(strength, modified)));
+        PacketDistributor.sendToServer(new GustGizmoStateUpdatePayload(gustIgniter.getBlockPos(), new ElementalArtificeUpdateData(strength, modified, isOpen)));
     }
 
     @Override

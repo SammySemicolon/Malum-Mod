@@ -8,7 +8,8 @@
     "malum:hanging_soulwood_leaves",
     "malum:block_of_hex_ash",
     "malum:block_of_void_salts",
-    "malum:columnar_blight",
-    "malum:blighted_earth"
+    "malum:blighted_earth",
+    "malum:tangled_blight",
+    "malum:columnar_blight"
   ]
 }

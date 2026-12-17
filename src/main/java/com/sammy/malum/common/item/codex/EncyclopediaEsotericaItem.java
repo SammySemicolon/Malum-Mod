@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.neoforged.api.distmarker.*;
+import org.jetbrains.annotations.NotNull;
 import team.lodestar.lodestone.handlers.screenparticle.*;
 import team.lodestar.lodestone.modules.rendering.particle.standard.screen.*;
 
@@ -17,11 +18,11 @@ public class EncyclopediaEsotericaItem extends EncyclopediaArcanaItem implements
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         player.swing(hand);
         if (level.isClientSide) {
             ItemStack stack = player.getItemInHand(hand);
-            ProgressionScreenHolder.getAppropriateCodexScreen().openCodexViaItem(true);
+            ProgressionScreenHolder.getAppropriateCodexScreen(ProgressionScreenHolder::isAccessibleFromEsoterica, VoidProgressionScreen.SCREEN).openCodexViaItem(true);
             return InteractionResultHolder.success(stack);
         }
         return super.use(level, player, hand);

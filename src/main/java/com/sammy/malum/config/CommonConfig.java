@@ -37,7 +37,7 @@ public class CommonConfig extends LodestoneConfig {
             builder.comment("Whether entities without spirit jsons will use the default spirit data for their category.")
                     .define("default_spirit_values", true)));
 
-    public ConfigValueHolder<Integer> soulWardRecoveryDuration = create("soul_ward", (builder ->
+    public ConfigValueHolder<Integer> soulWardRecoveryInterval = create("soul_ward", (builder ->
             builder.comment("Base time in ticks it takes for one point of soul ward to recover.")
                     .define("soul_ward_recovery_interval", 100)));
 
@@ -48,6 +48,10 @@ public class CommonConfig extends LodestoneConfig {
     public ConfigValueHolder<Double> soulWardMagicAbsorption = create("soul_ward", (builder ->
             builder.comment("The absorption ratio of magic damage types by soul ward.")
                     .defineInRange("soul_ward_magic_absorption", 1.0, 0, 1)));
+
+    public ConfigValueHolder<Integer> wandChargeRecoveryInterval = create("wand_charge", (builder ->
+            builder.comment("Base time in ticks it takes for one point of wand charge to recover.")
+                    .define("wand_charge_recovery_interval", 80)));
 
     public ConfigValueHolder<Integer> malignantAegisRate = create("malignant_aegis", (builder ->
             builder.comment("Base time in ticks it takes for one point of malignant aegis to recover.")

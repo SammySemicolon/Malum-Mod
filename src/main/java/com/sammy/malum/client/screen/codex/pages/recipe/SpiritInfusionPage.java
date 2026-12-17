@@ -4,15 +4,11 @@ import com.sammy.malum.client.screen.codex.helper.*;
 import com.sammy.malum.client.screen.codex.screens.CodexEntryScreen;
 import com.sammy.malum.common.data.component.SoulwovenBannerPatternDataComponent;
 import com.sammy.malum.common.recipe.SpiritInfusionRecipe;
-import com.sammy.malum.core.systems.recipe.SpiritBasedRecipeInput;
-import com.sammy.malum.core.systems.recipe.SpiritIngredient;
-import com.sammy.malum.core.systems.registry.SpiritHolder;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
-import com.sammy.malum.core.systems.spirit.SpiritLike;
 import com.sammy.malum.registry.common.recipe.*;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.*;
-import net.minecraft.resources.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.*;
 

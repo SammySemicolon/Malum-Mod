@@ -2,9 +2,9 @@ package com.sammy.malum.client.renderer.block;
 
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.*;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.ElementalArtificeBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.base.ElementalArtificeBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelBlockEntity;
 import com.sammy.malum.registry.client.*;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
@@ -13,13 +13,10 @@ import net.minecraft.core.*;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
 import org.joml.*;
-import team.lodestar.lodestone.handlers.*;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
 import team.lodestar.lodestone.registry.client.*;
-import team.lodestar.lodestone.systems.rendering.*;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
-import team.lodestar.lodestone.systems.rendering.rendeertype.*;
 import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
 
 import static com.sammy.malum.core.handlers.WindTunnelHandler.MAX_STRENGTH;

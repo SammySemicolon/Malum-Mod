@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "malum:block/building/soulwood/vertical_soulwood_planks3",
-    "side": "malum:block/building/soulwood/vertical_soulwood_planks3",
-    "top": "malum:block/building/soulwood/vertical_soulwood_planks3"
-  }
-}

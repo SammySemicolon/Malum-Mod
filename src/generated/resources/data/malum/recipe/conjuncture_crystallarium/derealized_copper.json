@@ -6,13 +6,13 @@
     "int_property_name": "stage"
   },
   "input": {
-    "item": "minecraft:raw_copper"
+    "tag": "c:ores/copper"
   },
   "metal_data": {
     "id": "copper",
     "nuggetForm": "c:nuggets/copper"
   },
-  "processing_time": 200,
+  "processing_time": 600,
   "results": [
     {
       "item": {

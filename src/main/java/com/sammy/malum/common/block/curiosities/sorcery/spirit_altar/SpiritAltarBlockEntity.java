@@ -4,7 +4,7 @@ import com.sammy.malum.common.block.MalumBlockItemStackHandler;
 import com.sammy.malum.common.block.storage.IMalumSpecialItemAccessPoint;
 import com.sammy.malum.common.block.storage.MalumItemHolderItemDisplayData;
 import com.sammy.malum.common.recipe.SpiritInfusionRecipe;
-import com.sammy.malum.core.systems.recipe.SpiritBasedRecipeInput;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
 import com.sammy.malum.registry.common.MalumParticleEffectTypes;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;
@@ -32,7 +32,8 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.helpers.block.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
-import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackMultiHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.ItemStackMultiHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSearch;
 
 import javax.annotation.Nullable;
@@ -62,9 +63,9 @@ public class SpiritAltarBlockEntity extends LodestoneBlockEntity implements IInv
 
     public SpiritAltarBlockEntity(LodestoneBlockEntityType<? extends SpiritAltarBlockEntity> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).noSpirits().onContentsChanged(this::recalculateRecipes).build();
-        extrasInventory = MalumBlockItemStackHandler.create(this, 32).noSpirits().build();
-        spiritInventory = MalumBlockItemStackHandler.create(this, 9).onlySpirits().onContentsChanged(this::recalculateRecipes).build();
+        inventory = MalumBlockItemStackHandler.create(this).noSpirits().onContentsChanged(this::recalculateRecipes).build();
+        extrasInventory = MalumBlockItemStackHandler.create(this).setSlotCount(32).noSpirits().build();
+        spiritInventory = MalumBlockItemStackHandler.create(this).setSlotCount(9).onlySpirits().onContentsChanged(this::recalculateRecipes).build();
 
         inventory.attachDisplayData(MalumItemHolderItemDisplayData::new);
         spiritInventory.attachDisplayData(SpiritAltarSpiritDisplayData::new);

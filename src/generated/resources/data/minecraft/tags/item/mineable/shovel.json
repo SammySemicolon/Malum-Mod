@@ -2,7 +2,8 @@
   "values": [
     "malum:block_of_rotting_essence",
     "malum:block_of_living_flesh",
-    "malum:columnar_blight",
-    "malum:blighted_earth"
+    "malum:blighted_earth",
+    "malum:tangled_blight",
+    "malum:columnar_blight"
   ]
 }

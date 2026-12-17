@@ -1,0 +1,19 @@
+{
+  "type": "malum:ore_derealization",
+  "conditions": {
+    "predicate_type": "minecraft:tag_match",
+    "tag": "c:ores/aluminium"
+  },
+  "crystal_to_grow": {
+    "block": "malum:soulstone_bud",
+    "int_operation": "add",
+    "int_property_name": "stage"
+  },
+  "metal_data": {
+    "id": "aluminium",
+    "nuggetForm": "c:nuggets/aluminium"
+  },
+  "result": {
+    "Name": "malum:derealized_aluminium_ore"
+  }
+}

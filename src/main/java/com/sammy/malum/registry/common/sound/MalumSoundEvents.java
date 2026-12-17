@@ -80,17 +80,17 @@ public class MalumSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> AVARICE_FORTUNE = registerVariable("avarice_grants_fortune");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_WARD_HIT = registerVariable("soul_ward_absorbs_damage");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_WARD_GROW = registerVariable("soul_ward_grows");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_WARD_FULLY_CHARGED = registerVariable("soul_ward_charge_completed");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_WARD_GAIN = registerVariable("soul_ward_grows");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_WARD_FULL = registerVariable("soul_ward_charge_completed");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_WARD_DEPLETE = registerVariable("soul_ward_disintegrates");
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAND_CHARGE_GAIN = registerVariable("wand_charge_gained");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAND_CHARGE_FULL = registerVariable("wand_charges_fully_replenished");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> MALIGNANT_AEGIS_HIT = registerVariable("malignant_aegis_nullifies_damage");
     public static final DeferredHolder<SoundEvent, SoundEvent> MALIGNANT_AEGIS_GROW = registerVariable("malignant_aegis_grows");
     public static final DeferredHolder<SoundEvent, SoundEvent> MALIGNANT_AEGIS_FULLY_CHARGED = registerVariable("malignant_aegis_charge_completed");
     public static final DeferredHolder<SoundEvent, SoundEvent> MALIGNANT_AEGIS_DEPLETE = registerVariable("malignant_disintegrates");
-
-    public static final DeferredHolder<SoundEvent, SoundEvent> SPELL_CHARGE_GROW = registerVariable("spell_charge_grow");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SPELL_CHARGE_FULL = registerVariable("spell_charge_full");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> OAKEN_MIGHT_HIT = registerVariable("oaken_might_takes_effect");
 

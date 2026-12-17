@@ -399,8 +399,7 @@
       "malum:codex/book_swtnr_evil6",
       "malum:codex/book_swtnr_evil7",
       "malum:codex/book_swtnr_evil8"
-    ],
-    "subtitle": "malum.subtitle.arcana_sweetener_evil"
+    ]
   },
   "arcana_sweetener_normal": {
     "sounds": [
@@ -412,8 +411,7 @@
       "malum:codex/book_swtnr_normal6",
       "malum:codex/book_swtnr_normal7",
       "malum:codex/book_swtnr_normal8"
-    ],
-    "subtitle": "malum.subtitle.arcana_sweetener_normal"
+    ]
   },
   "arcana_transition_evil": {
     "sounds": [
@@ -10931,24 +10929,6 @@
     ],
     "subtitle": "malum.subtitle.spark_unwoven"
   },
-  "spell_charge_full": {
-    "sounds": [
-      "malum:curiosities/effects/spell_charge/charge_full1",
-      "malum:curiosities/effects/spell_charge/charge_full2",
-      "malum:curiosities/effects/spell_charge/charge_full3",
-      "malum:curiosities/effects/spell_charge/charge_full4"
-    ],
-    "subtitle": "malum.subtitle.spell_charge_full"
-  },
-  "spell_charge_grow": {
-    "sounds": [
-      "malum:curiosities/effects/spell_charge/charge1",
-      "malum:curiosities/effects/spell_charge/charge2",
-      "malum:curiosities/effects/spell_charge/charge3",
-      "malum:curiosities/effects/spell_charge/charge4"
-    ],
-    "subtitle": "malum.subtitle.spell_charge_grow"
-  },
   "spellweaving_tool_dampened": {
     "sounds": [
       "malum:curiosities/spellweaving/dampen_tool1",
@@ -12570,6 +12550,24 @@
       "malum:curiosities/gear/trinkets/starved/nom4"
     ],
     "subtitle": "malum.subtitle.voracious_ring_feeds"
+  },
+  "wand_charge_gained": {
+    "sounds": [
+      "malum:curiosities/effects/spell_charge/charge1",
+      "malum:curiosities/effects/spell_charge/charge2",
+      "malum:curiosities/effects/spell_charge/charge3",
+      "malum:curiosities/effects/spell_charge/charge4"
+    ],
+    "subtitle": "malum.subtitle.wand_charge_gained"
+  },
+  "wand_charges_fully_replenished": {
+    "sounds": [
+      "malum:curiosities/effects/spell_charge/charge_full1",
+      "malum:curiosities/effects/spell_charge/charge_full2",
+      "malum:curiosities/effects/spell_charge/charge_full3",
+      "malum:curiosities/effects/spell_charge/charge_full4"
+    ],
+    "subtitle": "malum.subtitle.wand_charges_fully_replenished"
   },
   "warping_engine_reverberates": {
     "sounds": [

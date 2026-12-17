@@ -1,7 +1,6 @@
 package com.sammy.malum.datagen;
 
 import com.sammy.malum.common.data.map.*;
-import com.sammy.malum.datagen.set.MalumMetallicsDatagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DataMapProvider;
@@ -23,7 +22,6 @@ public class MalumDataMapDatagen extends DataMapProvider {
 
     @Override
     protected void gather(HolderLookup.Provider provider) {
-        MalumMetallicsDatagen.MALUM.addSoulstoneConversions(builder(SOULSTONE_ORE_CONVERSION));
 
         builder(TOTEM_POLE_CONVERSION)
                 .add(RUNEWOOD_SET.log.block(), new TotemPoleConversionMap(Totemancy.RUNEWOOD_TOTEM_POLE), false)
@@ -57,10 +55,10 @@ public class MalumDataMapDatagen extends DataMapProvider {
 
 
         builder(NeoForgeDataMaps.FURNACE_FUELS)
-                .add(ARCANE_CHARCOAL, new FurnaceFuel(32000), false)
-                .add(CompactBlocks.BLOCK_OF_ARCANE_CHARCOAL.item(), new FurnaceFuel(288000), false)
+                .add(ARCANE_CHARCOAL, new FurnaceFuel(3200), false)
+                .add(CompactBlocks.BLOCK_OF_ARCANE_CHARCOAL.item(), new FurnaceFuel(32000), false)
                 .add(PYRE_NUCLEUS, new FurnaceFuel(32000), false)
-                .add(CompactBlocks.BLOCK_OF_PYRE_NUCLEI.item(), new FurnaceFuel(288000), false);
+                .add(CompactBlocks.BLOCK_OF_PYRE_NUCLEI.item(), new FurnaceFuel(320000), false);
 
     }
 }

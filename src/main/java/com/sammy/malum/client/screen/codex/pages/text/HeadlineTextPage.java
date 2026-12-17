@@ -16,11 +16,11 @@ public class HeadlineTextPage extends BookPage implements IGizmoHolder {
 
     protected final String id;
 
-    public static HeadlineTextPage headlineText(String text) {
+    public static HeadlineTextPage headline(String text) {
         return new HeadlineTextPage(text, text +".1");
     }
 
-    public static HeadlineTextPage headlineText(String headline, String text) {
+    public static HeadlineTextPage headline(String headline, String text) {
         return new HeadlineTextPage(headline, text);
     }
 

@@ -20,7 +20,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import team.lodestar.lodestone.modules.toolkit.blockentity.IInventoryCapabilityProvider;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 
 import static com.sammy.malum.common.block.curiosities.sorcery.wand_tinkerer.WandTinkererContainer.WAND_TINKERER;
 
@@ -31,19 +31,15 @@ public class WandTinkererBlockEntity extends LodestoneBlockEntity implements IIn
 
     public WandTinkererBlockEntity(LodestoneBlockEntityType<? extends WandTinkererBlockEntity> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        wandSlot = MalumBlockItemStackHandler.create(this, 1).setInputPredicate(this::isStaff).limitItemSize(1).build();
-        wandOutput = MalumBlockItemStackHandler.create(this, 1).limitItemSize(1).build();
+        wandSlot = MalumBlockItemStackHandler.create(this).setInsertCondition(this::isStaff).limitItemSize(1).build();
+        wandOutput = MalumBlockItemStackHandler.create(this).limitItemSize(1).build();
     }
 
     public WandTinkererBlockEntity(BlockPos pos, BlockState state) {
         this(MalumBlockEntities.WAND_TINKERER.get(), pos, state);
     }
 
-    public boolean isStaff(LodestoneItemStackHandler handler, ItemStack stack) {
-        var presentStacks = handler.getNonEmptyStacks();
-        if (presentStacks.isEmpty()) {
-            return true;
-        }
+    public boolean isStaff(ItemStack stack) {
         return stack.getItem() instanceof AbstractWandItem;
     }
 

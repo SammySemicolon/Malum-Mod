@@ -4,6 +4,7 @@ import com.sammy.malum.common.entity.mob.cultist.CultistMoveControl;
 import it.unimi.dsi.fastutil.floats.Float2FloatFunction;
 import net.minecraft.util.Mth;
 import org.joml.Vector3d;
+import team.lodestar.lodestone.helpers.DataHelper;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 
 public class CherubMoveControl extends CultistMoveControl {
@@ -19,11 +20,22 @@ public class CherubMoveControl extends CultistMoveControl {
     }
 
     public void setRandomOrbitOffset(float distance) {
+        setRandomOrbitOffset(distance, 6.28f);
+    }
+
+    public void setRandomOrbitOffset(float distance, float step) {
         var random = mob.getRandom();
-        float angle = random.nextFloat() * 6.28f;
+        float targetAngle = random.nextFloat() * 6.28f;
+        float angle = DataHelper.approach(orbitAngle, targetAngle, step);
         float half = distance * 0.5f;
-        float y = Easing.QUAD_IN_OUT.asWeighedRandom(random, -half, half);
+        float y = Easing.QUAD_IN_OUT.asWeighedRandom(random, 0, half);
         setOrbitOffset(distance, y, angle);
+    }
+
+    public void setOrbitAngle(float angle) {
+        if (isOrbit) {
+            setOrbitOffset(hOrbitDistance, vOrbitDistance, angle);
+        }
     }
 
     public void setOrbitOffset(double horizontal, double vertical, float angle) {
@@ -36,14 +48,13 @@ public class CherubMoveControl extends CultistMoveControl {
         isOrbit = true;
     }
 
-    public void adjustOrbitAngle(Float2FloatFunction modifier) {
-        adjustOrbitAngle(modifier.apply(orbitAngle));
+
+    public void stepAngle(float step) {
+        setOrbitAngle(orbitAngle + step);
     }
 
-    public void adjustOrbitAngle(float angle) {
-        if (isOrbit) {
-            setOrbitOffset(hOrbitDistance, vOrbitDistance, angle);
-        }
+    public void adjustOrbitAngle(Float2FloatFunction modifier) {
+        setOrbitAngle(modifier.apply(orbitAngle));
     }
 
     public void setOffset(double x, double y, double z) {

@@ -1,25 +1,58 @@
 {
   "variants": {
-    "color=0": {
+    "base=false,color=0": {
       "model": "malum:block/hanging_azure_runewood_leaves0"
     },
-    "color=1": {
+    "base=false,color=1": {
       "model": "malum:block/hanging_azure_runewood_leaves1"
     },
-    "color=2": {
+    "base=false,color=2": {
       "model": "malum:block/hanging_azure_runewood_leaves2"
     },
-    "color=3": {
+    "base=false,color=3": {
       "model": "malum:block/hanging_azure_runewood_leaves3"
     },
-    "color=4": {
+    "base=false,color=4": {
       "model": "malum:block/hanging_azure_runewood_leaves4"
     },
-    "color=5": {
+    "base=false,color=5": {
       "model": "malum:block/hanging_azure_runewood_leaves5"
     },
-    "color=6": {
+    "base=false,color=6": {
       "model": "malum:block/hanging_azure_runewood_leaves6"
+    },
+    "base=false,color=7": {
+      "model": "malum:block/hanging_azure_runewood_leaves7"
+    },
+    "base=false,color=8": {
+      "model": "malum:block/hanging_azure_runewood_leaves8"
+    },
+    "base=true,color=0": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves0"
+    },
+    "base=true,color=1": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves1"
+    },
+    "base=true,color=2": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves2"
+    },
+    "base=true,color=3": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves3"
+    },
+    "base=true,color=4": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves4"
+    },
+    "base=true,color=5": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves5"
+    },
+    "base=true,color=6": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves6"
+    },
+    "base=true,color=7": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves7"
+    },
+    "base=true,color=8": {
+      "model": "malum:block/base_hanging_azure_runewood_leaves8"
     }
   }
 }

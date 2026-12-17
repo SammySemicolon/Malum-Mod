@@ -14,7 +14,7 @@ public class ArcanaProgressionScreen extends AbstractProgressionCodexScreen {
 
     public static final ResourceLocation BACKGROUND_TEXTURE = malumPath("textures/gui/book/background.png");
 
-    public static final ProgressionScreenHolder<ArcanaProgressionScreen> SCREEN = new ProgressionScreenHolder<>(ArcanaProgressionScreen::new, MalumSoundEvents.ARCANA_TRANSITION_NORMAL);
+    public static final ProgressionScreenHolder<ArcanaProgressionScreen> SCREEN = new ProgressionScreenHolder<>(ArcanaProgressionScreen::new, MalumSoundEvents.ARCANA_TRANSITION_NORMAL).setAccessibleFromEsoterica();
 
     protected ArcanaProgressionScreen() {
         super(MalumSoundEvents.ARCANA_SWEETENER_NORMAL, 1024, 2560);
@@ -22,7 +22,7 @@ public class ArcanaProgressionScreen extends AbstractProgressionCodexScreen {
 
     @Override
     public List<BookChapter> getChapters() {
-        return List.of(CodexCommons.INTRODUCTION);
+        return List.of(CodexCommons.INTRODUCTION, CodexCommons.CHRONICLES_OF_THE_VOID);
     }
 
     @Override

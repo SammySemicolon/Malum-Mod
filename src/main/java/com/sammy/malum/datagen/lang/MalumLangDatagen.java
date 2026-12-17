@@ -11,6 +11,8 @@ import com.sammy.malum.core.systems.registry.*;
 import com.sammy.malum.core.systems.rite.effect.SpiritRiteEffectTag;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import com.sammy.malum.core.systems.spirit.SpiritTextData;
+import com.sammy.malum.datagen.lang.codex.CodexLangDatagen;
+import com.sammy.malum.datagen.lang.codex.IntroductionChapterLangDatagen;
 import com.sammy.malum.datagen.lang.effect.*;
 import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.MalumContent;
@@ -63,7 +65,7 @@ public class MalumLangDatagen extends LanguageProvider {
         GeasEffectLangDatagen.addTranslations();
         ItemEffectLangDatagen.addTranslations();
 
-        add("container.malum.magehand_coffer", "Magehand Coffer");
+        add("container.malum.alchemical_furnace", "Alchemical Furnace");
         add("container.malum.wand_tinkerer", "Wand Tinkerer");
         add("container.malum.conjuncture_crystallarium", "Conjuncture Crystallarium");
 

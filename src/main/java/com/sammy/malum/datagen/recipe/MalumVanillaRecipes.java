@@ -132,7 +132,7 @@ public class MalumVanillaRecipes implements IConditionBuilder {
         shapeless(RecipeCategory.MISC, AZOIC_SAPBALL).requires(AZOIC_SAP_BOTTLE).requires(WHEAT).unlockedBy("has_azoic_sap", has(AZOIC_SAP_BOTTLE)).save(output);
 
         //BLIGHT
-        shapeless(RecipeCategory.MISC, BLIGHT).requires(BLIGHTED_GUNK).unlockedBy("has_blight", hasBlight).save(output);
+        shapeless(RecipeCategory.MISC, INVASIVE_BLIGHT).requires(BLIGHTED_GUNK).unlockedBy("has_blight", hasBlight).save(output);
         shaped(RecipeCategory.MISC, BLIGHTED_EARTH)
                 .define('X', BLIGHTED_GUNK)
                 .pattern("XX")

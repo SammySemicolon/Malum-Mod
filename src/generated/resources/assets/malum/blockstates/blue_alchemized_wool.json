@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
+    "facing=down": {
+      "model": "malum:block/blue_alchemized_wool",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "malum:block/blue_alchemized_wool",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "malum:block/blue_alchemized_wool",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "malum:block/blue_alchemized_wool",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
       "model": "malum:block/blue_alchemized_wool"
+    },
+    "facing=west": {
+      "model": "malum:block/blue_alchemized_wool",
+      "x": 90,
+      "y": 270
     }
   }
 }

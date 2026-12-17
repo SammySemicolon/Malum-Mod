@@ -1,0 +1,45 @@
+{
+	"parent": "block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "#hanging_leaves"
+	},
+	"elements": [
+		{
+			"from": [11, 0, 0],
+			"to": [11, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-3, 0, 0]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#hanging_leaves"},
+				"west": {"uv": [16, 0, 0, 16], "texture": "#hanging_leaves"}
+			}
+		},
+		{
+			"from": [5, 0, 0],
+			"to": [5, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, 0, 0]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#hanging_leaves"},
+				"west": {"uv": [16, 0, 0, 16], "texture": "#hanging_leaves"}
+			}
+		},
+		{
+			"from": [0, 0, 5],
+			"to": [16, 16, 5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 3]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#hanging_leaves"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#hanging_leaves"}
+			}
+		},
+		{
+			"from": [0, 0, 11],
+			"to": [16, 16, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -3]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#hanging_leaves"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#hanging_leaves"}
+			}
+		}
+	]
+}

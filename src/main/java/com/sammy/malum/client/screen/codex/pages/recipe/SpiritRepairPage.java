@@ -1,19 +1,14 @@
 package com.sammy.malum.client.screen.codex.pages.recipe;
 
-import com.sammy.malum.*;
 import com.sammy.malum.client.screen.codex.helper.*;
-import com.sammy.malum.client.screen.codex.pages.*;
 import com.sammy.malum.client.screen.codex.screens.*;
 import com.sammy.malum.common.recipe.spirit_repair.*;
-import com.sammy.malum.core.systems.recipe.SpiritBasedRecipeInput;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
 import com.sammy.malum.registry.common.recipe.MalumRecipeTypes;
-import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
-import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
-import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneInWorldRecipe;
 
 import java.util.*;
 import java.util.function.*;

@@ -1,15 +1,12 @@
 package com.sammy.malum.common.block.curiosities.artifice.furnace;
 
-import com.sammy.malum.MalumMod;
 import com.sammy.malum.common.recipe.furnace.MalumAbstractFurnaceRecipe;
-import com.sammy.malum.common.recipe.furnace.crystallarium.MalumSizedChanceResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
@@ -22,15 +19,17 @@ import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntityType;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSearch;
 
-import java.util.Optional;
-
 public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R extends MalumAbstractFurnaceRecipe<I>> extends LodestoneBlockEntity implements IInventoryCapabilityProvider {
     public int litTime;
     public int litDuration;
     public int cookingProgress;
     public int cookingTotalTime;
+
     protected final ContainerData dataAccess;
     private final RecipeType<R> recipeType;
+
+    private final NonNullList<ItemStack> rolledRecipeOutputs = NonNullList.create();
+    private R cachedRecipe;
 
     public MalumAbstractFurnaceBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipeType) {
         super(type, pos, state);
@@ -39,115 +38,166 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
     }
 
     @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        this.getInventory().save(registries, tag);
+        tag.putInt("BurnTime", litTime);
+        tag.putInt("CookTime", cookingProgress);
+        tag.putInt("CookTimeTotal", cookingTotalTime);
+    }
+
+    @Override
+    public void loadAdditional(CompoundTag compound, HolderLookup.Provider pRegistries) {
+        this.getInventory().load(pRegistries, compound);
+        super.loadAdditional(compound, pRegistries);
+        litTime = compound.getInt("BurnTime");
+        cookingProgress = compound.getInt("CookTime");
+        cookingTotalTime = compound.getInt("CookTimeTotal");
+        this.litDuration = this.getBurnDuration(this.getFuelStack());
+    }
+
+    protected abstract MalumFurnaceBlockItemStackHandler getInventory();
+
+    protected abstract I getRecipeInput();
+
+    protected abstract int getBurnDuration(ItemStack fuel);
+
+    protected boolean validateRecipe(ServerLevel level, R recipe) {
+        return true;
+    }
+
+    protected void onRecipeCompletion(R recipe, ServerLevel level) {}
+
+    @Override
     public void serverTick(ServerLevel level) {
         boolean shouldSync = false;
-        if (this.isLit()) {
-            this.litTime--;
+
+        boolean lit = isLit();
+        boolean fuel = hasFuel();
+        boolean input = hasInput();
+        if (lit) {
+            litTime--;
         }
 
-        if (this.isLit() || (hasFuel() && hasInput())) {
-            if (hasInput()) {
-                var optionalRecipeHolder = getValidRecipe(level);
-                if (optionalRecipeHolder.isPresent()) {
-                    var recipe = optionalRecipeHolder.get();
-                    NonNullList<ItemStack> results = rollOutputs(recipe.getFurnaceResults(), recipe.getResultFallback(), level.getRandom());
-                    if (!results.isEmpty() && optionalPreValidation(level, results, recipe)) {
-                        if (!isLit()) {
-                            int newLitTime = this.getBurnDuration(this.getFuelStack());
-                            this.litTime = newLitTime;
-                            this.litDuration = newLitTime;
-                            if (newLitTime > 0) {
-                                var stack = this.getFuelStack();
-                                var inv = this.inventory();
-                                int fuelSlot = inv.getFuelSlot();
-                                if (stack.hasCraftingRemainingItem()) {
-                                    inv.setStackInSlot(fuelSlot, stack.getCraftingRemainingItem());
-                                } else if (!stack.isEmpty()) {
-                                    stack.shrink(1);
-                                    if (stack.isEmpty()) {
-                                        inv.setStackInSlot(fuelSlot, stack.getCraftingRemainingItem());
-                                    }
-                                }
-                                //isLit = true;
-                                shouldSync = true;
-                            }
-                        }
-
-                        if (isLit()) {
-                            shouldSync = process(recipe, results, level);
-                        } else {
-                            this.cookingProgress = 0;
-                        }
-                    } else {
-                        this.cookingProgress = 0;
-                    }
-                }
+        if (lit || (fuel && input)) {
+            if (input) {
+                updateRecipe(level);
             } else {
-                this.cookingProgress = 0;
+                resetProgress();
             }
-        } else if (this.cookingProgress > 0) {
-            this.cookingProgress = Mth.clamp(this.cookingProgress - 2, 0, this.cookingTotalTime);
+            if (cachedRecipe != null) {
+                if (handleFuel()) {
+                    shouldSync = true;
+                }
+                if (handleRecipe(level)) {
+                    shouldSync = true;
+                }
+            }
+        } else if (cookingProgress > 0) {
+            cookingProgress = Math.max(0, cookingProgress - 2);
         }
 
         if (shouldSync) {
             this.setDirty();
         }
-
     }
 
-    protected NonNullList<ItemStack> rollOutputs(NonNullList<MalumSizedChanceResult> results, Optional<ItemStack> fallback, RandomSource random) {
-        NonNullList<ItemStack> outputList = NonNullList.create();
-        if (results.isEmpty()) return outputList;
-
-        for (MalumSizedChanceResult result : results) {
-            float rand = random.nextFloat();
-            if (rand < result.chance()) {
-                outputList.add(result.result().copy());
-            }
+    private boolean handleFuel() {
+        if (litTime > 0) {
+            litTime--;
         }
-
-        if (outputList.isEmpty() && fallback.isPresent()) {
-            outputList.add(fallback.get().copy());
-        }
-
-        return outputList;
-    }
-
-    protected boolean process(R recipe, NonNullList<ItemStack> results, ServerLevel serverLevel) {
-        ++this.cookingProgress;
-        this.cookingTotalTime = recipe.getProcessingTime();
-        if (this.cookingProgress < this.cookingTotalTime) {
-            return false;
-        } else {
-            this.cookingProgress = 0;
-            int resultAmount = results.size();
-            int filledProgress = 0;
-            for (ItemStack result : results) {
-                if (this.inventory().fillOutputSlotsStacked(result, false).isEmpty()) {
-                    filledProgress++;
+        if (litTime == 0) {
+            var fuelStack = getFuelStack();
+            int burnDuration = getBurnDuration(fuelStack);
+            if (burnDuration > 0) {
+                this.litTime = burnDuration;
+                this.litDuration = burnDuration;
+                if (fuelStack.hasCraftingRemainingItem()) {
+                    var inv = getInventory();
+                    inv.setStackInSlot(0, fuelStack.getCraftingRemainingItem());
+                } else if (!fuelStack.isEmpty()) {
+                    fuelStack.shrink(1);
                 }
+                return true;
             }
-            if (filledProgress < resultAmount) {
-                MalumMod.LOGGER.info("Was not able to insert all result items for recipetype {}", recipe.getType());
+        }
+        return false;
+    }
+
+    protected boolean handleRecipe(ServerLevel level) {
+        var previous = cookingProgress;
+        if (cookingProgress < cookingTotalTime) {
+            cookingProgress++;
+        }
+        if (cookingProgress == cookingTotalTime) {
+            if (previous != cookingProgress && rolledRecipeOutputs.isEmpty()) {
+                rollRecipeOutputs(level.random);
             }
-            this.inventory().shrinkAllInputs();
-            onFinishRecipe(recipe, serverLevel);
-            return true;
+            boolean rolledNothing = rolledRecipeOutputs.isEmpty();
+            if (rolledNothing || fillOutputSlots(rolledRecipeOutputs, true)) {
+                if (!validateRecipe(level, cachedRecipe)) {
+                    return false;
+                }
+                if (!rolledNothing) {
+                    fillOutputSlots(rolledRecipeOutputs, false);
+                }
+                finalizeRecipe(level);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected void finalizeRecipe(ServerLevel level) {
+        getInventory().shrinkAllInputs();
+        onRecipeCompletion(cachedRecipe, level);
+        resetProgress();
+    }
+
+    protected void rollRecipeOutputs(RandomSource random) {
+        rolledRecipeOutputs.clear();
+        rolledRecipeOutputs.addAll(cachedRecipe.rollItems(random));
+    }
+
+    //TODO: Move to a general utils or somewhere into lodestone
+    private boolean fillOutputSlots(NonNullList<ItemStack> results, boolean simulate) {
+        int resultAmount = results.size();
+        int filledProgress = 0;
+        for (ItemStack result : results) {
+            if (getInventory().fillOutputSlotsStacked(result, simulate).isEmpty()) {
+                filledProgress++;
+            }
+        }
+        return filledProgress == resultAmount;
+    }
+
+    public void resetProgress() {
+        if (cookingProgress > 0) {
+            cookingProgress = 0;
+            cachedRecipe = null;
+            rolledRecipeOutputs.clear();
         }
     }
 
-    //TODO add caching for last recipe
-    public Optional<R> getValidRecipe(Level level) {
-        return hasInput() ? Optional.ofNullable(LodestoneRecipeSearch.search(level, recipeType).findRecipe(getRecipeInput())) : Optional.empty();
+    public void updateRecipe(Level level) {
+        cachedRecipe = getValidRecipe(level);
+        cookingTotalTime = cachedRecipe != null ? cachedRecipe.getProcessingTime() : 0;
+    }
+
+    public R getValidRecipe(Level level) {
+        if (cachedRecipe != null && cachedRecipe.matches(getRecipeInput(), level)) {
+            return cachedRecipe;
+        }
+        return hasInput() ? LodestoneRecipeSearch.search(level, recipeType).findRecipe(getRecipeInput()) : null;
     }
 
     @Override
-    public IItemHandler getInventory(Direction direction) { //TODO check if we actually need this interface
-        return this.inventory();
+    public IItemHandler getInventory(Direction direction) {
+        return getInventory();
     }
 
     public boolean isLit() {
-        return this.litTime > 0;
+        return litTime > 0;
     }
 
     public boolean hasFuel() {
@@ -155,54 +205,17 @@ public abstract class MalumAbstractFurnaceBlockEntity<I extends RecipeInput, R e
     }
 
     public ItemStack getFuelStack() {
-        return this.inventory().getStackInSlot(this.inventory().getFuelSlot());
+        return getInventory().getStackInSlot(0);
     }
 
     public boolean hasInput() {
-        int[] inputSlots = this.inventory().getInputSlots();
-        for(int i : inputSlots) {
-            if (this.inventory().getStackInSlot(i).isEmpty()) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    protected abstract MalumFurnaceBlockItemStackHandler inventory();
-
-    protected abstract I getRecipeInput();
-
-    protected abstract int getBurnDuration(ItemStack fuel);
-
-    protected boolean optionalPreValidation(ServerLevel level, NonNullList<ItemStack> results, R recipe) {
-        return true;
-    }
-
-    protected void onFinishRecipe(R recipe, ServerLevel level) {}
-
-    @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        this.inventory().save(registries, tag);
-        tag.putInt("BurnTime", this.litTime);
-        tag.putInt("CookTime", this.cookingProgress);
-        tag.putInt("CookTimeTotal", this.cookingTotalTime);
-    }
-
-    @Override
-    public void loadAdditional(CompoundTag compound, HolderLookup.Provider pRegistries) {
-        this.inventory().load(pRegistries, compound);
-        super.loadAdditional(compound, pRegistries);
-        this.litTime = compound.getInt("BurnTime");
-        this.cookingProgress = compound.getInt("CookTime");
-        this.cookingTotalTime = compound.getInt("CookTimeTotal");
-        this.litDuration = this.getBurnDuration(this.getFuelStack());
+        return getInventory().getItemsInSection(1).stream().anyMatch(i -> !i.isEmpty());
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         var tag = new CompoundTag();
-        this.inventory().save(registries, tag);
+        this.getInventory().save(registries, tag);
         return tag;
     }
 

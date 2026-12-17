@@ -48,7 +48,7 @@ public class PoppetPillowBlockEntity extends MalumItemHolderBlockEntity {
             level.setBlockAndUpdate(getBlockPos(), newState);
             return ItemInteractionResult.SUCCESS;
         }
-        return super.onUseWithItem(player, stack, pHand);
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -105,7 +105,7 @@ public class PoppetPillowBlockEntity extends MalumItemHolderBlockEntity {
     }
 
     public static Optional<Entity> getLeashed(Player player) {
-        var nearby = player.level().getEntities((Entity) null, player.getBoundingBox().inflate(10), e -> true);
+        var nearby = player.level().getEntities(null, player.getBoundingBox().inflate(10));
         for (Entity entity : nearby) {
             if (!(entity instanceof Mob mob)) {
                 continue;

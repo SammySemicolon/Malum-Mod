@@ -1,0 +1,7 @@
+{
+  "parent": "malum:block/hanging_leaves",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "hanging_leaves": "malum:block/building/runewood/leaves/base_hanging_azure_runewood_leaves3"
+  }
+}

@@ -46,7 +46,7 @@ public class MyriadGatewayBlockEntity extends MalumItemHolderBlockEntity {
 
     public MyriadGatewayBlockEntity(BlockPos pos, BlockState state) {
         super(MalumBlockEntities.MYRIAD_GATEWAY.get(), pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).onContentsChanged(this::updateActiveState).build();
+        inventory = MalumBlockItemStackHandler.create(this).onContentsChanged(this::updateActiveState).build();
         inventory.attachDisplayData(MyriadGatewayDisplayData::new);
     }
 

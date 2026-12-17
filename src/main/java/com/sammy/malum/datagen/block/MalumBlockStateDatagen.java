@@ -1,12 +1,12 @@
 
 package com.sammy.malum.datagen.block;
 import com.sammy.malum.datagen.set.MalumCrystalSetDatagen;
-import com.sammy.malum.datagen.set.MalumMetallicsDatagen;
 import com.sammy.malum.datagen.item.*;
 import com.sammy.malum.datagen.set.MalumPoppetrySetDatagen;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.MalumContent.*;
 import com.sammy.malum.registry.common.util.CofferRegistrySet;
+import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import com.sammy.malum.registry.common.util.building.CommonStoneBuildingSet;
 import com.sammy.malum.registry.common.util.building.RockBlockSet;
 import com.sammy.malum.registry.common.util.building.WoolRegistrySet;
@@ -84,6 +84,10 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
             malumSet.addBlockStates(this, data);
         }
 
+        for (MetallicsRegistrySet malumSet : MetallicsRegistrySet.getMalumSets()) {
+            malumSet.addBlockStates(this, data);
+        }
+
         setTexturePath("building/runewood");
         BuildingBlocks.RUNEWOOD_SET.generateWoodSet(data);
         BlockStateSmithTypes.POTTED_PLANT.act(data, BuildingBlocks.POTTED_RUNEWOOD_SAPLING, BuildingBlocks.POTTED_AZURE_RUNEWOOD_SAPLING);
@@ -91,8 +95,8 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         MalumBlockStateSmithTypes.TOTEM_POLE.act(data, Totemancy.RUNEWOOD_TOTEM_POLE);
 
         setTexturePath("building/runewood/leaves");
-        MalumBlockStateSmithTypes.STAGED_LEAVES.act(data, BuildingBlocks.RUNEWOOD_LEAVES, BuildingBlocks.AZURE_RUNEWOOD_LEAVES);
-        MalumBlockStateSmithTypes.STAGED_HANGING_LEAVES.act(data, BuildingBlocks.HANGING_RUNEWOOD_LEAVES, BuildingBlocks.HANGING_AZURE_RUNEWOOD_LEAVES);
+        MalumBlockStateSmithTypes.COLORED_LEAVES.act(data, BuildingBlocks.RUNEWOOD_LEAVES, BuildingBlocks.AZURE_RUNEWOOD_LEAVES);
+        MalumBlockStateSmithTypes.COLORED_HANGING_LEAVES.act(data, BuildingBlocks.HANGING_RUNEWOOD_LEAVES, BuildingBlocks.HANGING_AZURE_RUNEWOOD_LEAVES);
 
         setTexturePath("building/soulwood");
         BuildingBlocks.SOULWOOD_SET.generateWoodSet(data);
@@ -101,8 +105,8 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         MalumBlockStateSmithTypes.TOTEM_POLE.act(data, Totemancy.SOULWOOD_TOTEM_POLE);
 
         setTexturePath("building/soulwood/leaves");
-        MalumBlockStateSmithTypes.STAGED_LEAVES.act(data, BuildingBlocks.SOULWOOD_LEAVES);
-        MalumBlockStateSmithTypes.STAGED_HANGING_LEAVES.act(data, BuildingBlocks.HANGING_SOULWOOD_LEAVES);
+        MalumBlockStateSmithTypes.COLORED_LEAVES.act(data, BuildingBlocks.SOULWOOD_LEAVES);
+        MalumBlockStateSmithTypes.COLORED_HANGING_LEAVES.act(data, BuildingBlocks.HANGING_SOULWOOD_LEAVES);
 
         setTexturePath("ores");
         BlockStateSmithTypes.FULL_BLOCK.act(data, BRILLIANT_STONE, BRILLIANT_DEEPSLATE, CTHONIC_GOLD_ORE, BLAZING_QUARTZ_ORE);
@@ -132,9 +136,6 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
 
         MalumBlockStateSmithTypes.STORAGE_BLOCK.act(data, BLOCK_OF_EBONY);
 
-        setTexturePath("storage_blocks/metallics");
-        MalumMetallicsDatagen.MALUM.addBlockStates(data);
-
         setTexturePath("flora");
         BlockStateSmithTypes.CROSS_MODEL_BLOCK.act(data, NO_DATAGEN, EBONY_SAPLING);
         MalumBlockStateSmithTypes.EBONY.act(data, EBONY_STALK);
@@ -142,14 +143,17 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
 
 
         setTexturePath("blight");
-        MalumBlockStateSmithTypes.COLUMN.act(data, Blight.COLUMNAR_BLIGHT);
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, this::simpleBlock, models()::cubeBottomTop, Blight.BLIGHTED_EARTH);
-        MalumBlockStateSmithTypes.COVERING_BLOCK.act(data, Blight.BLIGHT);
-        MalumBlockStateSmithTypes.BLIGHTED_GROWTH.act(data, Blight.BLIGHTED_GUNK);
-        MalumBlockStateSmithTypes.CREEPING_BLIGHT.act(data, Blight.CLINGING_BLIGHT);
-        BlockStateSmithTypes.POTTED_PLANT.act(data, BuildingBlocks.POTTED_BLIGHTPEARL, BuildingBlocks.POTTED_BLIGHTROOT);
-        BlockStateSmithTypes.CROSS_MODEL_BLOCK.act(data, Blight.BLIGHTPEARL, Blight.BLIGHTROOT);
+        MalumBlockStateSmithTypes.COLUMN.act(data, Blight.COLUMNAR_BLIGHT);
+        BlockStateSmithTypes.GLAZED_TERRACOTTA_BLOCK.act(data, Blight.TANGLED_BLIGHT);
+        MalumBlockStateSmithTypes.COVERING_BLOCK.act(data, Blight.INVASIVE_BLIGHT);
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::simpleBlock, this::blightedSoulwoodModel, BuildingBlocks.BLIGHTED_SOULWOOD);
+        setTexturePath("blight/foliage");
+        MalumBlockStateSmithTypes.BLIGHTED_GROWTH.act(data, Blight.BLIGHTED_GUNK);
+        BlockStateSmithTypes.CROSS_MODEL_BLOCK.act(data, Blight.BLIGHTPEARL, Blight.BLIGHTROOT);
+        BlockStateSmithTypes.POTTED_PLANT.act(data, BuildingBlocks.POTTED_BLIGHTPEARL, BuildingBlocks.POTTED_BLIGHTROOT);
+        setTexturePath("blight/roots");
+        MalumBlockStateSmithTypes.BLIGHT_ROOTS.act(data, Blight.CLINGING_BLIGHT);
 
         setTexturePath("blight/scarstone");
         MalumBlockStateSmithTypes.LARGE_STRANGE_CRYSTAL.act(data, Blight.LARGE_STRANGE_CRYSTAL);
@@ -162,7 +166,7 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         MalumBlockStateSmithTypes.WAVEFORM_DIODE.act(data, WAVECHARGER, WAVEBANKER, WAVEMAKER, WAVEBREAKER);
 
         setTexturePath("artifice/soul_link");
-        MalumBlockStateSmithTypes.SOUL_LINK.act(data, SOUL_LINK);
+//        MalumBlockStateSmithTypes.SOUL_LINK.act(data, SOUL_LINK);
 
         setTexturePath("artifice/wind_tunnel");
         MalumBlockStateSmithTypes.ELEMENTAL_ARTIFICE_BLOCK.act(data, WIND_TUNNEL);
@@ -171,6 +175,9 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
 
         setTexturePath("artifice/crystallarium");
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::horizontalBlock, models()::predefinedModel, CONJUNCTURE_CRYSTALLARIUM);
+
+        setTexturePath("artifice/alchemical_furnace");
+        BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::horizontalBlock, models()::predefinedModel, ALCHEMICAL_FURNACE);
 
         setTexturePath("ether");
         itemModelProvider.setTexturePath("ether");

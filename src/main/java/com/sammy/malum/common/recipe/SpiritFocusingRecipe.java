@@ -2,7 +2,8 @@ package com.sammy.malum.common.recipe;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
-import com.sammy.malum.core.systems.recipe.*;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import com.sammy.malum.registry.common.recipe.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;

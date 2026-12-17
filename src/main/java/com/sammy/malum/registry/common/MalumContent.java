@@ -5,10 +5,10 @@ import com.sammy.malum.common.block.blight.scarstone.LargeStrangeCrystalBlock;
 import com.sammy.malum.common.block.blight.scarstone.ScarstoneBlock;
 import com.sammy.malum.common.block.blight.scarstone.StrangeCrystalBlock;
 import com.sammy.malum.common.block.blight.scarstone.StrangeRootBlock;
+import com.sammy.malum.common.block.curiosities.artifice.furnace.alchemical.AlchemicalFurnaceBlock;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.crystallarium.*;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlock;
-import com.sammy.malum.common.block.curiosities.artifice.soul_link.SoulLinkBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelBlock;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.wavebanker.*;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.wavebreaker.*;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.wavecharger.*;
@@ -51,10 +51,8 @@ import com.sammy.malum.common.block.curiosities.weeping_well.VoidConduitBlock;
 import com.sammy.malum.common.block.dungeon.*;
 import com.sammy.malum.common.block.ether.*;
 import com.sammy.malum.common.block.flora.*;
-import com.sammy.malum.common.block.flora.wood.runewood.HangingRunewoodLeavesBlock;
-import com.sammy.malum.common.block.flora.wood.runewood.RunewoodLeavesBlock;
-import com.sammy.malum.common.block.flora.wood.soulwood.HangingSoulwoodLeavesBlock;
-import com.sammy.malum.common.block.flora.wood.soulwood.SoulwoodLeavesBlock;
+import com.sammy.malum.common.block.flora.wood.MalumHangingLeavesBlock;
+import com.sammy.malum.common.block.flora.wood.MalumLeavesBlock;
 import com.sammy.malum.common.block.flora.wood.soulwood.SoulwoodSaplingBlock;
 import com.sammy.malum.common.block.flora.wood.MalumSaplingBlock;
 import com.sammy.malum.common.block.soulstone.*;
@@ -75,6 +73,7 @@ import com.sammy.malum.common.item.curiosities.TemporarilyDisabledItem;
 import com.sammy.malum.common.item.curiosities.armor.MalignantStrongholdArmorItem;
 import com.sammy.malum.common.item.curiosities.armor.SoulHunterArmorItem;
 import com.sammy.malum.common.item.curiosities.armor.SoulStainedSteelArmorItem;
+import com.sammy.malum.common.item.curiosities.armor.SouledIronArmorItem;
 import com.sammy.malum.common.item.curiosities.curios.CurioGildedBelt;
 import com.sammy.malum.common.item.curiosities.curios.CurioGildedRing;
 import com.sammy.malum.common.item.curiosities.curios.CurioOrnateNecklace;
@@ -112,8 +111,8 @@ import com.sammy.malum.common.item.curiosities.weapons.*;
 import com.sammy.malum.common.item.curiosities.weapons.greatsword.*;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.EdgeOfDeliveranceItem;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.MagicScytheItem;
-import com.sammy.malum.common.item.curiosities.weapons.scythe.MalumScytheItem;
 import com.sammy.malum.common.item.curiosities.weapons.scythe.RavenousScytheItem;
+import com.sammy.malum.common.item.curiosities.weapons.scythe.SoulStainedSteelScytheItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.ErosionScepterItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.HexStaffItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.UnwindingChaosStaffItem;
@@ -171,6 +170,7 @@ import java.util.function.Supplier;
 
 import static com.sammy.malum.MalumMod.MALUM;
 import static com.sammy.malum.registry.common.MalumTags.Blocks.*;
+import static com.sammy.malum.registry.common.block.properties.MalumBlightBlockProperties.*;
 import static com.sammy.malum.registry.common.block.properties.MalumBlockProperties.*;
 import static com.sammy.malum.registry.common.item.MalumItemTiers.*;
 import static net.minecraft.world.item.Rarity.*;
@@ -365,6 +365,8 @@ public class MalumContent {
         public static final DeferredItem<Item> AURIC_EMBERS = register("auric_embers", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> MALIGNANT_LEAD = register("malignant_lead", () -> MalumItemProperties.DEFAULT().rarity(RARE), Item::new);
 
+
+        public static final DeferredItem<Item> SOULED_IRON_BLEND = register("souled_iron_blend", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> SOULED_IRON_INGOT = register("souled_iron_ingot", MalumItemProperties::DEFAULT, Item::new);
         public static final DeferredItem<Item> SOULED_IRON_NUGGET = register("souled_iron_nugget", MalumItemProperties::DEFAULT, Item::new);
 
@@ -401,20 +403,21 @@ public class MalumContent {
 
         }
 
-        public static final BlockBlockItemHolder<Block, BlockItem> COLUMNAR_BLIGHT = registerBlock("columnar_blight", () -> new ColumnarBlightBlock(MalumBlightBlockProperties.BLIGHTED_EARTH()));
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_EARTH = registerBlock("blighted_earth", () -> new BlightedEarthBlock(MalumBlightBlockProperties.BLIGHTED_EARTH()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_EARTH = registerBlock("blighted_earth", () -> new BlightBlock(BLIGHT_BLOCK()));
+        public static final BlockBlockItemHolder<Block, BlockItem> TANGLED_BLIGHT = registerBlock("tangled_blight", () -> new TangledBlightBlock(BLIGHT_BLOCK()));
+        public static final BlockBlockItemHolder<Block, BlockItem> COLUMNAR_BLIGHT = registerBlock("columnar_blight", () -> new ColumnarBlightBlock(BLIGHT_BLOCK()));
+        public static final BlockBlockItemHolder<Block, BlockItem> INVASIVE_BLIGHT = registerBlock("blight", () -> new InvasiveBlightBlock(BLIGHTED_COVERING()));
 
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHT = registerBlock("blight", () -> new BlightedCoverageBlock(MalumBlightBlockProperties.BLIGHTED_COVERING()));
-        public static final DeferredBlock<Block> CLINGING_BLIGHT = registerBlockNoItem("clinging_blight", () -> new CreepingBlightBlock(MalumBlightBlockProperties.CLINGING_BLIGHT()));
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_GUNK = registerBlock("blighted_growth", "blighted_gunk", () -> new BlightedPlantBlock(MalumBlightBlockProperties.BLIGHTED_PLANTS()), BlightedGunkItem::new);
+        public static final DeferredBlock<Block> CLINGING_BLIGHT = registerBlockNoItem("clinging_blight", () -> new BlightRootBlock(CLINGING_BLIGHT()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_GUNK = registerBlock("blighted_growth", "blighted_gunk", () -> new BlightedGrowthBlock(BLIGHTED_PLANTS()), BlightedGunkItem::new);
 
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTPEARL = registerBlock("blightpearl", () -> new BlightedPlantBlock(MalumBlightBlockProperties.BLIGHTED_PLANTS()));
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTROOT = registerBlock("blightroot", () -> new BlightedPlantBlock(MalumBlightBlockProperties.BLIGHTED_PLANTS()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTPEARL = registerBlock("blightpearl", () -> new BlightedGrowthBlock(BLIGHTED_PLANTS()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTROOT = registerBlock("blightroot", () -> new BlightedGrowthBlock(BLIGHTED_PLANTS()));
 
-        public static final BlockBlockItemHolder<Block, BlockItem> SCARSTONE = registerBlock("scarstone", () -> new ScarstoneBlock(MalumBlightBlockProperties.SCARSTONE()));
-        public static final BlockBlockItemHolder<Block, BlockItem> STRANGE_CRYSTAL = registerBlock("strange_crystal", () -> new StrangeCrystalBlock(MalumBlightBlockProperties.STRANGE_CRYSTAL()));
-        public static final BlockBlockItemHolder<Block, BlockItem> LARGE_STRANGE_CRYSTAL = registerBlock("large_strange_crystal", () -> new LargeStrangeCrystalBlock(MalumBlightBlockProperties.STRANGE_CRYSTAL()));
-        public static final BlockBlockItemHolder<Block, BlockItem> STRANGEROOT = registerBlock("strangeroot", () -> new StrangeRootBlock(MalumBlightBlockProperties.STRANGEROOT()));
+        public static final BlockBlockItemHolder<Block, BlockItem> SCARSTONE = registerBlock("scarstone", () -> new ScarstoneBlock(SCARSTONE()));
+        public static final BlockBlockItemHolder<Block, BlockItem> STRANGE_CRYSTAL = registerBlock("strange_crystal", () -> new StrangeCrystalBlock(STRANGE_CRYSTAL()));
+        public static final BlockBlockItemHolder<Block, BlockItem> LARGE_STRANGE_CRYSTAL = registerBlock("large_strange_crystal", () -> new LargeStrangeCrystalBlock(STRANGE_CRYSTAL()));
+        public static final BlockBlockItemHolder<Block, BlockItem> STRANGEROOT = registerBlock("strangeroot", () -> new StrangeRootBlock(STRANGEROOT()));
 
     }
 
@@ -483,20 +486,20 @@ public class MalumContent {
 
 
         public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_SAPLING = registerBlock("runewood_sapling", () -> new MalumSaplingBlock(MalumTreeGrowers.RUNEWOOD, MalumWoodBlockProperties.RUNEWOOD_SAPLING()));
-        public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_LEAVES = registerBlock("runewood_leaves", () -> new RunewoodLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
-        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_RUNEWOOD_LEAVES = registerBlock("hanging_runewood_leaves", () -> new HangingRunewoodLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_LEAVES = registerBlock("runewood_leaves", () -> new MalumLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_RUNEWOOD_LEAVES = registerBlock("hanging_runewood_leaves", () -> new MalumHangingLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
 
         public static final BlockBlockItemHolder<Block, BlockItem> AZURE_RUNEWOOD_SAPLING = registerBlock("azure_runewood_sapling", () -> new MalumSaplingBlock(MalumTreeGrowers.AZURE_RUNEWOOD, MalumWoodBlockProperties.RUNEWOOD_SAPLING()));
-        public static final BlockBlockItemHolder<Block, BlockItem> AZURE_RUNEWOOD_LEAVES = registerBlock("azure_runewood_leaves", () -> new RunewoodLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
-        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_AZURE_RUNEWOOD_LEAVES = registerBlock("hanging_azure_runewood_leaves", () -> new HangingRunewoodLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> AZURE_RUNEWOOD_LEAVES = registerBlock("azure_runewood_leaves", () -> new MalumLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_AZURE_RUNEWOOD_LEAVES = registerBlock("hanging_azure_runewood_leaves", () -> new MalumHangingLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
 
         public static final WoodBlockSet RUNEWOOD_SET = new WoodBlockSet("runewood", "gilded", () -> MalumBlockSetTypes.RUNEWOOD, MalumWoodBlockProperties::RUNEWOOD);
         public static final DeferredItem<Item> RUNEWOOD_BOAT = register("runewood_boat", () -> MalumItemProperties.DEFAULT().stacksTo(1), (p) -> new BoatItem(false, MalumEnumParams.RUNEWOOD_BOAT_TYPE.getValue(), p));
         public static final DeferredItem<Item> RUNEWOOD_CHEST_BOAT = register("runewood_chest_boat", () -> MalumItemProperties.DEFAULT().stacksTo(1), (p) -> new BoatItem(true, MalumEnumParams.RUNEWOOD_BOAT_TYPE.getValue(), p));
 
         public static final BlockBlockItemHolder<Block, BlockItem> SOULWOOD_SAPLING = registerBlock("soulwood_sapling", () -> new SoulwoodSaplingBlock(MalumTreeGrowers.SOULWOOD, MalumWoodBlockProperties.SOULWOOD_SAPLING()));
-        public static final BlockBlockItemHolder<Block, BlockItem> SOULWOOD_LEAVES = registerBlock("soulwood_leaves", () -> new SoulwoodLeavesBlock(MalumWoodBlockProperties.SOULWOOD_LEAVES()));
-        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_SOULWOOD_LEAVES = registerBlock("hanging_soulwood_leaves", () -> new HangingSoulwoodLeavesBlock(MalumWoodBlockProperties.HANGING_SOULWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> SOULWOOD_LEAVES = registerBlock("soulwood_leaves", () -> new MalumLeavesBlock(MalumWoodBlockProperties.SOULWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_SOULWOOD_LEAVES = registerBlock("hanging_soulwood_leaves", () -> new MalumHangingLeavesBlock(MalumWoodBlockProperties.HANGING_SOULWOOD_LEAVES()));
 
         public static final WoodBlockSet SOULWOOD_SET = new WoodBlockSet("soulwood", "ornate", () -> MalumBlockSetTypes.SOULWOOD, MalumWoodBlockProperties::SOULWOOD);
         public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_SOULWOOD = registerBlock("blighted_soulwood", () -> new BlightedSoulwoodBlock(MalumWoodBlockProperties.SOULWOOD()));
@@ -586,10 +589,11 @@ public class MalumContent {
         }
 
         public static final BlockBlockItemHolder<Block, BlockItem> CONJUNCTURE_CRYSTALLARIUM = registerBlock("conjuncture_crystallarium", () -> new ConjunctureCrystallariumBlock<>(COPPER_ARTIFICE()));
+        public static final BlockBlockItemHolder<Block, BlockItem> ALCHEMICAL_FURNACE = registerBlock("alchemical_furnace", () -> new AlchemicalFurnaceBlock<>(COPPER_ARTIFICE()));
 
         public static final DeferredItem<Item> ARTIFICERS_CLAW = register("artificers_claw", MalumItemProperties::GEAR, TinkeringToolItem::new);
 
-        public static final BlockBlockItemHolder<Block, BlockItem> SOUL_LINK = registerBlock("soul_link", () -> new SoulLinkBlock(COPPER_ARTIFICE()));
+//        public static final BlockBlockItemHolder<Block, BlockItem> SOUL_LINK = registerBlock("soul_link", () -> new SoulLinkBlock(COPPER_ARTIFICE()));
 
         public static final BlockBlockItemHolder<Block, BlockItem> WAVECHARGER = registerBlock("wavecharger", () -> new WaveChargerBlock(COPPER_ARTIFICE()));
         public static final BlockBlockItemHolder<Block, BlockItem> WAVEBANKER = registerBlock("wavebanker", () -> new WaveBankerBlock(COPPER_ARTIFICE()));
@@ -651,14 +655,14 @@ public class MalumContent {
         public static final DeferredItem<Item> IFRIT_IMPETUS = register("ifrit_impetus", MalumItemProperties::IMPETUS, ImpetusItem::new);
         public static final DeferredItem<Item> FRACTURED_IFRIT_IMPETUS = register("fractured_ifrit_impetus", MalumItemProperties::IMPETUS, FracturedImpetusItem::new);
 
-        public static final MetallicsItemRegistryBundle IRON_METALLICS = new MetallicsItemRegistryBundle("iron");
-        public static final MetallicsItemRegistryBundle COPPER_METALLICS = new MetallicsItemRegistryBundle("copper");
-        public static final MetallicsItemRegistryBundle GOLD_METALLICS = new MetallicsItemRegistryBundle("gold");
-        public static final MetallicsItemRegistryBundle ZINC_METALLICS = new MetallicsItemRegistryBundle("zinc");
-        public static final MetallicsItemRegistryBundle LEAD_METALLICS = new MetallicsItemRegistryBundle("lead");
-        public static final MetallicsItemRegistryBundle SILVER_METALLICS = new MetallicsItemRegistryBundle("silver");
-        public static final MetallicsItemRegistryBundle ALUMINIUM_METALLICS = new MetallicsItemRegistryBundle("aluminium");
-        public static final MetallicsItemRegistryBundle NICKEL_METALLICS = new MetallicsItemRegistryBundle("nickel");
+        public static final MetallicsRegistrySet IRON_METALLICS = new MetallicsRegistrySet("iron");
+        public static final MetallicsRegistrySet COPPER_METALLICS = new MetallicsRegistrySet("copper");
+        public static final MetallicsRegistrySet GOLD_METALLICS = new MetallicsRegistrySet("gold");
+        public static final MetallicsRegistrySet ZINC_METALLICS = new MetallicsRegistrySet("zinc");
+        public static final MetallicsRegistrySet LEAD_METALLICS = new MetallicsRegistrySet("lead");
+        public static final MetallicsRegistrySet SILVER_METALLICS = new MetallicsRegistrySet("silver");
+        public static final MetallicsRegistrySet ALUMINIUM_METALLICS = new MetallicsRegistrySet("aluminium");
+        public static final MetallicsRegistrySet NICKEL_METALLICS = new MetallicsRegistrySet("nickel");
 
     }
 
@@ -672,6 +676,11 @@ public class MalumContent {
 
         public static final DeferredItem<Item> SOULWOVEN_POUCH = register("soulwoven_pouch", MalumItemProperties::GEAR, SoulwovenPouchItem::new);
         public static final DeferredItem<Item> RAVENOUS_POUCH = register("ravenous_pouch", MalumItemProperties::GEAR, RavenousPouchItem::new);
+
+        public static final DeferredItem<Item> SOULED_IRON_HELMET = register("souled_iron_helmet", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.HELMET, p));
+        public static final DeferredItem<Item> SOULED_IRON_CHESTPLATE = register("souled_iron_chestplate", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.CHESTPLATE, p));
+        public static final DeferredItem<Item> SOULED_IRON_LEGGINGS = register("souled_iron_leggings", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.LEGGINGS, p));
+        public static final DeferredItem<Item> SOULED_IRON_BOOTS = register("souled_iron_boots", MalumItemProperties::GEAR, (p) -> new SouledIronArmorItem(ArmorItem.Type.BOOTS, p));
 
         public static final DeferredItem<Item> SOUL_HUNTER_CLOAK = register("soul_hunter_cloak", MalumItemProperties::GEAR, (p) -> new SoulHunterArmorItem(ArmorItem.Type.HELMET, p));
         public static final DeferredItem<Item> SOUL_HUNTER_ROBE = register("soul_hunter_robe", MalumItemProperties::GEAR, (p) -> new SoulHunterArmorItem(ArmorItem.Type.CHESTPLATE, p));
@@ -688,26 +697,26 @@ public class MalumContent {
         public static final DeferredItem<Item> MALIGNANT_STRONGHOLD_LEGGINGS = register("malignant_stronghold_leggings", MalumItemProperties::GEAR, (p) -> new MalignantStrongholdArmorItem(ArmorItem.Type.LEGGINGS, p));
         public static final DeferredItem<Item> MALIGNANT_STRONGHOLD_BOOTS = register("malignant_stronghold_boots", MalumItemProperties::GEAR, (p) -> new MalignantStrongholdArmorItem(ArmorItem.Type.BOOTS, p));
 
-        public static final DeferredItem<Item> SOULED_IRON_SCYTHE = register("souled_iron_scythe", MalumItemProperties::GEAR, (p) -> new MalumScytheItem(SOULED_IRON, 4, 1f, 0.5f, 1.5f, p.durability(500)));
+        public static final DeferredItem<Item> SOULED_IRON_SCYTHE = register("souled_iron_scythe", MalumItemProperties::GEAR, (p) -> new MagicScytheItem(SOULED_IRON, 4, 1f, 2f, 0.5f, 1.5f, p.durability(500)));
         public static final DeferredItem<Item> SOULED_IRON_KNIFE = register("souled_iron_knife", MalumItemProperties::GEAR, FarmersDelightCompat::createSouledIronKnife);
-        public static final DeferredItem<Item> SOULED_IRON_SWORD = register("souled_iron_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOULED_IRON, 2, 1.6f, 3, p));
+        public static final DeferredItem<Item> SOULED_IRON_SWORD = register("souled_iron_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOULED_IRON, 4, 1.6f, 2, p));
 
-        public static final DeferredItem<Item> SOULED_IRON_PICKAXE = register("souled_iron_pickaxe", MalumItemProperties::GEAR, (p) -> new MagicPickaxeItem(SOULED_IRON, 1, 1.2f, 3, p));
-        public static final DeferredItem<Item> SOULED_IRON_AXE = register("souled_iron_axe", MalumItemProperties::GEAR, (p) -> new MagicAxeItem(SOULED_IRON, 2, 0.9f, 5, p));
-        public static final DeferredItem<Item> SOULED_IRON_SHOVEL = register("souled_iron_shovel", MalumItemProperties::GEAR, (p) -> new MagicShovelItem(SOULED_IRON, 1, 1, 3, p));
+        public static final DeferredItem<Item> SOULED_IRON_PICKAXE = register("souled_iron_pickaxe", MalumItemProperties::GEAR, (p) -> new MagicPickaxeItem(SOULED_IRON, 3, 1.2f, 1, p));
+        public static final DeferredItem<Item> SOULED_IRON_AXE = register("souled_iron_axe", MalumItemProperties::GEAR, (p) -> new MagicAxeItem(SOULED_IRON, 6, 0.9f, 3, p));
+        public static final DeferredItem<Item> SOULED_IRON_SHOVEL = register("souled_iron_shovel", MalumItemProperties::GEAR, (p) -> new MagicShovelItem(SOULED_IRON, 3, 1, 1, p));
         public static final DeferredItem<Item> SOULED_IRON_HOE = register("souled_iron_hoe", MalumItemProperties::GEAR, (p) -> new MagicHoeItem(SOULED_IRON, 1, 4f, 1, p));
 
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_SCYTHE = register("soul_stained_steel_scythe", MalumItemProperties::GEAR, (p) -> new MagicScytheItem(SOUL_STAINED_STEEL, 3f, 1.2f, 4, 0.5f, 1.5f, p));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_SCYTHE = register("soul_stained_steel_scythe", MalumItemProperties::GEAR, (p) -> new SoulStainedSteelScytheItem(3, 1.2f, 4, 0.5f, 1.5f, p));
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_KNIFE = register("soul_stained_steel_knife", MalumItemProperties::GEAR, FarmersDelightCompat::createSoulStainedSteelKnife);
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_SWORD = register("soul_stained_steel_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOUL_STAINED_STEEL, 3, 1.6f, 3, p));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_SWORD = register("soul_stained_steel_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOUL_STAINED_STEEL, 2, 1.6f, 5, p));
 
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_PICKAXE = register("soul_stained_steel_pickaxe", MalumItemProperties::GEAR, (p) -> new MagicPickaxeItem(SOUL_STAINED_STEEL, 2, 1.2f, 3, p));
-        public static final DeferredItem<Item> SOUL_STAINED_STEEL_AXE = register("soul_stained_steel_axe", MalumItemProperties::GEAR, (p) -> new MagicAxeItem(SOUL_STAINED_STEEL, 4, 0.9f, 5, p));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_PICKAXE = register("soul_stained_steel_pickaxe", MalumItemProperties::GEAR, (p) -> new MagicPickaxeItem(SOUL_STAINED_STEEL, 1, 1.2f, 4, p));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_AXE = register("soul_stained_steel_axe", MalumItemProperties::GEAR, (p) -> new MagicAxeItem(SOUL_STAINED_STEEL, 3, 0.9f, 7, p));
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_SHOVEL = register("soul_stained_steel_shovel", MalumItemProperties::GEAR, (p) -> new MagicShovelItem(SOUL_STAINED_STEEL, 2, 1, 3, p));
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_HOE = register("soul_stained_steel_hoe", MalumItemProperties::GEAR, (p) -> new MagicHoeItem(SOUL_STAINED_STEEL, 1, 4f, 2, p));
 
-        public static final DeferredItem<Item> SPELLWEAVING_PICKAXE = register("spellweaving_pickaxe", MalumItemProperties::GEAR, (p) -> new SpellweavingPickaxeItem(SPELLWEAVING_TOOLS, -3, 0, 4, p));
-        public static final DeferredItem<Item> SPELLWEAVING_AXE = register("spellweaving_axe", MalumItemProperties::GEAR, (p) -> new SpellweavingAxeItem(SPELLWEAVING_TOOLS, -4, 0, 6, p));
+        public static final DeferredItem<Item> SPELLWEAVING_PICKAXE = register("spellweaving_pickaxe", MalumItemProperties::GEAR, (p) -> new SpellweavingPickaxeItem(SPELLWEAVING_TOOLS, 1, 1.2f, 4, p));
+        public static final DeferredItem<Item> SPELLWEAVING_AXE = register("spellweaving_axe", MalumItemProperties::GEAR, (p) -> new SpellweavingAxeItem(SPELLWEAVING_TOOLS, 2, 0.8f, 7, p));
 
         public static final DeferredItem<Item> RAVENOUS_SCYTHE = register("ravenous_scythe", MalumItemProperties::GEAR, (p) -> new RavenousScytheItem(RAVENOUS, 1f, 0.7f, 9f, p));
         public static final DeferredItem<Item> GLUTTONOUS_BLUDGEON = register("gluttonous_bludgeon", MalumItemProperties::GEAR, (p) -> new GluttonousBludgeonItem(RAVENOUS, 2f, 1.2f, 4f, p));

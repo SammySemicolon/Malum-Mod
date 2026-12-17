@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "malum:block/building/runewood/leaves/azure_runewood_leaves7"
+  }
+}

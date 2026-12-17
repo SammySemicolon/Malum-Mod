@@ -38,8 +38,16 @@ public class BookEntryBuilder {
     }
 
     public BookEntryBuilder requires(BookEntryBuilder predecessor) {
-        predecessors.add(predecessor.identifier);
+        return requires(predecessor.identifier);
+    }
+
+    public BookEntryBuilder requires(String predecessorIdentifier) {
+        predecessors.add(predecessorIdentifier);
         return this;
+    }
+
+    public String getIdentifier() {
+        return identifier;
     }
 
     public BookEntry build() {

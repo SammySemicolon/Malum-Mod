@@ -26,6 +26,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.items.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
 import team.lodestar.lodestone.modules.toolkit.inventory.*;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 import team.lodestar.lodestone.modules.toolkit.multiblock.*;
 
 import javax.annotation.*;
@@ -56,7 +57,7 @@ public class ArcanaPylonBlockEntity extends ObeliskCoreBlockEntity implements IA
 
     public ArcanaPylonBlockEntity(BlockPos pos, BlockState state) {
         super(MalumBlockEntities.ARCANA_PYLON.get(), STRUCTURE.get(), pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).onlySpirits().onContentsChanged(this::updateSpirit).build();
+        inventory = MalumBlockItemStackHandler.create(this).onlySpirits().onContentsChanged(this::updateSpirit).build();
     }
 
     @Override

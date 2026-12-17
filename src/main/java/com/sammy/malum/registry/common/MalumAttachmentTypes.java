@@ -5,6 +5,7 @@ import com.sammy.malum.common.data.attachment.*;
 import com.sammy.malum.common.data.attachment.abilities.AvariceData;
 import com.sammy.malum.common.data.attachment.abilities.GluttonyData;
 import com.sammy.malum.common.data.attachment.abilities.SoulWardData;
+import com.sammy.malum.common.data.attachment.abilities.WandSpellData;
 import com.sammy.malum.common.data.attachment.gear.*;
 import com.sammy.malum.common.data.attachment.soul_data.*;
 import net.neoforged.neoforge.attachment.*;
@@ -25,6 +26,7 @@ public class MalumAttachmentTypes {
 
     //Abilities
     public static final Supplier<AttachmentType<SoulWardData>> SOUL_WARD = register("soul_ward", SoulWardData::new, b -> b.serialize(SoulWardData.CODEC).sync(SoulWardData.STREAM_CODEC));
+    public static final Supplier<AttachmentType<WandSpellData>> WAND_CHARGE = register("wand_charge", WandSpellData::new, b -> b.serialize(WandSpellData.CODEC).sync(WandSpellData.STREAM_CODEC));
 
     public static final Supplier<AttachmentType<GluttonyData>> GLUTTONY = register("gluttony", GluttonyData::new, b -> b.serialize(GluttonyData.CODEC).sync(GluttonyData.STREAM_CODEC));
     public static final Supplier<AttachmentType<AvariceData>> AVARICE = register("avarice", AvariceData::new, b -> b.serialize(AvariceData.CODEC).sync(AvariceData.STREAM_CODEC));

@@ -8,5 +8,6 @@ public class ConjunctureCrystallariumParticleEffects {
 
 
     public static void passiveCrystallariumParticles(ConjunctureCrystallariumBlockEntity crystallarium) {
+        //todo
     }
 }

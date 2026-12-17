@@ -3,7 +3,7 @@ package com.sammy.malum.common.block.curiosities.artifice.repair_pylon;
 import com.sammy.malum.common.block.*;
 import com.sammy.malum.common.block.storage.*;
 import com.sammy.malum.common.recipe.spirit_repair.*;
-import com.sammy.malum.core.systems.recipe.*;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
 import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.block.*;
@@ -28,7 +28,8 @@ import org.jetbrains.annotations.*;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.helpers.block.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
-import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackMultiHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.ItemStackMultiHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 import team.lodestar.lodestone.modules.toolkit.multiblock.*;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSearch;
 
@@ -82,8 +83,8 @@ public class RepairPylonCoreBlockEntity extends MultiBlockCoreEntity implements 
 
     public RepairPylonCoreBlockEntity(LodestoneBlockEntityType<? extends RepairPylonCoreBlockEntity> type, MultiBlockStructure structure, BlockPos pos, BlockState state) {
         super(type, structure, pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).noSpirits().onContentsChanged(this::updateRecipe).build();
-        spiritInventory = MalumBlockItemStackHandler.create(this, 6).onlySpirits().onContentsChanged(this::updateRecipe).build();
+        inventory = MalumBlockItemStackHandler.create(this).noSpirits().onContentsChanged(this::updateRecipe).build();
+        spiritInventory = MalumBlockItemStackHandler.create(this).setSlotCount(6).onlySpirits().onContentsChanged(this::updateRecipe).build();
         inventoryHandler = new ItemStackMultiHandler(inventory, spiritInventory);
     }
 

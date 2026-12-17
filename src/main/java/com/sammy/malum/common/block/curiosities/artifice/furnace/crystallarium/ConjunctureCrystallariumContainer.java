@@ -2,7 +2,6 @@ package com.sammy.malum.common.block.curiosities.artifice.furnace.crystallarium;
 
 import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumFurnaceBlockItemStackHandler;
 import com.sammy.malum.registry.common.MalumContainers;
-import com.sammy.malum.registry.common.MalumDataMaps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -11,8 +10,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.SlotItemHandler;
 import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneBlockEntityContainer;
 
 //TODO make sure shift clicking fuel moves to fuel slot
@@ -34,31 +31,16 @@ public class ConjunctureCrystallariumContainer extends LodestoneBlockEntityConta
         this.data = dataAccess;
         if (blockEntity != null) {
             var itemHandler = getItemStackHandler();
-            addSlot(new SlotItemHandler(itemHandler, 1, 80, 73));
-            addSlot(new SlotItemHandler(itemHandler, itemHandler.getFuelSlot(), 80, 109) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return isFuel(stack);
-                }
-            });
+            var grouping = itemHandler.getGroupingSystem();
 
-            for (int i = 0; i < 3; i++) {
-                addSlot(new SlotItemHandler(itemHandler, 2 + i, 135, 39 + 17 * i) {
-                    @Override
-                    public boolean mayPlace(ItemStack stack) {
-                        return false;
-                    }
-                });
-
-            }
-
+            //fuel
+            addSlot(0, 80, 102);
+            //input
+            addSlot(1, 80, 66);
+            //outputs
+            grouping.processSlots(2, s -> addSlot(s.getSlotIndex(), 142, 66 + 18 * s.getRelativeIndex()));
             this.addDataSlots(dataAccess);
         }
-    }
-
-    //TODO handle next 4 methods in MalumAbstractFurnaceContainer later
-    private boolean isFuel(ItemStack stack) {
-        return stack.getItemHolder().getData(MalumDataMaps.CONJUNCTURE_CRYSTALLARIUM_FUEL) != null;
     }
 
     public float getBurnProgress() {
@@ -92,7 +74,7 @@ public class ConjunctureCrystallariumContainer extends LodestoneBlockEntityConta
 
     @Override
     public MalumFurnaceBlockItemStackHandler getItemStackHandler() {
-        return blockEntity.inventory();
+        return blockEntity.getInventory();
     }
 
     @Override

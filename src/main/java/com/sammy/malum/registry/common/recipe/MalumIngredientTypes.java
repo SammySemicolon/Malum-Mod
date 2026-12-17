@@ -1,7 +1,7 @@
 package com.sammy.malum.registry.common.recipe;
 
 import com.sammy.malum.*;
-import com.sammy.malum.core.systems.recipe.*;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import net.neoforged.neoforge.common.crafting.*;
 import net.neoforged.neoforge.registries.*;
 

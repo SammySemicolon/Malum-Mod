@@ -5,8 +5,7 @@ import com.sammy.malum.common.recipe.*;
 import com.sammy.malum.core.systems.artifice.*;
 import com.sammy.malum.common.block.storage.*;
 import com.sammy.malum.common.item.spirit.*;
-import com.sammy.malum.common.payloads.CodecUtil;
-import com.sammy.malum.core.systems.recipe.*;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.MalumContent;
@@ -26,8 +25,8 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.items.IItemHandler;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
-import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackMultiHandler;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.ItemStackMultiHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 import team.lodestar.lodestone.modules.toolkit.multiblock.*;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSearch;
 
@@ -62,10 +61,10 @@ public class SpiritCrucibleCoreBlockEntity extends MultiBlockCoreEntity implemen
 
     public SpiritCrucibleCoreBlockEntity(LodestoneBlockEntityType<? extends SpiritCrucibleCoreBlockEntity> type, MultiBlockStructure structure, BlockPos pos, BlockState state) {
         super(type, structure, pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).noSpirits().onContentsChanged(this::updateRecipe).build();
-        spiritInventory = MalumBlockItemStackHandler.create(this, 6).onlySpirits().onContentsChanged(this::updateRecipe).build();
-        augmentInventory = MalumBlockItemStackHandler.create(this, 4).onlyAugments().onContentsChanged(this::recalibrateAccelerators).build();
-        coreAugmentInventory = MalumBlockItemStackHandler.create(this, 1).onlyCoreAugments().onContentsChanged(this::recalibrateAccelerators).build();
+        inventory = MalumBlockItemStackHandler.create(this).noSpirits().onContentsChanged(this::updateRecipe).build();
+        spiritInventory = MalumBlockItemStackHandler.create(this).setSlotCount(6).onlySpirits().onContentsChanged(this::updateRecipe).build();
+        augmentInventory = MalumBlockItemStackHandler.create(this).setSlotCount(4).onlyAugments().onContentsChanged(this::recalibrateAccelerators).build();
+        coreAugmentInventory = MalumBlockItemStackHandler.create(this).onlyCoreAugments().onContentsChanged(this::recalibrateAccelerators).build();
         inventoryHandler = new ItemStackMultiHandler(inventory, spiritInventory, augmentInventory, coreAugmentInventory);
     }
 
@@ -91,7 +90,7 @@ public class SpiritCrucibleCoreBlockEntity extends MultiBlockCoreEntity implemen
             compound.putInt("queuedCracks", queuedCracks);
         }
 
-        compound.put("attributeData", CodecUtil.encodeNBT(ArtificeAttributeData.CODEC, attributes));
+        save(compound, ArtificeAttributeData.CODEC, "attributeData", attributes);
         inventory.save(pRegistries, compound);
         spiritInventory.save(pRegistries, compound, "spiritInventory");
         augmentInventory.save(pRegistries, compound, "augmentInventory");
@@ -104,8 +103,7 @@ public class SpiritCrucibleCoreBlockEntity extends MultiBlockCoreEntity implemen
         progress = compound.getFloat("progress");
         queuedCracks = compound.getInt("queuedCracks");
 
-        attributes = CodecUtil.decodeNBT(ArtificeAttributeData.CODEC, compound.getCompound("attributeData"));
-
+        attributes = load(compound,ArtificeAttributeData.CODEC,  "attributeData");
         inventory.load(pRegistries, compound);
         spiritInventory.load(pRegistries, compound, "spiritInventory");
         augmentInventory.load(pRegistries, compound, "augmentInventory");

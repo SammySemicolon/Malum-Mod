@@ -13,8 +13,6 @@ public class ProgressionObjectHandler extends BookObjectHandler<AbstractProgress
     }
 
     public void setupEntryObjects(AbstractProgressionCodexScreen screen, EntryStorage entryStorage) {
-        objects.clear();
-
         var baked = entryStorage.placeEntries();
         var objects = new ArrayList<ProgressionEntryObject>();
         for (PlacedBookEntry entry : baked) {

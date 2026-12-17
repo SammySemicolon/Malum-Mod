@@ -2,8 +2,8 @@ package com.sammy.malum.core.handlers.client;
 
 import com.sammy.malum.client.screen.waveform.*;
 import com.sammy.malum.common.block.curiosities.artifice.ConfigurableArtificeBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.GustIgniterBlockEntity;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.ElementalArtificeBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlockEntity;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.base.ElementalArtificeBlockEntity;
 import com.sammy.malum.common.block.curiosities.artifice.waveform.*;
 import com.sammy.malum.registry.common.*;
 
@@ -43,7 +43,7 @@ public class WaveformConfigurationHandler {
             resetInteraction();
             return;
         }
-        if (!entity.canBeTinkered()) {
+        if (!entity.canBeConfigured()) {
             resetInteraction();
             return;
         }
@@ -56,7 +56,7 @@ public class WaveformConfigurationHandler {
         if (interactionTime == 5) {
             Screen screen = null;
             if (entity instanceof ElementalArtificeBlockEntity gustGizmo) {
-                if (gustGizmo.redirectTinkerFocus() instanceof GustIgniterBlockEntity igniter) {
+                if (gustGizmo.getConfigurationTarget() instanceof GustIgniterBlockEntity igniter) {
                     screen = new GustGizmoConfigurationScreen(igniter, igniter != gustGizmo);
                 }
             }

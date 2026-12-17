@@ -1,0 +1,19 @@
+{
+  "type": "malum:ore_derealization",
+  "conditions": {
+    "predicate_type": "minecraft:tag_match",
+    "tag": "c:ores/deepslate/gold"
+  },
+  "crystal_to_grow": {
+    "block": "malum:soulstone_bud",
+    "int_operation": "add",
+    "int_property_name": "stage"
+  },
+  "metal_data": {
+    "id": "gold",
+    "nuggetForm": "c:nuggets/gold"
+  },
+  "result": {
+    "Name": "malum:deepslate_derealized_gold_ore"
+  }
+}

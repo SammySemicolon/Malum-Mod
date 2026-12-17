@@ -10,7 +10,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneBlockEntityContainer;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 public class WandTinkererContainer extends LodestoneBlockEntityContainer<WandTinkererBlockEntity> {
 

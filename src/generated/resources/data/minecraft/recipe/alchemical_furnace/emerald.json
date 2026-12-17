@@ -1,0 +1,19 @@
+{
+  "type": "malum:alchemical_furnace",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "minecraft:diamond"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "minecraft:emerald"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@ package com.sammy.malum.common.block.storage;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 
 public interface IMalumSpecialItemAccessPoint {
     LodestoneItemStackHandler getSuppliedInventory();

@@ -1,9 +1,9 @@
 package com.sammy.malum.core.handlers;
 
 import com.sammy.malum.*;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.SequencedBlockConnectionArray;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.aerial.WindTunnelBlock;
-import com.sammy.malum.common.block.curiosities.artifice.elemental_artifice.base.*;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.SequencedBlockConnectionArray;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.WindTunnelBlock;
+import com.sammy.malum.common.block.curiosities.artifice.elemental.base.*;
 import com.sammy.malum.common.data.attachment.*;
 import com.sammy.malum.registry.common.*;
 import net.minecraft.core.*;

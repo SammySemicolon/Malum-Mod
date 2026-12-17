@@ -15,11 +15,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
         "uvlock": true,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "y": 270
       }
     ],
     "facing=east,half=bottom,shape=inner_right": [
@@ -31,9 +26,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner"
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner"
       }
     ],
     "facing=east,half=bottom,shape=outer_left": [
@@ -51,11 +43,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
         "uvlock": true,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "y": 270
       }
     ],
     "facing=east,half=bottom,shape=outer_right": [
@@ -67,9 +54,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer"
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer"
       }
     ],
     "facing=east,half=bottom,shape=straight": [
@@ -81,9 +65,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2"
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3"
       }
     ],
     "facing=east,half=top,shape=inner_left": [
@@ -99,11 +80,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
-        "uvlock": true,
-        "x": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
         "uvlock": true,
         "x": 180
       }
@@ -126,12 +102,6 @@
         "uvlock": true,
         "x": 180,
         "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 90
       }
     ],
     "facing=east,half=top,shape=outer_left": [
@@ -147,11 +117,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
-        "uvlock": true,
-        "x": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
         "uvlock": true,
         "x": 180
       }
@@ -174,12 +139,6 @@
         "uvlock": true,
         "x": 180,
         "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "x": 180,
-        "y": 90
       }
     ],
     "facing=east,half=top,shape=straight": [
@@ -195,11 +154,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2",
-        "uvlock": true,
-        "x": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3",
         "uvlock": true,
         "x": 180
       }
@@ -219,11 +173,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
         "uvlock": true,
         "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "y": 180
       }
     ],
     "facing=north,half=bottom,shape=inner_right": [
@@ -239,11 +188,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
-        "uvlock": true,
-        "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
         "uvlock": true,
         "y": 270
       }
@@ -263,11 +207,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
         "uvlock": true,
         "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "y": 180
       }
     ],
     "facing=north,half=bottom,shape=outer_right": [
@@ -285,11 +224,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
         "uvlock": true,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "y": 270
       }
     ],
     "facing=north,half=bottom,shape=straight": [
@@ -305,11 +239,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2",
-        "uvlock": true,
-        "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3",
         "uvlock": true,
         "y": 270
       }
@@ -332,12 +261,6 @@
         "uvlock": true,
         "x": 180,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 270
       }
     ],
     "facing=north,half=top,shape=inner_right": [
@@ -353,11 +276,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
-        "uvlock": true,
-        "x": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
         "uvlock": true,
         "x": 180
       }
@@ -380,12 +298,6 @@
         "uvlock": true,
         "x": 180,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "x": 180,
-        "y": 270
       }
     ],
     "facing=north,half=top,shape=outer_right": [
@@ -401,11 +313,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
-        "uvlock": true,
-        "x": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
         "uvlock": true,
         "x": 180
       }
@@ -428,12 +335,6 @@
         "uvlock": true,
         "x": 180,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3",
-        "uvlock": true,
-        "x": 180,
-        "y": 270
       }
     ],
     "facing=south,half=bottom,shape=inner_left": [
@@ -445,9 +346,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner"
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner"
       }
     ],
     "facing=south,half=bottom,shape=inner_right": [
@@ -465,11 +363,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
         "uvlock": true,
         "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "y": 90
       }
     ],
     "facing=south,half=bottom,shape=outer_left": [
@@ -481,9 +374,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer"
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer"
       }
     ],
     "facing=south,half=bottom,shape=outer_right": [
@@ -499,11 +389,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
-        "uvlock": true,
-        "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
         "uvlock": true,
         "y": 90
       }
@@ -523,11 +408,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2",
         "uvlock": true,
         "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3",
-        "uvlock": true,
-        "y": 90
       }
     ],
     "facing=south,half=top,shape=inner_left": [
@@ -545,12 +425,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
         "uvlock": true,
         "x": 180,
         "y": 90
@@ -574,12 +448,6 @@
         "uvlock": true,
         "x": 180,
         "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 180
       }
     ],
     "facing=south,half=top,shape=outer_left": [
@@ -597,12 +465,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
-        "uvlock": true,
-        "x": 180,
-        "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
         "uvlock": true,
         "x": 180,
         "y": 90
@@ -626,12 +488,6 @@
         "uvlock": true,
         "x": 180,
         "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "x": 180,
-        "y": 180
       }
     ],
     "facing=south,half=top,shape=straight": [
@@ -652,12 +508,6 @@
         "uvlock": true,
         "x": 180,
         "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3",
-        "uvlock": true,
-        "x": 180,
-        "y": 90
       }
     ],
     "facing=west,half=bottom,shape=inner_left": [
@@ -673,11 +523,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
-        "uvlock": true,
-        "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
         "uvlock": true,
         "y": 90
       }
@@ -697,11 +542,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
         "uvlock": true,
         "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "y": 180
       }
     ],
     "facing=west,half=bottom,shape=outer_left": [
@@ -717,11 +557,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
-        "uvlock": true,
-        "y": 90
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
         "uvlock": true,
         "y": 90
       }
@@ -741,11 +576,6 @@
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
         "uvlock": true,
         "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "y": 180
       }
     ],
     "facing=west,half=bottom,shape=straight": [
@@ -761,11 +591,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2",
-        "uvlock": true,
-        "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3",
         "uvlock": true,
         "y": 180
       }
@@ -785,12 +610,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
         "uvlock": true,
         "x": 180,
         "y": 180
@@ -814,12 +633,6 @@
         "uvlock": true,
         "x": 180,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 270
       }
     ],
     "facing=west,half=top,shape=outer_left": [
@@ -837,12 +650,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2_outer",
-        "uvlock": true,
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
         "uvlock": true,
         "x": 180,
         "y": 180
@@ -866,12 +673,6 @@
         "uvlock": true,
         "x": 180,
         "y": 270
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3_outer",
-        "uvlock": true,
-        "x": 180,
-        "y": 270
       }
     ],
     "facing=west,half=top,shape=straight": [
@@ -889,12 +690,6 @@
       },
       {
         "model": "malum:block/vertical_soulwood_planks_stairs2",
-        "uvlock": true,
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "malum:block/vertical_soulwood_planks_stairs3",
         "uvlock": true,
         "x": 180,
         "y": 180

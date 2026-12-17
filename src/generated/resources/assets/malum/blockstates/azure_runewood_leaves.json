@@ -20,6 +20,12 @@
     },
     "color=6": {
       "model": "malum:block/azure_runewood_leaves6"
+    },
+    "color=7": {
+      "model": "malum:block/azure_runewood_leaves7"
+    },
+    "color=8": {
+      "model": "malum:block/azure_runewood_leaves8"
     }
   }
 }

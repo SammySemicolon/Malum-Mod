@@ -1,6 +1,7 @@
 package com.sammy.malum.common.item.curiosities.weapons.scythe;
 
 import com.sammy.malum.common.effect.gluttony.*;
+import com.sammy.malum.common.item.spirit.ISpiritAffiliatedItem;
 import com.sammy.malum.core.helpers.*;
 import com.sammy.malum.core.systems.spirit.SpiritLike;
 import com.sammy.malum.registry.common.*;
@@ -16,7 +17,7 @@ import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 
 
-public class RavenousScytheItem extends MagicScytheItem {
+public class RavenousScytheItem extends MagicScytheItem implements ISpiritAffiliatedItem {
 
     public RavenousScytheItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, LodestoneItemProperties properties) {
         super(tier, attackDamage, attackSpeed, magicDamage, 0.5f, 3f, properties);

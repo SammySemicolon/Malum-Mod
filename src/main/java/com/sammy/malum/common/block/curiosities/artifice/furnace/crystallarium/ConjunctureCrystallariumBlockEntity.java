@@ -4,13 +4,11 @@ import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumAbstractFu
 import com.sammy.malum.common.block.curiosities.artifice.furnace.MalumFurnaceBlockItemStackHandler;
 import com.sammy.malum.common.block.soulstone.SoulstoneBudBlockEntity;
 import com.sammy.malum.common.recipe.furnace.crystallarium.ConjunctureCrystallariumRecipe;
-import com.sammy.malum.common.recipe.CrystalPropertyModifier;
 import com.sammy.malum.registry.common.MalumDataMaps;
 import com.sammy.malum.registry.common.block.MalumBlockEntities;
 import com.sammy.malum.registry.common.recipe.MalumRecipeTypes;
 import com.sammy.malum.visual_effects.block.ConjunctureCrystallariumParticleEffects;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
@@ -21,6 +19,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryGroupingSystem;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventorySection;
 
 import java.util.Collections;
 
@@ -28,7 +28,12 @@ import static com.sammy.malum.common.block.curiosities.artifice.furnace.crystall
 
 public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlockEntity<SingleRecipeInput, ConjunctureCrystallariumRecipe> {
 
-    private final MalumFurnaceBlockItemStackHandler inv = MalumFurnaceBlockItemStackHandler.create(this, 5).setOutputSlots(2, 3, 4).build();
+    private final MalumFurnaceBlockItemStackHandler inv = MalumFurnaceBlockItemStackHandler.create(this, new InventoryGroupingSystem(
+                    new InventorySection(0).addInsertCondition(this::isFuel),
+                    new InventorySection(1),
+                    new InventorySection(2, 4).disablePlayerAccess()
+            ))
+            .build();
 
     public ConjunctureCrystallariumBlockEntity(LodestoneBlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state, MalumRecipeTypes.CONJUNCTURE_CRYSTALLARIUM.get());
@@ -49,11 +54,11 @@ public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlo
 
     @Override
     public void clientTick(Level level) {
-        ConjunctureCrystallariumParticleEffects.passiveCrystallariumParticles(this); //TODO does this even work?
+        ConjunctureCrystallariumParticleEffects.passiveCrystallariumParticles(this);
     }
 
     @Override
-    protected MalumFurnaceBlockItemStackHandler inventory() {
+    protected MalumFurnaceBlockItemStackHandler getInventory() {
         return inv;
     }
 
@@ -63,53 +68,48 @@ public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlo
      *
      */
     @Override
-    protected boolean optionalPreValidation(ServerLevel level, NonNullList<ItemStack> results, ConjunctureCrystallariumRecipe recipe) {
+    protected boolean validateRecipe(ServerLevel level, ConjunctureCrystallariumRecipe recipe) {
         var posAbove = this.getBlockPos().above();
         var stateAbove = level.getBlockState(posAbove);
-        var optionalCrystal = recipe.getCrystalToGrow();
-        if (optionalCrystal.isEmpty()) return true; //If no crystal is required to grow, then just proceed.
+        var optional = recipe.getCrystalToGrow();
+        if (optional.isEmpty()) return true; //If no crystal is required to grow, then just proceed.
 
-        Block crystalToGrow = optionalCrystal.get().getBlock();
-        if (stateAbove.is(crystalToGrow)) { // We need this crystal above
-            var optionalProperty = optionalCrystal.get().getOptionalIntProperty(crystalToGrow.getStateDefinition());
-            if (optionalProperty.isEmpty()) return false;
-            var operation = optionalCrystal.get().operation();
-
-            boolean allowFurnaceProgress = false;
-
-            //If ADD -> don't allow if current property is maxValue or higher
-            if (operation == CrystalPropertyModifier.PropertyOperation.ADD) {
-                var maxValue = Collections.max(optionalProperty.get().getPossibleValues());
-                allowFurnaceProgress = stateAbove.getValue(optionalProperty.get()) < maxValue;
-            }
-
-            //If SUB -> don't allow if current property is minValue or lower
-            if (operation == CrystalPropertyModifier.PropertyOperation.SUBTRACT) {
-                var minValue = Collections.min(optionalProperty.get().getPossibleValues());
-                allowFurnaceProgress = stateAbove.getValue(optionalProperty.get()) > minValue;
-            }
-
-            return allowFurnaceProgress;
+        var crystal = optional.get();
+        var crystalBlock = crystal.getBlock();
+        if (!stateAbove.is(crystalBlock)) {
+            return false;
         }
+        var propertyOptional = crystal.getOptionalIntProperty(crystalBlock.getStateDefinition());
+        if (propertyOptional.isEmpty()) {
+            return false;
+        }
+        var property = propertyOptional.get();
+        var operation = crystal.operation();
 
-        return false;
+        //If ADD -> don't allow if current property is maxValue or higher
+        var possibleValues = property.getPossibleValues();
+        var value = stateAbove.getValue(property);
+
+        return switch (operation) {
+            case ADD -> value < Collections.max(possibleValues);
+            case SUBTRACT -> value > Collections.min(possibleValues);
+        };
     }
 
     /**
      * If recipe requires a crystal to grow and has this crystal block placed above, it will execute the property modification.
      */
     @Override
-    protected void onFinishRecipe(ConjunctureCrystallariumRecipe recipe, ServerLevel level) {
-        var optionalCrystal = recipe.getCrystalToGrow();
-        if (optionalCrystal.isEmpty()) return;
+    protected void onRecipeCompletion(ConjunctureCrystallariumRecipe recipe, ServerLevel level) {
+        var optional = recipe.getCrystalToGrow();
+        if (optional.isEmpty()) return;
 
-        var crystalModifier = optionalCrystal.get();
-
-        var posAbove = this.getBlockPos().above();
+        var crystal = optional.get();
+        var posAbove = getBlockPos().above();
         var stateAbove = level.getBlockState(posAbove);
-        if (!stateAbove.isAir() && !stateAbove.is(crystalModifier.getBlock())) return;
+        if (!stateAbove.isAir() && !stateAbove.is(crystal.getBlock())) return;
 
-        var modifiedState = crystalModifier.modify(stateAbove);
+        var modifiedState = crystal.modify(stateAbove);
         level.setBlock(posAbove, modifiedState, Block.UPDATE_CLIENTS);
 
         //No special handling for other crystals for now
@@ -120,7 +120,7 @@ public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlo
 
     @Override
     protected SingleRecipeInput getRecipeInput() {
-        var inputStack = this.inventory().getStackInSlot(1);
+        var inputStack = getInventory().getStackInSlot(1);
         return new SingleRecipeInput(inputStack);
     }
 
@@ -128,5 +128,9 @@ public class ConjunctureCrystallariumBlockEntity extends MalumAbstractFurnaceBlo
     protected int getBurnDuration(ItemStack fuel) {
         var burnData = fuel.getItemHolder().getData(MalumDataMaps.CONJUNCTURE_CRYSTALLARIUM_FUEL);
         return burnData != null ? burnData.burnTime() : 0;
+    }
+
+    private boolean isFuel(ItemStack stack) {
+        return stack.getItemHolder().getData(MalumDataMaps.CONJUNCTURE_CRYSTALLARIUM_FUEL) != null;
     }
 }

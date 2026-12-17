@@ -1,7 +1,7 @@
 package com.sammy.malum.common.data.listener.spirit;
 
 import com.sammy.malum.config.*;
-import com.sammy.malum.core.systems.recipe.*;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import com.sammy.malum.core.systems.registry.*;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import com.sammy.malum.registry.common.magic.*;

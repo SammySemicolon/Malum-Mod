@@ -247,12 +247,17 @@ public class SpiritJarBlockEntity extends LodestoneBlockEntity implements IInven
     @Override
     public void removeComponentsFromTag(CompoundTag tag) {
         tag.remove("contents");
+        tag.remove("empty");
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         if (contents != null) {
-                tag.put("contents", SpiritJarContentsComponent.CODEC.encodeStart(NbtOps.INSTANCE, contents).getOrThrow());
+            tag.put("contents", SpiritJarContentsComponent.CODEC.encodeStart(NbtOps.INSTANCE, contents).getOrThrow());
+        } else {
+            // Clients ignore block entity updates with no data, so an emptied jar would keep showing its old spirits.
+            // This marker gives the update something to carry,loading then finds no contents and clears the jar.
+            tag.putBoolean("empty", true);
         }
     }
 

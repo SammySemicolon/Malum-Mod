@@ -6,20 +6,16 @@ import com.sammy.malum.visual_effects.*;
 import net.minecraft.core.*;
 import net.minecraft.world.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.phys.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
-import team.lodestar.lodestone.modules.toolkit.inventory.ItemStackHandlerItemDisplayData;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
-
-import java.util.Optional;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackHandler;
 
 public abstract class MalumItemHolderBlockEntity extends ItemHolderBlockEntity implements IMalumSpecialItemAccessPoint, Clearable {
 
     public MalumItemHolderBlockEntity(LodestoneBlockEntityType<? extends MalumItemHolderBlockEntity> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        inventory = MalumBlockItemStackHandler.create(this, 1).build();
+        inventory = MalumBlockItemStackHandler.create(this).build();
     }
 
     @Override

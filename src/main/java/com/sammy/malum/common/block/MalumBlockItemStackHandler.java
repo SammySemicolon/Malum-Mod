@@ -2,90 +2,55 @@ package com.sammy.malum.common.block;
 
 import com.sammy.malum.common.item.spirit.*;
 
-import com.sammy.malum.core.systems.recipe.SpiritIngredient;
+import com.sammy.malum.core.systems.recipe.inputs.SpiritIngredient;
 import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.sound.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.*;
-import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.jetbrains.annotations.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryGroupingSystem;
+import team.lodestar.lodestone.modules.toolkit.inventory.InventoryInsertCondition;
 import team.lodestar.lodestone.modules.toolkit.inventory.InventoryInteractionResult;
-import team.lodestar.lodestone.modules.toolkit.inventory.InventoryInteractionResultBuilder;
-import team.lodestar.lodestone.modules.toolkit.inventory.InventoryItemStackTransaction;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackBlockHandler;
-import team.lodestar.lodestone.modules.toolkit.inventory.LodestoneItemStackHandler;
+import team.lodestar.lodestone.modules.toolkit.inventory.handler.LodestoneItemStackBlockHandler;
 
 import java.util.Collection;
 import java.util.function.*;
 
 public class MalumBlockItemStackHandler extends LodestoneItemStackBlockHandler {
 
-    public static MalumBlockItemStackHandlerBuilder create(LodestoneBlockEntity parent, int slotCount) {
-        return new MalumBlockItemStackHandlerBuilder(parent, slotCount);
+    public static MalumBlockItemStackHandlerBuilder create(LodestoneBlockEntity parent) {
+        return new MalumBlockItemStackHandlerBuilder(parent);
     }
 
-    public MalumBlockItemStackHandler(LodestoneBlockEntity parent, int slotCount, int allowedItemSize, BiPredicate<LodestoneItemStackHandler, ItemStack> inputPredicate, Runnable contentsChangeBehavior) {
-        super(parent, slotCount, allowedItemSize, inputPredicate, contentsChangeBehavior);
-    }
-
-    @Override
-    public void onContentsChanged(int slot) {
-        super.onContentsChanged(slot);
-        parent.setDirty();
-    }
-
-    @Override
-    public InventoryInteractionResult insertItem(ServerLevel level, ItemStack stack) {
-        ItemStack remaining = stack.copy();
-        for (int i = 0; i < getSlots() && !remaining.isEmpty(); i++) {
-            remaining = insertItem(i, remaining, true);
-        }
-        int count = Math.min(stack.getCount() - remaining.getCount(), getAllowedItemSize());
-        if (count <= 0) {
-            return noChange(InventoryInteractionResult.insert(), stack);
-        }
-        return insertItem(level, stack.split(count), false);
-    }
-
-    @Override
-    public InventoryInteractionResult extractItem(ServerLevel level, Function<ItemStack, Integer> amount) {
-        if (isEmpty()) {
-            return noChange(InventoryInteractionResult.extract(), ItemStack.EMPTY);
-        }
-        var result = super.extractItem(level, amount);
-        return result == InventoryInteractionResult.EMPTY ? noChange(InventoryInteractionResult.extract(), ItemStack.EMPTY) : result;
-    }
-
-    private static InventoryInteractionResult noChange(InventoryInteractionResultBuilder builder, ItemStack external) {
-        return builder
-                .internalChange(InventoryItemStackTransaction.updated(ItemStack.EMPTY, ItemStack.EMPTY, -1))
-                .externalChange(InventoryItemStackTransaction.updated(external, external, -1))
-                .build();
+    public MalumBlockItemStackHandler(LodestoneBlockEntity parent, int slotCount, int allowedItemSize, InventoryGroupingSystem groupingSystem, InventoryInsertCondition insertCondition, Runnable contentsChangeBehavior) {
+        super(parent, slotCount, allowedItemSize, groupingSystem, insertCondition, contentsChangeBehavior);
     }
 
     @Override
     protected void processResult(ServerLevel level, InventoryInteractionResult result) {
-        if (result.wasSuccessful()) {
-            var stack = result.getTransferredItem();
-            var soundEvent = getExtractSound(stack);
-            playSound(level, soundEvent, stack);
-        }
+        var stack = result.getTransferredItem();
+        boolean insert = result.interactionType().equals(InventoryInteractionResult.InteractionType.INSERT);
+        var soundEvent = insert ? getInsertSound(stack) : getExtractSound(stack);
+        playSound(level, soundEvent, stack);
     }
 
     @Override
     public boolean isItemValid(int slot, @NotNull ItemStack stack) {
         if (stack.is(MalumTags.Items.SPIRITS)) {
             for (int i = 0; i < getSlots(); i++) {
-                if (i != slot) {
-                    ItemStack stackInSlot = getStackInSlot(i);
-                    if (!stackInSlot.isEmpty() && stackInSlot.is(stack.getItem()))
-                        return false;
+                if (i == slot) {
+                    continue;
                 }
+                ItemStack stackInSlot = getStackInSlot(i);
+                if (stackInSlot.isEmpty() || !stackInSlot.is(stack.getItem())) {
+                    continue;
+                }
+                return false;
             }
         }
         return super.isItemValid(slot, stack);

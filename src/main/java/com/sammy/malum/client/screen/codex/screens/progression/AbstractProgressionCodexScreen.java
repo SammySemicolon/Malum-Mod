@@ -26,11 +26,11 @@ import org.jetbrains.annotations.*;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 import org.joml.Vector2i;
-import org.joml.Vector2ic;
 import org.lwjgl.opengl.*;
 import team.lodestar.lodestone.systems.rendering.*;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.sammy.malum.MalumMod.*;
@@ -77,10 +77,14 @@ public abstract class AbstractProgressionCodexScreen extends AbstractMalumCodexS
     protected final Minecraft minecraft = Minecraft.getInstance();
 
     protected AbstractProgressionCodexScreen(Holder<SoundEvent> sweetenerSound, int backgroundImageWidth, int backgroundImageHeight) {
+        this(sweetenerSound, backgroundImageWidth, backgroundImageHeight, null);
+    }
+
+    protected AbstractProgressionCodexScreen(Holder<SoundEvent> sweetenerSound, int backgroundImageWidth, int backgroundImageHeight, @Nullable List<BookChapter> chapters) {
         super(Component.empty(), sweetenerSound);
         this.backgroundImageWidth = backgroundImageWidth;
         this.backgroundImageHeight = backgroundImageHeight;
-        chapters = getChapters();
+        this.chapters = new ArrayList<>(chapters != null ? chapters : getChapters());
 
         NeoForge.EVENT_BUS.post(new SetupMalumCodexEntriesEvent(this));
         setupObjects();
@@ -90,7 +94,12 @@ public abstract class AbstractProgressionCodexScreen extends AbstractMalumCodexS
 
     public abstract void renderBackground(PoseStack poseStack);
 
-    public abstract List<BookChapter> getChapters();
+    /**
+     * Addons should add chapters to existing screens through SetupMalumCodexEntriesEvent instead.
+     */
+    public List<BookChapter> getChapters() {
+        return List.of();
+    }
 
     @Override
     public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
@@ -272,14 +281,23 @@ public abstract class AbstractProgressionCodexScreen extends AbstractMalumCodexS
         var window = minecraft.getWindow();
         this.width = window.getGuiScaledWidth();
         this.height = window.getGuiScaledHeight();
+        progressionObjects.clear();
         for (BookChapter chapter : chapters) {
             chapter.place(this, progressionObjects);
         }
     }
 
     public void faceOrigin() {
-        var first = progressionObjects.getFirst();
-        faceObject(first);
+        for (BookObject<AbstractProgressionCodexScreen> object : progressionObjects.getObjects()) {
+            if (object.isValid(this)) {
+                faceObject(object);
+                return;
+            }
+        }
+        xOffset = 0;
+        yOffset = 0;
+        backgroundXOffset = xOffset;
+        backgroundYOffset = yOffset;
     }
 
     public void faceObject(BookObject<?> object) {

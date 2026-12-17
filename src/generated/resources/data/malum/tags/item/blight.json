@@ -1,7 +1,8 @@
 {
   "values": [
-    "malum:columnar_blight",
     "malum:blighted_earth",
+    "malum:tangled_blight",
+    "malum:columnar_blight",
     "malum:blight",
     "malum:blighted_gunk",
     "malum:blighted_gunk",

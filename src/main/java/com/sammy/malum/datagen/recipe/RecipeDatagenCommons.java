@@ -1,6 +1,9 @@
 package com.sammy.malum.datagen.recipe;
 
 import com.mojang.datafixers.util.Pair;
+import com.sammy.malum.common.data.component.soulstone.StoredInSoulstoneMetal;
+import com.sammy.malum.core.systems.recipe.CrystalPropertyModifier;
+import com.sammy.malum.datagen.recipe.builder.OreDerealizationRecipeBuilder;
 import com.sammy.malum.datagen.recipe.builder.vanilla.IngredientBasedCookingRecipeBuilder;
 import com.sammy.malum.registry.common.util.data.BlockBundle;
 import com.sammy.malum.registry.common.util.data.BlockBundleWithWall;
@@ -19,6 +22,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 import java.util.Arrays;
 import java.util.List;
@@ -297,6 +303,7 @@ public class RecipeDatagenCommons {
                 .unlockedBy(condition.getFirst(), condition.getSecond())
                 .save(recipeOutput, recipeName.withSuffix("_blasting"));
     }
+
 
     public static Criterion<?> has(MinMaxBounds.Ints count, ItemLike item) {
         return inventoryTrigger(ItemPredicate.Builder.item().of(item).withCount(count));

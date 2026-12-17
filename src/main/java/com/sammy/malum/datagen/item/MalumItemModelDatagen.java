@@ -4,8 +4,8 @@ import com.sammy.malum.*;
 import com.sammy.malum.common.item.curiosities.*;
 import com.sammy.malum.common.item.curiosities.curios.runes.*;
 import com.sammy.malum.common.item.spirit.*;
-import com.sammy.malum.datagen.set.MalumMetallicsDatagen;
 import com.sammy.malum.registry.common.MalumContent;
+import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import net.minecraft.data.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.common.data.*;
@@ -47,7 +47,9 @@ public class MalumItemModelDatagen extends LodestoneItemModelSystem {
         MalumItemModelSmithTypes.IMPETUS_ITEM.act(data, MalumContent.AlchemyAndMetallics.IFRIT_IMPETUS, MalumContent.AlchemyAndMetallics.FRACTURED_IFRIT_IMPETUS);
 
         setTexturePath("alchemy/metallics/");
-        MalumMetallicsDatagen.MALUM.addItemModels(data);
+        for (MetallicsRegistrySet malumSet : MetallicsRegistrySet.getMalumSets()) {
+            malumSet.addItemModels(data);
+        }
 
         setTexturePath("");
         MalumItemModelSmithTypes.BUILTIN_ENTITY_ITEM.act(data, MalumContent.GEAS);

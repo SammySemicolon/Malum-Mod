@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column_horizontal",
   "textures": {
-    "all": "malum:block/building/wool/pink_alchemized_wool"
+    "end": "malum:block/building/wool/pink_alchemized_wool_top",
+    "side": "malum:block/building/wool/pink_alchemized_wool"
   }
 }

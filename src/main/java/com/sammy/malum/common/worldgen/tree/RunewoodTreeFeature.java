@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.feature.*;
 import org.joml.Vector2i;
+import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.modules.toolkit.worldgen.LodestoneWorldgenBuilder;
 import team.lodestar.lodestone.modules.toolkit.worldgen.LodestoneWorldgenBuilderEntry;
 import team.lodestar.lodestone.modules.toolkit.worldgen.LodestoneWorldgenBuilderLayer;
@@ -146,15 +147,20 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
     }
 
     public static void applyLeavesColor(LodestoneWorldgenBuilderLayer leaves, RandomSource randomSource) {
-        HashMap<Vector2i, Integer> max = leaves.getEntries().stream()
-                .collect(Collectors.toMap(
-                        e -> new Vector2i(e.position().getX(), e.position().getZ()),
-                        e -> e.position().getY(),
-                        Integer::max,
-                        HashMap::new
-                ));
-        var offset = randomSource.nextFloat();
         Collection<LodestoneWorldgenBuilderEntry> entries = leaves.getEntries();
+
+        int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
+        for (LodestoneWorldgenBuilderEntry entry : entries) {
+            int y = entry.position().getY();
+            if (y > maxY) {
+                maxY = y;
+            }
+            if (y < minY) {
+                minY = y;
+            }
+        }
+
+        int height = maxY - minY;
         for (LodestoneWorldgenBuilderEntry entry : entries) {
             var state = entry.blockState();
             if (!(state.getBlock() instanceof StagedLeavesBlock stagedLeavesBlock)) {
@@ -162,14 +168,11 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
             }
 
             BlockPos position = entry.position();
-            int x = position.getX();
             int y = position.getY();
-            int z = position.getZ();
             int scale = stagedLeavesBlock.getColorProperty().getPossibleValues().size();
 
-            Vector2i key = new Vector2i(x, z);
-            int stage = Mth.abs(max.get(key) - y - Math.round(offset * scale)) % scale;
-
+            float delta = (y - minY) / (float)height;
+            int stage = Easing.SINE_IN_OUT.lerp(delta, scale-1, 0);
             IntegerProperty property = stagedLeavesBlock.getColorProperty();
 
             entry.changeState(state.setValue(property, stage));
@@ -216,19 +219,16 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
         }
         HashMap<BlockPos, BlockState> toAdd = new HashMap<>();
         for (LodestoneWorldgenBuilderEntry entry : leaves.getEntries()) {
-            BlockPos position = entry.position();
-            BlockPos below = position.below();
-            if (level.getRandom().nextFloat() < 0.35f) {
-                continue;
-            }
-            if (!canPlaceTree(level, below)) {
-                continue;
-            }
-            BlockState state = entry.blockState();
+            var state = entry.blockState();
+            var position = entry.position();
             if (!(state.getBlock() instanceof StagedLeavesBlock leavesBlock)) {
                 continue;
             }
+            var below = position.below();
             if (leaves.containsKey(below)) {
+                continue;
+            }
+            if (level.getRandom().nextFloat() < 0.35f) {
                 continue;
             }
             if (!level.isEmptyBlock(below)) {
@@ -239,6 +239,12 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
 
             var leafColor = state.getValue(leavesBlock.getColorProperty());
             int appropriatedLeafColor = leafColor % color.getPossibleValues().size();
+
+            int height =
+            for (int i = 0; i < ; i++) {
+
+            }
+
             toAdd.put(below, hangingLeaves.defaultBlockState().setValue(color, appropriatedLeafColor));
         }
         for (Map.Entry<BlockPos, BlockState> entry : toAdd.entrySet()) {

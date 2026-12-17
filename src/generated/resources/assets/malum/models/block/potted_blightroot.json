@@ -2,6 +2,6 @@
   "parent": "minecraft:block/flower_pot_cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "plant": "malum:block/blight/blightroot"
+    "plant": "malum:block/blight/foliage/blightroot"
   }
 }

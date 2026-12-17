@@ -36,7 +36,7 @@ public class FarmersDelightCompat {
     public static class LoadedOnly {
 
         public static Item createSouledIronKnife(LodestoneItemProperties properties) {
-            return new MagicKnifeItem(MalumItemTiers.SOULED_IRON, 1, 2, 2, properties);
+            return new MagicKnifeItem(MalumItemTiers.SOULED_IRON, 2, 2, 1, properties);
         }
         public static Item createSoulStainedSteelKnife(LodestoneItemProperties properties) {
             return new MagicKnifeItem(MalumItemTiers.SOUL_STAINED_STEEL, 2, 2, 2, properties);

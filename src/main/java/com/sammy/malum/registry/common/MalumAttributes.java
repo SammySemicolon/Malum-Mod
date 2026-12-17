@@ -5,19 +5,20 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.lodestone.modules.core.attribute.LodestoneAttributeBuilder;
-import team.lodestar.lodestone.modules.core.attribute.LodestoneRangedAttribute;
 
 import static com.sammy.malum.MalumMod.MALUM;
 import static team.lodestar.lodestone.modules.core.attribute.LodestoneRangedAttribute.*;
 
 public class MalumAttributes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, MALUM);
+
+    public static final ResourceLocation BASE_WAND_SPELL_RECOVERY_RATE = MalumMod.malumPath("base_wand_spell_rate");
+    public static final ResourceLocation BASE_WAND_SPELL_CAPACITY = MalumMod.malumPath("base_wand_spell_capacity");
+    public static final ResourceLocation BASE_WAND_CHARGE_TIME = MalumMod.malumPath("base_wand_spell_capacity");
 
     public static final ResourceLocation BASE_CHARGE_DURATION = MalumMod.malumPath("base_charge_duration");
     public static final ResourceLocation BASE_CHARGE_CAPACITY = MalumMod.malumPath("base_charge_capacity");
@@ -30,6 +31,10 @@ public class MalumAttributes {
     public static final DeferredHolder<Attribute, Attribute> SOUL_WARD_RECOVERY_RATE = registerAttribute(create(MalumMod.malumPath("soul_ward_recovery_rate"), 1.0D, 0.0D, 2048.0D).setSyncable(true));
     public static final DeferredHolder<Attribute, Attribute> SOUL_WARD_RECOVERY_GAIN = registerAttribute(create(MalumMod.malumPath("soul_ward_recovery_gain"), 1.0D, 0.0D, 2048.0D).setSyncable(true));
     public static final DeferredHolder<Attribute, Attribute> SOUL_WARD_CAPACITY = registerAttribute(create(MalumMod.malumPath("soul_ward_capacity"), 0D, 0.0D, 2048.0D).setSyncable(true));
+
+    public static final DeferredHolder<Attribute, Attribute> WAND_SPELL_CAPACITY = registerAttribute(create(MalumMod.malumPath("spell_capacity"), 0D, 0.0D, 2048.0D).setAsBaseAttribute(BASE_WAND_SPELL_CAPACITY).setSyncable(true));
+    public static final DeferredHolder<Attribute, Attribute> WAND_SPELL_RECOVERY_RATE = registerAttribute(create(MalumMod.malumPath("spell_recovery_rate"), 0D, 0.0D, 2048.0D).setAsBaseAttribute(BASE_WAND_SPELL_RECOVERY_RATE).setSyncable(true));
+    public static final DeferredHolder<Attribute, Attribute> WAND_CHARGE_TIME = registerAttribute(create(MalumMod.malumPath("charge_time"), 0D, 0.0D, 2048.0D).setAsBaseAttribute(BASE_WAND_CHARGE_TIME).setSyncable(true));
 
     public static final DeferredHolder<Attribute, Attribute> CHARGE_DURATION = registerAttribute(create(MalumMod.malumPath("charge_duration"), 0D, 0.0D, 2048.0D).setAsBaseAttribute(BASE_CHARGE_DURATION).setSentiment(Attribute.Sentiment.NEGATIVE).setSyncable(true));
     public static final DeferredHolder<Attribute, Attribute> CHARGE_CAPACITY = registerAttribute(create(MalumMod.malumPath("charge_capacity"), 0D, 0.0D, 2048.0D).setAsBaseAttribute(BASE_CHARGE_CAPACITY).setSyncable(true));

@@ -2,7 +2,7 @@ package com.sammy.malum.common.block.soulstone;
 
 import com.sammy.malum.common.data.map.*;
 import com.sammy.malum.common.recipe.derealization.OreDerealizationRecipe;
-import com.sammy.malum.common.recipe.derealization.RuleTestRecipeInput;
+import com.sammy.malum.core.systems.recipe.inputs.RuleTestRecipeInput;
 import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.recipe.MalumRecipeTypes;
 import net.minecraft.core.*;
@@ -69,26 +69,6 @@ public class SoulstoneBudCommons {
         }
         return new Vec3(x, y, z);
     };
-
-    public static SoulstoneOreConversionMap.SoulstoneOreConversion getConversionById(Level level, RandomSource random, BlockState state) {
-
-        var conversion = state.getBlockHolder().getData(MalumDataMaps.SOULSTONE_ORE_CONVERSION);
-        if (conversion == null) {
-            return null;
-        }
-        var conversions = conversion.possibleConversions();
-        for (SoulstoneOreConversionMap.SoulstoneOreConversion possibleConversion : conversions) {
-            Optional<RuleTest> optional = possibleConversion.condition();
-            if (optional.isEmpty()) {
-                return possibleConversion;
-            }
-            var condition = optional.get();
-            if (condition.test(state, random)) {
-                return possibleConversion;
-            }
-        }
-        return null;
-    }
 
     /*outdated can be removed probably
     public static SoulstoneOreConversionMap.SoulstoneOreConversion getValidConversion(RandomSource random, BlockState state) {

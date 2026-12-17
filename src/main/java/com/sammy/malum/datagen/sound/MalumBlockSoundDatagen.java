@@ -2,7 +2,7 @@ package com.sammy.malum.datagen.sound;
 
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.util.GeodeCrystalRegistrySet;
-import com.sammy.malum.registry.common.util.MetallicsItemRegistryBundle;
+import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import com.sammy.malum.registry.common.sound.*;
 import com.sammy.malum.registry.common.util.building.CommonStoneBuildingSet;
 
@@ -219,7 +219,7 @@ public class MalumBlockSoundDatagen extends MalumSoundDatagenWrapper {
 //                b -> b.modifySounds(se -> se.pitch(pitch)));
     }
 
-    public void addMetallicsSounds(MetallicsItemRegistryBundle metallics, float pitch) {
+    public void addMetallicsSounds(MetallicsRegistrySet metallics, float pitch) {
         add(metallics.getOreSound(), "block/ore/derealized", b -> b.modifySounds(se -> se.pitch(pitch - 0.1f)));
         add(metallics.getDeepslateOreSound(), "block/ore/derealized", b -> b.modifySounds(se -> se.pitch(pitch - 0.2f)));
         add(metallics.getDerealizedBlockSound(), "block/ore/derealized", b -> b.modifySounds(se -> se.pitch(pitch + 0.1f)));
