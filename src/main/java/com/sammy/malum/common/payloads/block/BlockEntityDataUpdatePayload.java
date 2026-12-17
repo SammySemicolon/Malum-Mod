@@ -24,7 +24,7 @@ public abstract class BlockEntityDataUpdatePayload<T extends BlockEntityDataUpda
         this.data = getInfoCodec().decode(buf);
     }
 
-    public abstract StreamCodec<ByteBuf, T> getInfoCodec();
+    public abstract StreamCodec<RegistryFriendlyByteBuf, T> getInfoCodec();
 
     @Override
     public void handle(IPayloadContext iPayloadContext) {

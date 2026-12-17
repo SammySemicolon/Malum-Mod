@@ -95,12 +95,9 @@ public class MalumLesserSoulstuffTab extends AbstractMalumCreativeTab {
                 createCategory("blight")
                         .addItems(
                                 BuildingBlocks.BLIGHTED_SOULWOOD,
-                                Blight.COLUMNAR_BLIGHT,
-                                Blight.BLIGHTED_EARTH,
-                                Blight.BLIGHT,
-                                Blight.BLIGHTED_GUNK,
-                                Blight.BLIGHTPEARL,
-                                Blight.BLIGHTROOT
+                                Blight.BLIGHTED_EARTH, Blight.TANGLED_BLIGHT, Blight.COLUMNAR_BLIGHT,
+                                Blight.INVASIVE_BLIGHT, Blight.BLIGHTPEARL, Blight.BLIGHTROOT,
+                                Blight.BLIGHTED_GUNK
                         ).nextLine()
                         .addItems(
                                 Blight.SCARSTONE,

@@ -1,7 +1,7 @@
 package com.sammy.malum.common.worldgen.tree;
 
 import com.sammy.malum.common.block.blight.*;
-import com.sammy.malum.common.block.blight.CreepingBlightBlock.*;
+import com.sammy.malum.common.block.blight.BlightRootBlock.*;
 import com.sammy.malum.common.block.flora.wood.StagedLeavesBlock;
 import com.sammy.malum.common.worldgen.blight.*;
 import com.sammy.malum.registry.common.MalumContent;
@@ -22,7 +22,7 @@ import team.lodestar.lodestone.modules.toolkit.worldgen.PlacementCondition;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.sammy.malum.common.block.blight.CreepingBlightBlock.BlightType.*;
+import static com.sammy.malum.common.block.blight.BlightRootBlock.BlightType.*;
 import static com.sammy.malum.common.worldgen.WorldgenHelper.*;
 import static com.sammy.malum.common.worldgen.tree.RunewoodTreeFeature.*;
 import static com.sammy.malum.registry.common.MalumContent.BuildingBlocks.*;
@@ -35,7 +35,7 @@ public class SoulwoodTreeFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private static BlockState makeClingingBlight(BlightType blightType, Direction direction) {
-        return MalumContent.Blight.CLINGING_BLIGHT.get().defaultBlockState().setValue(CreepingBlightBlock.BLIGHT_TYPE, blightType).setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
+        return MalumContent.Blight.CLINGING_BLIGHT.get().defaultBlockState().setValue(BlightRootBlock.BLIGHT_TYPE, blightType).setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
     }
 
     //TODO: all of this should be a FeatureConfiguration
@@ -239,7 +239,6 @@ public class SoulwoodTreeFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     public static void makeOverhang(LodestoneWorldgenBuilderLayer leaves, WorldGenLevel level, Vec2 center) {
-        var random = level.getRandom();
         var toAdd = new HashMap<BlockPos, BlockState>();
         for (LodestoneWorldgenBuilderEntry entry : leaves.getEntries()) {
             var position = entry.position();
@@ -255,7 +254,8 @@ public class SoulwoodTreeFeature extends Feature<NoneFeatureConfiguration> {
             var mutable = below.mutable();
             float xDifference = center.x - position.getX();
             float zDifference = center.y - position.getZ();
-            int hang = Math.round(Mth.sqrt(xDifference * xDifference + zDifference * zDifference)) - 5;
+            float distance = Mth.sqrt(xDifference * xDifference + zDifference * zDifference);
+            int hang = Math.round(distance) - 2;
             for (int i = 0; i <= hang; i++) {
                 if (!level.isEmptyBlock(mutable)) {
                     continue;

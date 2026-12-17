@@ -6,6 +6,7 @@ import com.sammy.malum.common.block.curiosities.artifice.OpenStateUpdateData;
 import com.sammy.malum.common.block.curiosities.artifice.RedstoneTimeIntervalType;
 import io.netty.buffer.ByteBuf;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -17,7 +18,7 @@ public final class WaveformDiodeUpdateData extends OpenStateUpdateData {
             Codec.BOOL.fieldOf("open").forGetter(WaveformDiodeUpdateData::isOpen)
     ).apply(instance, WaveformDiodeUpdateData::new));
 
-    public static StreamCodec<ByteBuf, WaveformDiodeUpdateData> STREAM_CODEC = StreamCodec.composite(
+    public static StreamCodec<RegistryFriendlyByteBuf, WaveformDiodeUpdateData> STREAM_CODEC = StreamCodec.composite(
             RedstoneTimeIntervalType.STREAM_CODEC, WaveformDiodeUpdateData::getType,
             ByteBufCodecs.VAR_INT, WaveformDiodeUpdateData::getFrequency,
             ByteBufCodecs.BOOL, WaveformDiodeUpdateData::isOpen,

@@ -18,7 +18,7 @@ public class WaveformDiodeStateUpdatePayload extends BlockEntityDataUpdatePayloa
     }
 
     @Override
-    public StreamCodec<ByteBuf, WaveformDiodeUpdateData> getInfoCodec() {
+    public StreamCodec<RegistryFriendlyByteBuf, WaveformDiodeUpdateData> getInfoCodec() {
         return WaveformDiodeUpdateData.STREAM_CODEC;
     }
 }

@@ -19,7 +19,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import static com.sammy.malum.MalumMod.RANDOM;
 
 @SuppressWarnings("NullableProblems")
-public abstract class MalumLeavesBlock extends LeavesBlock implements StagedLeavesBlock {
+public class MalumLeavesBlock extends LeavesBlock implements StagedLeavesBlock {
+
+    public static final IntegerProperty COLOR = IntegerProperty.create("color", 0, 8);
 
     public MalumLeavesBlock(Properties properties) {
         super(properties);
@@ -33,7 +35,7 @@ public abstract class MalumLeavesBlock extends LeavesBlock implements StagedLeav
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = super.getStateForPlacement(context);
+        var state = super.getStateForPlacement(context);
         if (state == null) {
             return null;
         }
@@ -43,12 +45,17 @@ public abstract class MalumLeavesBlock extends LeavesBlock implements StagedLeav
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hitResult) {
         if (stack.getItem().equals(MalumContent.Spirits.INFERNAL_SPIRIT.get())) {
-            IntegerProperty color = getColorProperty();
+            var color = getColorProperty();
             level.setBlockAndUpdate(pos, state.cycle(color));
             player.swing(handIn);
             player.playSound(SoundEvents.BLAZE_SHOOT, 1F, 1.5f + RANDOM.nextFloat() * 0.5f);
             return ItemInteractionResult.SUCCESS;
         }
         return super.useItemOn(stack, state, level, pos, player, handIn, hitResult);
+    }
+
+    @Override
+    public IntegerProperty getColorProperty() {
+        return COLOR;
     }
 }

@@ -18,7 +18,7 @@ public class GustGizmoStateUpdatePayload extends BlockEntityDataUpdatePayload<El
     }
 
     @Override
-    public StreamCodec<ByteBuf, ElementalArtificeUpdateData> getInfoCodec() {
+    public StreamCodec<RegistryFriendlyByteBuf, ElementalArtificeUpdateData> getInfoCodec() {
         return ElementalArtificeUpdateData.STREAM_CODEC;
     }
 }

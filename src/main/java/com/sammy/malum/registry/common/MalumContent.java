@@ -51,10 +51,8 @@ import com.sammy.malum.common.block.curiosities.weeping_well.VoidConduitBlock;
 import com.sammy.malum.common.block.dungeon.*;
 import com.sammy.malum.common.block.ether.*;
 import com.sammy.malum.common.block.flora.*;
-import com.sammy.malum.common.block.flora.wood.runewood.HangingRunewoodLeavesBlock;
-import com.sammy.malum.common.block.flora.wood.runewood.RunewoodLeavesBlock;
-import com.sammy.malum.common.block.flora.wood.soulwood.HangingSoulwoodLeavesBlock;
-import com.sammy.malum.common.block.flora.wood.soulwood.SoulwoodLeavesBlock;
+import com.sammy.malum.common.block.flora.wood.MalumHangingLeavesBlock;
+import com.sammy.malum.common.block.flora.wood.MalumLeavesBlock;
 import com.sammy.malum.common.block.flora.wood.soulwood.SoulwoodSaplingBlock;
 import com.sammy.malum.common.block.flora.wood.MalumSaplingBlock;
 import com.sammy.malum.common.block.soulstone.*;
@@ -172,6 +170,7 @@ import java.util.function.Supplier;
 
 import static com.sammy.malum.MalumMod.MALUM;
 import static com.sammy.malum.registry.common.MalumTags.Blocks.*;
+import static com.sammy.malum.registry.common.block.properties.MalumBlightBlockProperties.*;
 import static com.sammy.malum.registry.common.block.properties.MalumBlockProperties.*;
 import static com.sammy.malum.registry.common.item.MalumItemTiers.*;
 import static net.minecraft.world.item.Rarity.*;
@@ -404,20 +403,21 @@ public class MalumContent {
 
         }
 
-        public static final BlockBlockItemHolder<Block, BlockItem> COLUMNAR_BLIGHT = registerBlock("columnar_blight", () -> new ColumnarBlightBlock(MalumBlightBlockProperties.BLIGHTED_EARTH()));
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_EARTH = registerBlock("blighted_earth", () -> new BlightedEarthBlock(MalumBlightBlockProperties.BLIGHTED_EARTH()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_EARTH = registerBlock("blighted_earth", () -> new BlightBlock(BLIGHT_BLOCK()));
+        public static final BlockBlockItemHolder<Block, BlockItem> TANGLED_BLIGHT = registerBlock("tangled_blight", () -> new TangledBlightBlock(BLIGHT_BLOCK()));
+        public static final BlockBlockItemHolder<Block, BlockItem> COLUMNAR_BLIGHT = registerBlock("columnar_blight", () -> new ColumnarBlightBlock(BLIGHT_BLOCK()));
+        public static final BlockBlockItemHolder<Block, BlockItem> INVASIVE_BLIGHT = registerBlock("blight", () -> new InvasiveBlightBlock(BLIGHTED_COVERING()));
 
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHT = registerBlock("blight", () -> new BlightedCoverageBlock(MalumBlightBlockProperties.BLIGHTED_COVERING()));
-        public static final DeferredBlock<Block> CLINGING_BLIGHT = registerBlockNoItem("clinging_blight", () -> new CreepingBlightBlock(MalumBlightBlockProperties.CLINGING_BLIGHT()));
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_GUNK = registerBlock("blighted_growth", "blighted_gunk", () -> new BlightedPlantBlock(MalumBlightBlockProperties.BLIGHTED_PLANTS()), BlightedGunkItem::new);
+        public static final DeferredBlock<Block> CLINGING_BLIGHT = registerBlockNoItem("clinging_blight", () -> new BlightRootBlock(CLINGING_BLIGHT()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_GUNK = registerBlock("blighted_growth", "blighted_gunk", () -> new BlightedGrowthBlock(BLIGHTED_PLANTS()), BlightedGunkItem::new);
 
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTPEARL = registerBlock("blightpearl", () -> new BlightedPlantBlock(MalumBlightBlockProperties.BLIGHTED_PLANTS()));
-        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTROOT = registerBlock("blightroot", () -> new BlightedPlantBlock(MalumBlightBlockProperties.BLIGHTED_PLANTS()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTPEARL = registerBlock("blightpearl", () -> new BlightedGrowthBlock(BLIGHTED_PLANTS()));
+        public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTROOT = registerBlock("blightroot", () -> new BlightedGrowthBlock(BLIGHTED_PLANTS()));
 
-        public static final BlockBlockItemHolder<Block, BlockItem> SCARSTONE = registerBlock("scarstone", () -> new ScarstoneBlock(MalumBlightBlockProperties.SCARSTONE()));
-        public static final BlockBlockItemHolder<Block, BlockItem> STRANGE_CRYSTAL = registerBlock("strange_crystal", () -> new StrangeCrystalBlock(MalumBlightBlockProperties.STRANGE_CRYSTAL()));
-        public static final BlockBlockItemHolder<Block, BlockItem> LARGE_STRANGE_CRYSTAL = registerBlock("large_strange_crystal", () -> new LargeStrangeCrystalBlock(MalumBlightBlockProperties.STRANGE_CRYSTAL()));
-        public static final BlockBlockItemHolder<Block, BlockItem> STRANGEROOT = registerBlock("strangeroot", () -> new StrangeRootBlock(MalumBlightBlockProperties.STRANGEROOT()));
+        public static final BlockBlockItemHolder<Block, BlockItem> SCARSTONE = registerBlock("scarstone", () -> new ScarstoneBlock(SCARSTONE()));
+        public static final BlockBlockItemHolder<Block, BlockItem> STRANGE_CRYSTAL = registerBlock("strange_crystal", () -> new StrangeCrystalBlock(STRANGE_CRYSTAL()));
+        public static final BlockBlockItemHolder<Block, BlockItem> LARGE_STRANGE_CRYSTAL = registerBlock("large_strange_crystal", () -> new LargeStrangeCrystalBlock(STRANGE_CRYSTAL()));
+        public static final BlockBlockItemHolder<Block, BlockItem> STRANGEROOT = registerBlock("strangeroot", () -> new StrangeRootBlock(STRANGEROOT()));
 
     }
 
@@ -486,20 +486,20 @@ public class MalumContent {
 
 
         public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_SAPLING = registerBlock("runewood_sapling", () -> new MalumSaplingBlock(MalumTreeGrowers.RUNEWOOD, MalumWoodBlockProperties.RUNEWOOD_SAPLING()));
-        public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_LEAVES = registerBlock("runewood_leaves", () -> new RunewoodLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
-        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_RUNEWOOD_LEAVES = registerBlock("hanging_runewood_leaves", () -> new HangingRunewoodLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_LEAVES = registerBlock("runewood_leaves", () -> new MalumLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_RUNEWOOD_LEAVES = registerBlock("hanging_runewood_leaves", () -> new MalumHangingLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
 
         public static final BlockBlockItemHolder<Block, BlockItem> AZURE_RUNEWOOD_SAPLING = registerBlock("azure_runewood_sapling", () -> new MalumSaplingBlock(MalumTreeGrowers.AZURE_RUNEWOOD, MalumWoodBlockProperties.RUNEWOOD_SAPLING()));
-        public static final BlockBlockItemHolder<Block, BlockItem> AZURE_RUNEWOOD_LEAVES = registerBlock("azure_runewood_leaves", () -> new RunewoodLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
-        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_AZURE_RUNEWOOD_LEAVES = registerBlock("hanging_azure_runewood_leaves", () -> new HangingRunewoodLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> AZURE_RUNEWOOD_LEAVES = registerBlock("azure_runewood_leaves", () -> new MalumLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_AZURE_RUNEWOOD_LEAVES = registerBlock("hanging_azure_runewood_leaves", () -> new MalumHangingLeavesBlock(MalumWoodBlockProperties.HANGING_RUNEWOOD_LEAVES()));
 
         public static final WoodBlockSet RUNEWOOD_SET = new WoodBlockSet("runewood", "gilded", () -> MalumBlockSetTypes.RUNEWOOD, MalumWoodBlockProperties::RUNEWOOD);
         public static final DeferredItem<Item> RUNEWOOD_BOAT = register("runewood_boat", () -> MalumItemProperties.DEFAULT().stacksTo(1), (p) -> new BoatItem(false, MalumEnumParams.RUNEWOOD_BOAT_TYPE.getValue(), p));
         public static final DeferredItem<Item> RUNEWOOD_CHEST_BOAT = register("runewood_chest_boat", () -> MalumItemProperties.DEFAULT().stacksTo(1), (p) -> new BoatItem(true, MalumEnumParams.RUNEWOOD_BOAT_TYPE.getValue(), p));
 
         public static final BlockBlockItemHolder<Block, BlockItem> SOULWOOD_SAPLING = registerBlock("soulwood_sapling", () -> new SoulwoodSaplingBlock(MalumTreeGrowers.SOULWOOD, MalumWoodBlockProperties.SOULWOOD_SAPLING()));
-        public static final BlockBlockItemHolder<Block, BlockItem> SOULWOOD_LEAVES = registerBlock("soulwood_leaves", () -> new SoulwoodLeavesBlock(MalumWoodBlockProperties.SOULWOOD_LEAVES()));
-        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_SOULWOOD_LEAVES = registerBlock("hanging_soulwood_leaves", () -> new HangingSoulwoodLeavesBlock(MalumWoodBlockProperties.HANGING_SOULWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> SOULWOOD_LEAVES = registerBlock("soulwood_leaves", () -> new MalumLeavesBlock(MalumWoodBlockProperties.SOULWOOD_LEAVES()));
+        public static final BlockBlockItemHolder<Block, BlockItem> HANGING_SOULWOOD_LEAVES = registerBlock("hanging_soulwood_leaves", () -> new MalumHangingLeavesBlock(MalumWoodBlockProperties.HANGING_SOULWOOD_LEAVES()));
 
         public static final WoodBlockSet SOULWOOD_SET = new WoodBlockSet("soulwood", "ornate", () -> MalumBlockSetTypes.SOULWOOD, MalumWoodBlockProperties::SOULWOOD);
         public static final BlockBlockItemHolder<Block, BlockItem> BLIGHTED_SOULWOOD = registerBlock("blighted_soulwood", () -> new BlightedSoulwoodBlock(MalumWoodBlockProperties.SOULWOOD()));

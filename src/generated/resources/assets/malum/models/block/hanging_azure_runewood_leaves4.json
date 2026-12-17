@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "malum:block/hanging_leaves",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "malum:block/building/runewood/leaves/hanging_azure_runewood_leaves4"
+    "hanging_leaves": "malum:block/building/runewood/leaves/hanging_azure_runewood_leaves4"
   }
 }

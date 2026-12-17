@@ -5,7 +5,6 @@ import com.sammy.malum.common.recipe.*;
 import com.sammy.malum.core.systems.artifice.*;
 import com.sammy.malum.common.block.storage.*;
 import com.sammy.malum.common.item.spirit.*;
-import com.sammy.malum.common.payloads.CodecUtil;
 import com.sammy.malum.core.systems.recipe.inputs.SpiritBasedRecipeInput;
 import com.sammy.malum.core.systems.spirit.SpiritArcanaType;
 import com.sammy.malum.registry.common.*;
@@ -91,7 +90,7 @@ public class SpiritCrucibleCoreBlockEntity extends MultiBlockCoreEntity implemen
             compound.putInt("queuedCracks", queuedCracks);
         }
 
-        compound.put("attributeData", CodecUtil.encodeNBT(ArtificeAttributeData.CODEC, attributes));
+        save(compound, ArtificeAttributeData.CODEC, "attributeData", attributes);
         inventory.save(pRegistries, compound);
         spiritInventory.save(pRegistries, compound, "spiritInventory");
         augmentInventory.save(pRegistries, compound, "augmentInventory");
@@ -104,8 +103,7 @@ public class SpiritCrucibleCoreBlockEntity extends MultiBlockCoreEntity implemen
         progress = compound.getFloat("progress");
         queuedCracks = compound.getInt("queuedCracks");
 
-        attributes = CodecUtil.decodeNBT(ArtificeAttributeData.CODEC, compound.getCompound("attributeData"));
-
+        attributes = load(compound,ArtificeAttributeData.CODEC,  "attributeData");
         inventory.load(pRegistries, compound);
         spiritInventory.load(pRegistries, compound, "spiritInventory");
         augmentInventory.load(pRegistries, compound, "augmentInventory");

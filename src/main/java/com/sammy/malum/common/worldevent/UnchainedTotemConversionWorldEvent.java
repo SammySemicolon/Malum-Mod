@@ -69,7 +69,7 @@ public class UnchainedTotemConversionWorldEvent extends ActiveBlightWorldEvent {
             var defaultState = MalumContent.Blight.CLINGING_BLIGHT.get().defaultBlockState();
             var state = defaultState
                     .setValue(BlockStateProperties.HORIZONTAL_FACING, direction.getOpposite())
-                    .setValue(CreepingBlightBlock.BLIGHT_TYPE, CreepingBlightBlock.BlightType.SOULWOOD_SPIKE);
+                    .setValue(BlightRootBlock.BLIGHT_TYPE, BlightRootBlock.BlightType.SOULWOOD_SPIKE);
             placeBlock(level, pos.relative(direction), state);
         }
     }

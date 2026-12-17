@@ -19,8 +19,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class ColumnarBlightBlock extends ColumnBlock implements BonemealableBlock {
 
-    public ColumnarBlightBlock(Properties p_49795_) {
-        super(p_49795_);
+    public ColumnarBlightBlock(Properties properties) {
+        super(properties);
     }
 
     @Override
@@ -52,7 +52,7 @@ public class ColumnarBlightBlock extends ColumnBlock implements BonemealableBloc
     public void performBonemeal(ServerLevel pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState) {
         BlightFeature.generateBlight(pLevel, pPos, false, 3).place(pLevel);
         int addedHeight = pRandom.nextInt(2, 4);
-        BlockPos.MutableBlockPos mutable = pPos.mutable();
+        var mutable = pPos.mutable();
         for (int i = 0; i < addedHeight; i++) {
             mutable.move(Direction.UP);
             pLevel.setBlockAndUpdate(mutable, pState.setValue(BOTTOM, true));

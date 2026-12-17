@@ -2,10 +2,10 @@
   "parent": "malum:block/templates/blight/template_soulwood_spike",
   "render_type": "minecraft:cutout",
   "textures": {
-    "bracing": "malum:block/blight/soulwood_spike_bracing",
-    "large_end": "malum:block/blight/soulwood_spike_large_end",
-    "large_start": "malum:block/blight/soulwood_spike_large_start",
-    "particle": "malum:block/blight/soulwood_spike_large_start",
-    "small": "malum:block/blight/soulwood_spike_small"
+    "bracing": "malum:block/blight/roots/soulwood_spike_bracing",
+    "large_end": "malum:block/blight/roots/soulwood_spike_large_end",
+    "large_start": "malum:block/blight/roots/soulwood_spike_large_start",
+    "particle": "malum:block/blight/roots/soulwood_spike_large_start",
+    "small": "malum:block/blight/roots/soulwood_spike_small"
   }
 }

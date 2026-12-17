@@ -99,12 +99,14 @@ public class CofferContainerScreen extends AbstractMalumContainerScreen<CofferCo
 
     @Override
     protected void renderSlot(GuiGraphics guiGraphics, Slot slot) {
-        super.renderSlot(guiGraphics, applySlotOffset(slot));
+        var updatedSlot = applySlotOffset(slot); //TODO: Cache this thing somehow
+        super.renderSlot(guiGraphics, updatedSlot);
     }
 
     @Override
     protected void renderSlotHighlight(GuiGraphics guiGraphics, Slot slot, int mouseX, int mouseY, float partialTick) {
-        super.renderSlotHighlight(guiGraphics, applySlotOffset(slot), mouseX, mouseY, partialTick);
+        var updatedSlot = applySlotOffset(slot); //TODO: Cache this thing somehow
+        super.renderSlotHighlight(guiGraphics, updatedSlot, mouseX, mouseY, partialTick);
     }
 
     @Override

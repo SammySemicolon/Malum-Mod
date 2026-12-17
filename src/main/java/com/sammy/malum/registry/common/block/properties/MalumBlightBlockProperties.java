@@ -16,7 +16,7 @@ public class MalumBlightBlockProperties {
                 .mapColor(MapColor.COLOR_BLACK);
     }
 
-    public static LodestoneBlockProperties BLIGHTED_EARTH() {
+    public static LodestoneBlockProperties BLIGHT_BLOCK() {
         return BLIGHT()
                 .strength(1.2f, 0f)
                 .sound(MalumBlockSoundEvents.BLIGHTED_EARTH)

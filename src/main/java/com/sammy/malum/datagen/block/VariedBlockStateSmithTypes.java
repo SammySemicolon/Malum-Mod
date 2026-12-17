@@ -31,6 +31,7 @@ public class VariedBlockStateSmithTypes {
 
     public static BlockStateSmith<WallBlock> VARIED_WALL_BLOCK = new BlockStateSmith<>(WallBlock.class, AFFIXED, VariedBlockStateSmithTypes::variedWallBlock);
 
+
     public static void variedBlock(Block block, LodestoneBlockStateSystem provider) {
         var name = provider.getBlockName(block);
 

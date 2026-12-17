@@ -1,7 +1,7 @@
 package com.sammy.malum.client.screen.container.coffer;
 
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.common.block.storage.coffer.CofferStorageData;
+import com.sammy.malum.common.block.storage.coffer.PinState;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -33,7 +33,7 @@ public class CofferPinButton extends AbstractButton {
     @Override
     public void onPress() {
         var pinData = screen.getStateData();
-        pinData.modifyPin(index, CofferStorageData.PinState::flipActive);
+        pinData.modifyPin(index, PinState::flipActive);
         screen.updateCofferState();
         screen.notifyServer();
     }

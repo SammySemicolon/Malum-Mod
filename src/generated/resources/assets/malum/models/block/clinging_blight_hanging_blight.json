@@ -2,10 +2,10 @@
   "parent": "malum:block/templates/blight/template_hanging_blight",
   "render_type": "minecraft:cutout",
   "textures": {
-    "bracing": "malum:block/blight/hanging_blight_bracing",
-    "large_end": "malum:block/blight/hanging_blight_large_end",
-    "large_start": "malum:block/blight/hanging_blight_large_start",
-    "particle": "malum:block/blight/hanging_blight_large_start",
-    "small": "malum:block/blight/hanging_blight_small"
+    "bracing": "malum:block/blight/roots/hanging_blight_bracing",
+    "large_end": "malum:block/blight/roots/hanging_blight_large_end",
+    "large_start": "malum:block/blight/roots/hanging_blight_large_start",
+    "particle": "malum:block/blight/roots/hanging_blight_large_start",
+    "small": "malum:block/blight/roots/hanging_blight_small"
   }
 }

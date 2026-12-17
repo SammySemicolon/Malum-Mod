@@ -6,6 +6,7 @@ import com.sammy.malum.common.block.curiosities.artifice.OpenStateUpdateData;
 import com.sammy.malum.common.payloads.block.BlockEntityDataUpdatePayload;
 import io.netty.buffer.ByteBuf;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -19,7 +20,7 @@ public final class ElementalArtificeUpdateData extends OpenStateUpdateData {
             Codec.BOOL.fieldOf("open").forGetter(ElementalArtificeUpdateData::isOpen)
     ).apply(instance, ElementalArtificeUpdateData::new));
 
-    public static StreamCodec<ByteBuf, ElementalArtificeUpdateData> STREAM_CODEC = StreamCodec.composite(
+    public static StreamCodec<RegistryFriendlyByteBuf, ElementalArtificeUpdateData> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, ElementalArtificeUpdateData::getStrength,
             ByteBufCodecs.BOOL, ElementalArtificeUpdateData::isModified,
             ByteBufCodecs.BOOL, ElementalArtificeUpdateData::isOpen,

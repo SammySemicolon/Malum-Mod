@@ -19,7 +19,7 @@ public class CofferStateUpdatePayload extends BlockEntityDataUpdatePayload<Coffe
     }
 
     @Override
-    public StreamCodec<ByteBuf, CofferStorageData> getInfoCodec() {
+    public StreamCodec<RegistryFriendlyByteBuf, CofferStorageData> getInfoCodec() {
         return CofferStorageData.STREAM_CODEC;
     }
 }

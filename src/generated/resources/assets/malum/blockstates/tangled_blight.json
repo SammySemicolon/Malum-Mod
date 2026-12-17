@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "malum:block/tangled_blight",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "malum:block/tangled_blight"
+    },
+    "facing=south": {
+      "model": "malum:block/tangled_blight",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "malum:block/tangled_blight",
+      "y": 270
+    }
+  }
+}

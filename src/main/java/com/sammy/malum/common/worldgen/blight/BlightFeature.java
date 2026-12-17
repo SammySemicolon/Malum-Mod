@@ -207,7 +207,7 @@ public class BlightFeature extends Feature<NoneFeatureConfiguration> {
                 }
                 var above = blockPos.above();
                 boolean isWaterLogged = level.getBlockState(above).getFluidState().is(Fluids.WATER);
-                var covering = MalumContent.Blight.BLIGHT.get().defaultBlockState()
+                var covering = MalumContent.Blight.INVASIVE_BLIGHT.get().defaultBlockState()
                         .setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true)
                         .setValue(BlockStateProperties.WATERLOGGED, isWaterLogged);
                 coveringLayer.add(above, covering);

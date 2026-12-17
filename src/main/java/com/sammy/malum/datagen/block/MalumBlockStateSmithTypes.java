@@ -99,7 +99,7 @@ public class MalumBlockStateSmithTypes {
         }, MalumLeavesBlock.WATERLOGGED);
     });
 
-    public static BlockStateSmith<MalumLeavesBlock> STAGED_LEAVES = new BlockStateSmith<>(MalumLeavesBlock.class, ItemModelSmithTypes.BLOCK_MODEL_ITEM.addModelParentAffix("3"), (block, provider) -> {
+    public static BlockStateSmith<MalumLeavesBlock> COLORED_LEAVES = new BlockStateSmith<>(MalumLeavesBlock.class, ItemModelSmithTypes.BLOCK_MODEL_ITEM.addModelParentAffix("0"), (block, provider) -> {
         var name = provider.getBlockName(block);
 
         provider.getVariantBuilder(block).forAllStatesExcept(s -> {
@@ -112,20 +112,22 @@ public class MalumBlockStateSmithTypes {
         }, MalumLeavesBlock.WATERLOGGED, MalumLeavesBlock.DISTANCE, MalumLeavesBlock.PERSISTENT);
     });
 
-    public static BlockStateSmith<MalumHangingLeavesBlock> STAGED_HANGING_LEAVES = new BlockStateSmith<>(MalumHangingLeavesBlock.class, ItemModelSmithTypes.BLOCK_TEXTURE_ITEM.addTextureNameAffix("3"), (block, provider) -> {
+    public static BlockStateSmith<MalumHangingLeavesBlock> COLORED_HANGING_LEAVES = new BlockStateSmith<>(MalumHangingLeavesBlock.class, ItemModelSmithTypes.BLOCK_TEXTURE_ITEM.addTextureNameAffix("0"), (block, provider) -> {
         var name = provider.getBlockName(block);
 
+        var modelPath = malumPath("block/hanging_leaves");
         provider.getVariantBuilder(block).forAllStatesExcept(s -> {
             int value = s.getValue(block.getColorProperty());
-            String indexed = name + value;
-            ResourceLocation texture = provider.getBlockTexture(indexed);
-            var model = provider.models().cross(indexed, texture);
+            var suffix = s.getValue(MalumHangingLeavesBlock.BASE) ? "base_" : "";
+            var indexed = suffix + name + value;
+            var texture = provider.getBlockTexture(indexed);
+            var model = provider.models().withExistingParent(indexed, modelPath).texture("hanging_leaves", texture);
             return ConfiguredModel.builder().modelFile(model).build();
 
         }, MalumLeavesBlock.WATERLOGGED);
     });
 
-    public static BlockStateSmith<BlightedCoverageBlock> COVERING_BLOCK = new BlockStateSmith<>(BlightedCoverageBlock.class, ItemModelSmithTypes.BLOCK_TEXTURE_ITEM, (block, provider) -> {
+    public static BlockStateSmith<InvasiveBlightBlock> COVERING_BLOCK = new BlockStateSmith<>(InvasiveBlightBlock.class, ItemModelSmithTypes.BLOCK_TEXTURE_ITEM, (block, provider) -> {
         String name = provider.getBlockName(block);
         ModelFile model = provider.models().withExistingParent(name, MalumMod.malumPath("block/templates/template_covering"))
                 .texture("covering", provider.getBlockTexture(name));
@@ -376,7 +378,7 @@ public class MalumBlockStateSmithTypes {
                 });
     });
 
-    public static BlockStateSmith<CreepingBlightBlock> CREEPING_BLIGHT = new BlockStateSmith<>(CreepingBlightBlock.class, ItemModelSmithTypes.GENERATED_ITEM, (block, provider) -> {
+    public static BlockStateSmith<BlightRootBlock> BLIGHT_ROOTS = new BlockStateSmith<>(BlightRootBlock.class, ItemModelSmithTypes.GENERATED_ITEM, (block, provider) -> {
         String name = provider.getBlockName(block);
         var roots = malumPath("block/templates/blight/template_soulwood_roots");
         var spike = malumPath("block/templates/blight/template_soulwood_spike");
@@ -384,7 +386,7 @@ public class MalumBlockStateSmithTypes {
         var hanging = malumPath("block/templates/blight/template_hanging_blight");
 
         provider.getVariantBuilder(block).forAllStates(s -> {
-            CreepingBlightBlock.BlightType value = s.getValue(CreepingBlightBlock.BLIGHT_TYPE);
+            BlightRootBlock.BlightType value = s.getValue(BlightRootBlock.BLIGHT_TYPE);
             String valueName = value.getSerializedName();
             var parent = switch (value) {
                 case SOULWOOD_ROOTS -> roots;
@@ -411,6 +413,13 @@ public class MalumBlockStateSmithTypes {
             }
             return ConfiguredModel.builder().modelFile(model).rotationY(((int) s.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build();
         });
+    });
+
+    public static BlockStateSmith<Block> TANGLED_BLIGHT = new BlockStateSmith<>(Block.class, (block, provider) -> {
+        var name = provider.getBlockName(block);
+        var textureName = provider.getBlockTexture(name);
+        var model = provider.models().withExistingParent(name, ResourceLocation.parse("block/template_glazed_terracotta")).texture("pattern", textureName);
+        provider.horizontalBlock(block, model);
     });
 
     public static BlockStateSmith<Block> BLIGHTED_GROWTH = new BlockStateSmith<>(Block.class, ItemModelSmithTypes.NO_DATAGEN, (block, provider) -> {
