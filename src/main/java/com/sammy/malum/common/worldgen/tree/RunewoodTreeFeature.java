@@ -130,7 +130,7 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
 
         makeHangingLeaves(leavesLayer, config.hangingLeaves(), level);
         builder.place(level);
-        updateLeaves(level, treeLayer.getAffectedArea(), leavesLayer.getAffectedArea());
+        updateLeaves(level, treeLayer.getAffectedArea());
         return true;
     }
 
@@ -172,7 +172,7 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
             int scale = stagedLeavesBlock.getColorProperty().getPossibleValues().size();
 
             float delta = (y - minY) / (float)height;
-            int stage = Easing.SINE_IN_OUT.lerp(delta, scale-1, 0);
+            int stage = (int) Easing.SINE_IN_OUT.lerp(delta, scale-1, 0);
             IntegerProperty property = stagedLeavesBlock.getColorProperty();
 
             entry.changeState(state.setValue(property, stage));
@@ -240,10 +240,10 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
             var leafColor = state.getValue(leavesBlock.getColorProperty());
             int appropriatedLeafColor = leafColor % color.getPossibleValues().size();
 
-            int height =
-            for (int i = 0; i < ; i++) {
-
-            }
+//            int height =
+//            for (int i = 0; i < ; i++) {
+//
+//            }
 
             toAdd.put(below, hangingLeaves.defaultBlockState().setValue(color, appropriatedLeafColor));
         }

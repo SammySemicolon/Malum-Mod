@@ -51,7 +51,7 @@ public class WorldgenHelper {
         return level.isEmptyBlock(pos) || state.canBeReplaced();
     }
 
-    public static void updateLeaves(LevelAccessor pLevel, Collection<BlockPos> logPositions, Collection<BlockPos> leafPositions) {
+    public static void updateLeaves(LevelAccessor pLevel, Collection<BlockPos> logPositions) {
         List<Set<BlockPos>> list = Lists.newArrayList();
         for (int j = 0; j < 6; ++j) {
             list.add(Sets.newHashSet());
@@ -84,6 +84,9 @@ public class WorldgenHelper {
                         if (blockstate1.hasProperty(MalumLeavesBlock.DISTANCE)) {
                             int k = blockstate1.getValue(MalumLeavesBlock.DISTANCE);
                             if (k > l + 1) {
+                                if (l + 1 == 6) {
+                                    System.out.println("[Leaf Debug] l=" + l + ", k=" + k + ", pos=" + mutable);
+                                }
                                 BlockState blockstate2 = blockstate1.setValue(MalumLeavesBlock.DISTANCE, l + 1);
                                 pLevel.setBlock(mutable, blockstate2, 19);
                                 set1.add(mutable.immutable());
@@ -94,12 +97,6 @@ public class WorldgenHelper {
             }
         }
 
-        for (BlockPos pos : leafPositions) {
-            BlockState state = pLevel.getBlockState(pos);
-            if (state.hasProperty(MalumLeavesBlock.DISTANCE) && state.getValue(MalumLeavesBlock.DISTANCE) == 6) {
-//                System.out.println("Bad leaf at {}, age is 6 " + pos.toShortString());
-            }
-        }
     }
 
     public static double getNoise(ImprovedNoise noiseSampler, int blockX, int blockZ, float noiseFrequency, boolean blur) {

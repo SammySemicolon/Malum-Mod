@@ -234,7 +234,7 @@ public class SoulwoodTreeFeature extends Feature<NoneFeatureConfiguration> {
         builder.merge(blight);
         builder.place(level);
         rootsBuilder.place(level);
-        updateLeaves(level, treeLayer.getAffectedArea(), leavesLayer.getAffectedArea());
+        updateLeaves(level, treeLayer.getAffectedArea());
         return true;
     }
 
