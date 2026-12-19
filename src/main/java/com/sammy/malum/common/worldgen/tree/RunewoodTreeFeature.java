@@ -130,7 +130,7 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
 
         makeHangingLeaves(leavesLayer, config.hangingLeaves(), level);
         builder.place(level);
-        updateLeaves(level, treeLayer.getAffectedArea());
+        updateLeaves(level, treeLayer.getAffectedArea(), leavesLayer.getAffectedArea());
         return true;
     }
 
