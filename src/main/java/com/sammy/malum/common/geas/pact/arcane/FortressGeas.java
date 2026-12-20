@@ -16,9 +16,9 @@ public class FortressGeas extends GeasEffect {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers) {
-        addAttributeModifier(modifiers, MalumAttributes.SOUL_WARD_CAPACITY, 6, AttributeModifier.Operation.ADD_VALUE);
-        addAttributeModifier(modifiers, MalumAttributes.SOUL_WARD_INTEGRITY, 0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(modifiers, MalumAttributes.SOUL_WARD_RECOVERY_RATE, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SOUL_WARD_CAPACITY, 6, AttributeModifier.Operation.ADD_VALUE);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SOUL_WARD_INTEGRITY, 0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SOUL_WARD_RECOVERY_RATE, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         return modifiers;
     }
 }

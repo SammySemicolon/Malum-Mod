@@ -26,8 +26,8 @@ import static team.lodestar.lodestone.handlers.item_events.ItemEventHandler.crea
 
 public class EdgeOfDeliveranceItem extends MalumScytheItem {
 
-    public EdgeOfDeliveranceItem(Tier tier, float attackDamage, float attackSpeed, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, 0.5f, 2f, properties);
+    public EdgeOfDeliveranceItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float sweepDamage, float sweepRadius) {
+        super(tier, properties, attackDamage, attackSpeed, sweepDamage, sweepRadius);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package com.sammy.malum.client.renderer.entity.cultist.altar;
 
-import com.sammy.malum.client.renderer.entity.AbstractBoltEntityRenderer;
+import com.sammy.malum.client.renderer.entity.bolt.AbstractBoltEntityRenderer;
 import com.sammy.malum.common.entity.mob.cultist.altar.projectile.CursedBoltProjectile;
 import com.sammy.malum.registry.client.MalumRenderTypeTokens;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

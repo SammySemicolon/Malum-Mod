@@ -3,7 +3,7 @@ package com.sammy.malum.common.data.attachment;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.config.CommonConfig;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import io.netty.buffer.ByteBuf;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
@@ -100,11 +100,11 @@ public class StaffAbilityData {
     }
 
     public static int getStaffChargeLimit(LivingEntity livingEntity) {
-        return Mth.floor(livingEntity.getAttribute(MalumAttributes.CHARGE_CAPACITY).getValue()) * 3;
+        return Mth.floor(livingEntity.getAttribute(MalumAttributeTypes.CHARGE_CAPACITY).getValue()) * 3;
     }
 
     public static float getStaffChargeCooldown(LivingEntity living) {
-        return getStaffChargeCooldown(living.getAttributeValue(MalumAttributes.CHARGE_RECOVERY_RATE));
+        return getStaffChargeCooldown(living.getAttributeValue(MalumAttributeTypes.CHARGE_RECOVERY_RATE));
     }
     public static int getStaffChargeCooldown(double recoverySpeed) {
         return Mth.floor(CommonConfig.CONFIG.staffChargeRate.getValue() / recoverySpeed);

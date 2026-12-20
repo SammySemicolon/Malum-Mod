@@ -1,6 +1,7 @@
 package com.sammy.malum.common.item.curiosities.weapons.staff;
 
 import com.sammy.malum.common.entity.bolt.*;
+import com.sammy.malum.common.entity.bolt.staff.DrainingBolt;
 import com.sammy.malum.common.item.spirit.ISpiritAffiliatedItem;
 import com.sammy.malum.core.helpers.TooltipComponentHelper;
 import com.sammy.malum.core.systems.spirit.SpiritLike;
@@ -41,8 +42,8 @@ public class ErosionScepterItem extends AbstractStaffItem implements ISpiritAffi
     public static final Color MALIGNANT_BLACK = new Color(12, 4, 11);
     public static final ColorParticleData SCEPTER_COLOR_DATA = ColorParticleData.create(MALIGNANT_PURPLE, MALIGNANT_BLACK).setEasing(Easing.BOUNCE_IN_OUT).setCoefficient(1.2f).build().lock();
 
-    public ErosionScepterItem(Tier tier, float magicDamage, float chargeRate, int chargeCapacity, LodestoneItemProperties properties) {
-        super(tier, magicDamage, chargeRate, chargeCapacity, properties);
+    public ErosionScepterItem(Tier tier, LodestoneItemProperties properties, float magicDamage, float chargeRate, int chargeCapacity) {
+        super(tier, properties, magicDamage, chargeRate, chargeCapacity);
     }
 
     @Override

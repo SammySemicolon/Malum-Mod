@@ -9,7 +9,7 @@ import com.sammy.malum.MalumMod;
 import com.sammy.malum.core.systems.geas.GeasEffect;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import io.netty.buffer.ByteBuf;
 import top.theillusivec4.curios.api.CuriosApi;
 
@@ -65,7 +65,7 @@ public class GeasSoulData {
     }
 
     public boolean tryAddGeasEffect(LivingEntity target, GeasEffectType geas) {
-        var attribute = target.getAttribute(MalumAttributes.GEAS_LIMIT);
+        var attribute = target.getAttribute(MalumAttributeTypes.GEAS_LIMIT);
         if (attribute == null) {
             return false;
         }

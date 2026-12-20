@@ -6,7 +6,6 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import team.lodestar.lodestone.helpers.*;
-import team.lodestar.lodestone.registry.common.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
 public class SilencedEffect extends MobEffect {
@@ -16,12 +15,12 @@ public class SilencedEffect extends MobEffect {
         var id = MalumMod.malumPath("silenced");
         addAttributeModifier(WaywardAttributeTypes.MAGIC_PROFICIENCY, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-        addAttributeModifier(MalumAttributes.SOUL_WARD_INTEGRITY, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(MalumAttributes.SOUL_WARD_CAPACITY, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(MalumAttributes.SOUL_WARD_RECOVERY_RATE, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(MalumAttributes.SOUL_WARD_RECOVERY_GAIN, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SOUL_WARD_INTEGRITY, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SOUL_WARD_CAPACITY, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SOUL_WARD_RECOVERY_RATE, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SOUL_WARD_RECOVERY_GAIN, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-        addAttributeModifier(MalumAttributes.ARCANE_RESONANCE, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.ARCANE_RESONANCE, id, ratio, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     @Override

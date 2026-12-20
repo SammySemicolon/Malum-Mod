@@ -1,9 +1,9 @@
-package com.sammy.malum.client.renderer.entity.weapon.staff;
+package com.sammy.malum.client.renderer.entity.bolt.staff;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.sammy.malum.client.RenderUtils;
-import com.sammy.malum.client.renderer.entity.AbstractBoltEntityRenderer;
-import com.sammy.malum.common.entity.bolt.*;
+import com.sammy.malum.client.renderer.entity.bolt.AbstractBoltEntityRenderer;
+import com.sammy.malum.common.entity.bolt.staff.EntropicFlameBolt;
 import com.sammy.malum.common.entity.nitrate.*;
 import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
 import net.minecraft.client.renderer.MultiBufferSource;

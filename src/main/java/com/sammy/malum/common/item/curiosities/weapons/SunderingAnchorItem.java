@@ -32,14 +32,19 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import team.lodestar.lodestone.helpers.*;
+import team.lodestar.lodestone.modules.toolkit.attribute.BaseItemAttributeRegistry;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 import team.lodestar.lodestone.modules.toolkit.worldevent.WorldEventHandler;
 import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.wayward_attributes.WaywardTags;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
+import team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes;
 
 
 import java.util.*;
+
+import static team.lodestar.lodestone.modules.toolkit.attribute.BaseItemAttributeRegistry.*;
+import static team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes.*;
 
 public class SunderingAnchorItem extends LodestoneCombatItem implements IMalumEventResponderBody, ISpiritAffiliatedItem {
 
@@ -49,13 +54,9 @@ public class SunderingAnchorItem extends LodestoneCombatItem implements IMalumEv
         return SPIRITS.get(MalumMod.RANDOM.nextInt(SPIRITS.size()-1));
     }
 
-    public SunderingAnchorItem(Tier tier, float magicDamage, LodestoneItemProperties properties) {
-        super(tier, -2f, -2f, properties
-                .component(DataComponents.TOOL, createToolProperties(tier, MalumTags.Blocks.FD_MINEABLE_WITH_KNIFE))
-                .mergeAttributes(
-                        ItemAttributeModifiers.builder()
-                                .add(WaywardAttributeTypes.MAGIC_DAMAGE, new AttributeModifier(WaywardAttributeTypes.BASE_MAGIC_DAMAGE, magicDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                                .build()));
+    public SunderingAnchorItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage) {
+        super(tier, properties.component(DataComponents.TOOL, createToolProperties(tier, MalumTags.Blocks.FD_MINEABLE_WITH_KNIFE))
+                .attributes(b -> b.setValue(ATTACK_DAMAGE, attackDamage).setValue(ATTACK_SPEED, attackSpeed).setValue(MAGIC_DAMAGE, magicDamage)));
     }
 
     @Override

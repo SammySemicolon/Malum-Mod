@@ -1,4 +1,4 @@
-package com.sammy.malum.common.entity.bolt;
+package com.sammy.malum.common.entity.bolt.staff;
 
 import com.mojang.datafixers.util.Pair;
 import com.sammy.malum.common.entity.nitrate.EthericNitrate;
@@ -16,7 +16,6 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 import org.jetbrains.annotations.NotNull;
-import team.lodestar.lodestone.handlers.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
 import team.lodestar.lodestone.modules.rendering.particle.standard.builder.*;

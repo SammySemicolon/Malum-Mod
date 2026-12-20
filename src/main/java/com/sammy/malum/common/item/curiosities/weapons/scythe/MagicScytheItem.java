@@ -10,13 +10,12 @@ import net.minecraft.world.item.component.*;
 import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
+import static team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes.*;
+
 
 public class MagicScytheItem extends MalumScytheItem {
 
-    public MagicScytheItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, float sweepingDamage, float sweepingRadius, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, sweepingDamage, sweepingRadius, properties.mergeAttributes(
-                ItemAttributeModifiers.builder()
-                        .add(WaywardAttributeTypes.MAGIC_DAMAGE, new AttributeModifier(WaywardAttributeTypes.BASE_MAGIC_DAMAGE, magicDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .build()));
+    public MagicScytheItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage, float sweepDamage, float sweepRadius) {
+        super(tier, properties.attributes(b -> b.setValue(MAGIC_DAMAGE, magicDamage)), attackDamage, attackSpeed, sweepDamage, sweepRadius);
     }
 }

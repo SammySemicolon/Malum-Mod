@@ -85,7 +85,7 @@ public class MalignantConversionHandler {
     }
 
     private static void runConversionLogic(LivingEntity target) {
-        var conversion = target.getAttribute(MalumAttributes.MALIGNANT_CONVERSION);
+        var conversion = target.getAttribute(MalumAttributeTypes.MALIGNANT_CONVERSION);
         if (conversion == null) {
             return;
         }

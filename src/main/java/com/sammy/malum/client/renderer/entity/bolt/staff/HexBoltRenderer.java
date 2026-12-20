@@ -1,7 +1,7 @@
-package com.sammy.malum.client.renderer.entity.weapon.staff;
+package com.sammy.malum.client.renderer.entity.bolt.staff;
 
-import com.sammy.malum.client.renderer.entity.AbstractBoltEntityRenderer;
-import com.sammy.malum.common.entity.bolt.*;
+import com.sammy.malum.client.renderer.entity.bolt.AbstractBoltEntityRenderer;
+import com.sammy.malum.common.entity.bolt.staff.HexBolt;
 import com.sammy.malum.registry.common.magic.*;
 import net.minecraft.client.renderer.entity.*;
 

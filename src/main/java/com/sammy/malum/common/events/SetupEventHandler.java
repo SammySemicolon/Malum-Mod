@@ -54,6 +54,6 @@ public class SetupEventHandler {
 
     @SubscribeEvent
     public static void modifyEntityAttributes(EntityAttributeModificationEvent event) {
-        MalumAttributes.modifyEntityAttributes(event);
+        MalumAttributeTypes.modifyEntityAttributes(event);
     }
 }

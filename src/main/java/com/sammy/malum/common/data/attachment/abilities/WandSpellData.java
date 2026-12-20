@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.config.CommonConfig;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -49,10 +49,10 @@ public class WandSpellData {
     }
 
     public void tickData(LivingEntity living) {
-        var capacity = living.getAttributeValue(MalumAttributes.WAND_SPELL_CAPACITY);
+        var capacity = living.getAttributeValue(MalumAttributeTypes.WAND_SPELL_CAPACITY);
         if (wandCharge < capacity) {
             if (wandChargeCooldown > 0) {
-                var recoveryRate = living.getAttributeValue(MalumAttributes.WAND_SPELL_RECOVERY_RATE);
+                var recoveryRate = living.getAttributeValue(MalumAttributeTypes.WAND_SPELL_RECOVERY_RATE);
                 wandChargeCooldown -= recoveryRate;
             }
             if (wandChargeCooldown <= 0) {
@@ -73,11 +73,11 @@ public class WandSpellData {
 
     public void recoverWandCharge(LivingEntity entity, double amount) {
         addCooldown(1f);
-        var capacity = entity.getAttributeValue(MalumAttributes.WAND_SPELL_CAPACITY);
+        var capacity = entity.getAttributeValue(MalumAttributeTypes.WAND_SPELL_CAPACITY);
         if (wandCharge >= capacity) {
             return;
         }
-        var multiplier = entity.getAttributeValue(MalumAttributes.SOUL_WARD_RECOVERY_GAIN);
+        var multiplier = entity.getAttributeValue(MalumAttributeTypes.SOUL_WARD_RECOVERY_GAIN);
         var previousAmount = wandCharge;
         addWandCharge(amount * multiplier);
         if (wandCharge <= previousAmount) {

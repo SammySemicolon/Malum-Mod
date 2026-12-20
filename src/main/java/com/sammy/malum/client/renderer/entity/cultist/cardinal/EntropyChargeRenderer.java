@@ -2,7 +2,7 @@ package com.sammy.malum.client.renderer.entity.cultist.cardinal;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.client.renderer.entity.AbstractBoltEntityRenderer;
+import com.sammy.malum.client.renderer.entity.bolt.AbstractBoltEntityRenderer;
 import com.sammy.malum.common.entity.mob.cultist.altar.projectile.CursedBoltProjectile;
 import com.sammy.malum.common.entity.mob.cultist.cardinal.projectile.EntropyChargeProjectile;
 import com.sammy.malum.registry.client.MalumRenderTypeTokens;

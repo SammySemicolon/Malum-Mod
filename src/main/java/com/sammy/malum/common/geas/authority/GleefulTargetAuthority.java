@@ -43,7 +43,7 @@ public class GleefulTargetAuthority extends GeasEffect {
             return;
         }
         var gleefulTarget = target.getEffect(MalumMobEffects.GLEEFUL_TARGET);
-        int addedAmount = (int) (100 * target.getAttributeValue(MalumAttributes.ARCANE_RESONANCE));
+        int addedAmount = (int) (100 * target.getAttributeValue(MalumAttributeTypes.ARCANE_RESONANCE));
         if (gleefulTarget == null) {
             target.addEffect(new MobEffectInstance(MalumMobEffects.GLEEFUL_TARGET, addedAmount * 4, 0, true, true, true));
         }

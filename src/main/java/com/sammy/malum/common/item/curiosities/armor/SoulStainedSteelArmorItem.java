@@ -1,7 +1,7 @@
 package com.sammy.malum.common.item.curiosities.armor;
 
 import com.sammy.malum.*;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import net.minecraft.resources.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -23,12 +23,12 @@ public class SoulStainedSteelArmorItem extends MalumArmorItem {
         var resourcelocation = MalumMod.malumPath("soul_stained_steel_armor." + type.getName());
         return List.of(
                 new ItemAttributeModifiers.Entry(
-                        MalumAttributes.SOUL_WARD_CAPACITY,
+                        MalumAttributeTypes.SOUL_WARD_CAPACITY,
                         new AttributeModifier(resourcelocation, 3f, AttributeModifier.Operation.ADD_VALUE),
                         group),
 
                 new ItemAttributeModifiers.Entry(
-                        MalumAttributes.SOUL_WARD_RECOVERY_RATE,
+                        MalumAttributeTypes.SOUL_WARD_RECOVERY_RATE,
                         new AttributeModifier(resourcelocation, 0.15f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                         group)
         );

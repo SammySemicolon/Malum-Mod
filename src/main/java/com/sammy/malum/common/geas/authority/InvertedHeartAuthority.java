@@ -20,9 +20,7 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.tick.*;
-import team.lodestar.lodestone.handlers.*;
 import team.lodestar.lodestone.modules.toolkit.worldevent.WorldEventHandler;
-import team.lodestar.lodestone.registry.common.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
 import javax.annotation.*;
@@ -76,7 +74,7 @@ public class InvertedHeartAuthority extends GeasEffect {
         var level = geasHolder.level();
         if (level.getGameTime() % 40L == 0) {
             visibleTargets.clear();
-            double influence = 8f * entity.getAttributeValue(MalumAttributes.ARCANE_RESONANCE);
+            double influence = 8f * entity.getAttributeValue(MalumAttributeTypes.ARCANE_RESONANCE);
             for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, geasHolder.getBoundingBox().inflate(influence*2, influence, influence*2))) {
                 if (target == geasHolder || target.isSpectator()) {
                     continue;

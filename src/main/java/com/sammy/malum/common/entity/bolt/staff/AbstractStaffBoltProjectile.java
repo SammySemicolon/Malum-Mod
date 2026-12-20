@@ -1,5 +1,6 @@
-package com.sammy.malum.common.entity.bolt;
+package com.sammy.malum.common.entity.bolt.staff;
 
+import com.sammy.malum.common.entity.bolt.AbstractBoltProjectile;
 import com.sammy.malum.registry.common.MalumDamageTypes;
 import com.sammy.malum.registry.common.sound.*;
 import net.minecraft.resources.ResourceKey;

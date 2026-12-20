@@ -6,7 +6,10 @@ import com.sammy.malum.common.entity.activator.*;
 import com.sammy.malum.common.entity.activator.gluttony.*;
 import com.sammy.malum.common.entity.activator.rite.*;
 import com.sammy.malum.common.entity.activator.vindictive_brand.*;
-import com.sammy.malum.common.entity.bolt.*;
+import com.sammy.malum.common.entity.bolt.staff.DrainingBolt;
+import com.sammy.malum.common.entity.bolt.staff.EntropicFlameBolt;
+import com.sammy.malum.common.entity.bolt.staff.HexBolt;
+import com.sammy.malum.common.entity.bolt.wand.ArcaneBolt;
 import com.sammy.malum.common.entity.hidden_blade.*;
 import com.sammy.malum.common.entity.nitrate.EthericNitrate;
 import com.sammy.malum.common.entity.nitrate.VividNitrate;
@@ -47,6 +50,9 @@ public class MalumEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<LocalizedMaelstrom>> SCYTHE_MAELSTROM = register("scythe_maelstrom", LocalizedMaelstrom::new, 2f, 2f, 20);
 
     public static final DeferredHolder<EntityType<?>, EntityType<GluttonyLocustEntity>> GLUTTONY_LOCUST = register("gluttony_locust", GluttonyLocustEntity::new, 0.25f, 0.25f, 4, 1);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ArcaneBolt>> ARCANE_BOLT = register("arcane_bolt", ArcaneBolt::new, 1.25F, 1.25F, 10);
+
 
     public static final DeferredHolder<EntityType<?>, EntityType<SpellweaverToolEffectActivator>> SPELLWEAVER_TOOL_EFFECT_ACTIVATOR = register("spellweavers_locus", SpellweaverToolEffectActivator::new, 0.25f, 0.25f, 4, 1);
     public static final DeferredHolder<EntityType<?>, EntityType<EntityRiteEffectActivator>> RITE_ENTITY_EFFECT_ACTIVATOR = register("seeking_rite_locus", EntityRiteEffectActivator::new, 1f, 1f, 4, 1);

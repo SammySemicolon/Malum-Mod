@@ -1,7 +1,6 @@
 package com.sammy.malum.common.item.curiosities.armor;
 
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.registry.common.MalumAttributes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -11,7 +10,6 @@ import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 import java.util.List;
 
 import static com.sammy.malum.registry.common.item.MalumArmorTiers.SOULED_IRON;
-import static com.sammy.malum.registry.common.item.MalumArmorTiers.SOUL_STAINED_STEEL;
 
 public class SouledIronArmorItem extends MalumArmorItem {
     public SouledIronArmorItem(Type slot, Properties builder) {

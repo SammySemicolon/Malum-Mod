@@ -1018,19 +1018,6 @@ public class CodexLangDatagen {
                          -Saturation and hunger no longer restore health
                          -Forswear all meals but rot, eating forsworn food hurts you""");
 
-        addEntryLang("pact_of_the_profane_glutton", "Pact of The Profane Glutton", "To consume");
-        addGeasDetails(MalumGeasEffectTypes.PACT_OF_THE_PROFANE_GLUTTON,
-                scaled(0.65f) + """
-                        Rot shall become your greatest weapon.
-                         -Gluttony becomes Desperate Need
-                         -Desperate Need increases Scythe Proficiency and sprouts Locusts when you deal damage with a Scythe
-                         -Desperate Need gains amplitude faster and up to a higher limit""",
-                scaled(0.8f) + """
-                        The Rot will consume you.
-                         -Each amplitude of Desperate Need increases incoming damage taken
-                         -Poison damage taken is doubled
-                         -Starvation damage poisons you""");
-
         addEntryLang("pact_of_combustion", "Pact of Combustion", "To fuel the flame");
         addGeasDetails(MalumGeasEffectTypes.PACT_OF_COMBUSTION,
                 """
@@ -1043,17 +1030,6 @@ public class CodexLangDatagen {
                 """
                         """,
                 "");
-
-        addEntryLang("pact_of_the_blastweaver", "Pact of the Blastweaver", "To reap from ruin");
-        addGeasDetails(MalumGeasEffectTypes.PACT_OF_THE_BLASTWEAVER,
-                scaled(0.6f) +"""
-                        Greed and Haste, fueled by Kinetic Impact.
-                         -Explosions are greatly empowered and grant Avarice upon detonation
-                         -Avarice improves Fortune Chance
-                         -Avarice additionally further empowers explosions""",
-                """
-                        Your greed exposes you to your own man-made ruin.
-                         -Avarice increases incoming explosive damage""");
 
         addEntryLang("pact_of_wyrd_reconstruction", "Pact of Wyrd Reconstruction", "To survive one's fate");
         addGeasDetails(MalumGeasEffectTypes.PACT_OF_WYRD_RECONSTRUCTION,

@@ -12,7 +12,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.event.entity.living.*;
-import team.lodestar.lodestone.registry.common.tag.*;
 import team.lodestar.wayward_attributes.WaywardTags;
 
 import java.util.function.*;
@@ -42,9 +41,9 @@ public class ReciprocationGeas extends GeasEffect {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers) {
-        addAttributeModifier(modifiers, MalumAttributes.SOUL_WARD_CAPACITY, 12, AttributeModifier.Operation.ADD_VALUE);
-        addAttributeModifier(modifiers, MalumAttributes.SOUL_WARD_RECOVERY_GAIN, 1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(modifiers, MalumAttributes.SOUL_WARD_RECOVERY_RATE, -1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SOUL_WARD_CAPACITY, 12, AttributeModifier.Operation.ADD_VALUE);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SOUL_WARD_RECOVERY_GAIN, 1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SOUL_WARD_RECOVERY_RATE, -1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         return modifiers;
     }
 }

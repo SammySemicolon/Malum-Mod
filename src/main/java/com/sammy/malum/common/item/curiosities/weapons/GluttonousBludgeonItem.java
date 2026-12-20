@@ -19,17 +19,15 @@ import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.wayward_attributes.WaywardTags;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
+import team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes;
 
 
 import static com.sammy.malum.common.effect.gluttony.GluttonyEffect.spawnLocusts;
 
 public class GluttonousBludgeonItem extends LodestoneCombatItem implements IMalumEventResponderBody, ISpiritAffiliatedItem {
 
-    public GluttonousBludgeonItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed - 4f, properties.mergeAttributes(
-                ItemAttributeModifiers.builder()
-                        .add(WaywardAttributeTypes.MAGIC_DAMAGE, new AttributeModifier(WaywardAttributeTypes.BASE_MAGIC_DAMAGE, magicDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .build()));
+    public GluttonousBludgeonItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage) {
+        super(tier, properties.attributes(b -> b.setValue(WaywardBaseItemAttributes.MAGIC_DAMAGE, magicDamage)), attackDamage, attackSpeed);
     }
 
     @Override

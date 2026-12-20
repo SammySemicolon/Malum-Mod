@@ -240,11 +240,6 @@ public class RunewoodTreeFeature extends Feature<RunewoodTreeConfiguration> {
             var leafColor = state.getValue(leavesBlock.getColorProperty());
             int appropriatedLeafColor = leafColor % color.getPossibleValues().size();
 
-            int height =
-            for (int i = 0; i < ; i++) {
-
-            }
-
             toAdd.put(below, hangingLeaves.defaultBlockState().setValue(color, appropriatedLeafColor));
         }
         for (Map.Entry<BlockPos, BlockState> entry : toAdd.entrySet()) {

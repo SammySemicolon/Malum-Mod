@@ -7,7 +7,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.config.CommonConfig;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import io.netty.buffer.ByteBuf;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
@@ -70,9 +70,9 @@ public class MalignantInfluenceData {
 
     @SuppressWarnings("DataFlowIssue")
     public void recoverAegis(LivingEntity entity, double amount) {
-        var capacity = entity.getAttribute(MalumAttributes.MALIGNANT_AEGIS_CAPACITY);
+        var capacity = entity.getAttribute(MalumAttributeTypes.MALIGNANT_AEGIS_CAPACITY);
         if (getMalignantAegis() < capacity.getValue()) {
-            var multiplier = Optional.ofNullable(entity.getAttribute(MalumAttributes.MALIGNANT_AEGIS_RECOVERY_GAIN)).map(AttributeInstance::getValue).orElse(1.0);
+            var multiplier = Optional.ofNullable(entity.getAttribute(MalumAttributeTypes.MALIGNANT_AEGIS_RECOVERY_GAIN)).map(AttributeInstance::getValue).orElse(1.0);
             var previousAegis = malignantAegis;
             addAegis(Mth.ceil(amount * multiplier));
             if (malignantAegis > previousAegis) {
@@ -135,12 +135,12 @@ public class MalignantInfluenceData {
     }
 
     public static int computeMalignantAegisCapacity(LivingEntity entity) {
-        double aegis = entity.getAttributeValue(MalumAttributes.MALIGNANT_AEGIS_CAPACITY);
+        double aegis = entity.getAttributeValue(MalumAttributeTypes.MALIGNANT_AEGIS_CAPACITY);
         return Mth.ceil(aegis);
     }
 
     public float computeMalignantAegisCooldown(LivingEntity entity) {
-        double recoveryRate = entity.getAttributeValue(MalumAttributes.MALIGNANT_AEGIS_RECOVERY_RATE);
+        double recoveryRate = entity.getAttributeValue(MalumAttributeTypes.MALIGNANT_AEGIS_RECOVERY_RATE);
         var cooldownDuration = CommonConfig.CONFIG.malignantAegisRate.getValue();
         return Mth.floor(cooldownDuration / recoveryRate);
     }

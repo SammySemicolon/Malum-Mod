@@ -23,7 +23,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.extensions.*;
@@ -36,32 +35,18 @@ import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.lodestone.modules.toolkit.item.tools.*;
 import team.lodestar.lodestone.modules.toolkit.sound.*;
 import team.lodestar.lodestone.modules.toolkit.worldevent.*;
-import team.lodestar.wayward_attributes.core.registry.*;
 
 import java.util.function.*;
 
-import static team.lodestar.wayward_attributes.tweaks.SweepAttackTweaks.*;
+import static team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes.*;
 
 public class VindictiveBrandSwordItem extends LodestoneSwordItem implements IMalumEventResponderBody, ICustomMeleeDamageTypeItem, ISpiritAffiliatedItem {
-
-    public static final ResourceLocation BASE_INTERACTION_RANGE = MalumMod.malumPath("vindictive_brand.base_entity_interaction_range");
 
     public static final int MAX_STACKS = 10;
     public static final int UNSEAL_DURATION = 300;
 
-    public VindictiveBrandSwordItem(LodestoneItemProperties properties) {
-        super(MalumItemTiers.RELIC, 5f, 1f, properties.mergeAttributes(ItemAttributeModifiers.builder()
-                .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(BASE_SWEEP_DAMAGE, 1f, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .add(WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS, new AttributeModifier(BASE_SWEEP_RADIUS, 3f, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(BASE_INTERACTION_RANGE, 0.5f, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .build()));
-    }
-
-    public static ResourceLocation getBaseId(IAttributeExtension attribute) {
-        if (attribute.equals(Attributes.ENTITY_INTERACTION_RANGE.value())) {
-            return BASE_INTERACTION_RANGE;
-        }
-        return null;
+    public VindictiveBrandSwordItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float sweepDamage, float sweepRadius, float entityRange) {
+        super(tier, properties.attributes(b -> b.setValue(SWEEP_DAMAGE, sweepDamage).setValue(SWEEP_RADIUS, sweepRadius).setValue(ENTITY_RANGE, entityRange)), attackDamage, attackSpeed);
     }
 
     public static float getUnsealedState(ItemStack stack) {

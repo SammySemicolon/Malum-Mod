@@ -20,7 +20,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -30,18 +29,14 @@ import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
-import static team.lodestar.wayward_attributes.tweaks.SweepAttackTweaks.BASE_SWEEP_DAMAGE;
-import static team.lodestar.wayward_attributes.tweaks.SweepAttackTweaks.BASE_SWEEP_RADIUS;
+import static team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes.SWEEP_DAMAGE;
+import static team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes.SWEEP_RADIUS;
 
 
 public class MalumScytheItem extends LodestoneCombatItem implements IMalumEventResponderBody, ICustomMeleeDamageTypeItem {
 
-    public MalumScytheItem(Tier tier, float attackDamage, float attackSpeed, float sweepingDamage, float sweepingRadius, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed - 4f,
-                properties.mergeAttributes(ItemAttributeModifiers.builder()
-                        .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(BASE_SWEEP_DAMAGE, sweepingDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .add(WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS, new AttributeModifier(BASE_SWEEP_RADIUS, sweepingRadius, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .build()));
+    public MalumScytheItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float sweepDamage, float sweepRadius) {
+        super(tier, properties.attributes(b -> b.setValue(SWEEP_DAMAGE, sweepDamage).setValue(SWEEP_RADIUS, sweepRadius)), attackDamage, attackSpeed);
     }
 
     public static void enableScytheSweeping(SweepAttackEvent event) {

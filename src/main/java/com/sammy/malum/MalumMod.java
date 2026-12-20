@@ -13,19 +13,17 @@ import net.minecraft.util.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.*;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.*;
 import org.apache.logging.log4j.*;
 
 import static com.sammy.malum.registry.common.entity.MalumEntityDataSerializers.ENTITY_DATA_SERIALIZERS;
 import static com.sammy.malum.registry.common.MalumParticles.*;
 import static com.sammy.malum.registry.common.MalumAttachmentTypes.ATTACHMENT_TYPES;
-import static com.sammy.malum.registry.common.MalumAttributes.*;
+import static com.sammy.malum.registry.common.MalumAttributeTypes.*;
 import static com.sammy.malum.registry.common.MalumContainers.*;
 import static com.sammy.malum.registry.common.MalumMobEffects.*;
 import static com.sammy.malum.registry.common.magic.MalumGeasEffectTypes.*;
 import static com.sammy.malum.registry.common.magic.rite.MalumSpiritRiteEffectTypes.*;
-import static com.sammy.malum.registry.common.magic.rite.MalumSpiritRiteTypes.*;
 import static com.sammy.malum.registry.common.enchantment.ModEnchantmentComponents.ENCHANTMENT_COMPONENTS;
 import static com.sammy.malum.registry.common.magic.MalumSpiritTypes.SPIRIT_TYPES;
 import static com.sammy.malum.registry.common.MalumWorldEventTypes.WORLD_EVENT_TYPES;
@@ -95,6 +93,7 @@ public class MalumMod {
         GEAS_TYPES.register(modEventBus);
 
         MalumRegistryAliases.registerAliases();
+        MalumBaseItemAttributes.init();
         MalumParticleEffectTypes.init();
     }
 

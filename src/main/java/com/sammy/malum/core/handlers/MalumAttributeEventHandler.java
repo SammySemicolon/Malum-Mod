@@ -2,7 +2,6 @@ package com.sammy.malum.core.handlers;
 
 import com.sammy.malum.config.*;
 import com.sammy.malum.registry.common.*;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -24,7 +23,7 @@ public class MalumAttributeEventHandler {
             return;
         }
 
-        double scytheProficiency = attacker.getAttributeValue(MalumAttributes.SCYTHE_PROFICIENCY);
+        double scytheProficiency = attacker.getAttributeValue(MalumAttributeTypes.SCYTHE_PROFICIENCY);
         event.setNewDamage((float) (event.getNewDamage() * scytheProficiency));
     }
 
