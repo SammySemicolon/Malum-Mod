@@ -53,7 +53,7 @@ public class WorldgenHelper {
 
     public static void updateLeaves(LevelAccessor pLevel, Collection<BlockPos> logPositions) {
         List<Set<BlockPos>> list = Lists.newArrayList();
-        for (int j = 0; j < 6; ++j) {
+        for (int i = 0; i < 6; ++i) {
             list.add(Sets.newHashSet());
         }
 
@@ -72,27 +72,35 @@ public class WorldgenHelper {
             }
         }
 
-        for (int l = 1; l < 6; ++l) {
-            Set<BlockPos> set = list.get(l - 1);
-            Set<BlockPos> set1 = list.get(l);
+        for (int i = 1; i < 6; ++i) {
+            Set<BlockPos> previous = list.get(i - 1);
+            Set<BlockPos> current = list.get(i);
 
-            for (BlockPos pos : set) {
-                for (Direction direction1 : Direction.values()) {
-                    mutable.setWithOffset(pos, direction1);
-                    if (!set.contains(mutable) && !set1.contains(mutable)) {
-                        BlockState blockstate1 = pLevel.getBlockState(mutable);
-                        if (blockstate1.hasProperty(MalumLeavesBlock.DISTANCE)) {
-                            int k = blockstate1.getValue(MalumLeavesBlock.DISTANCE);
-                            if (k > l + 1) {
-                                BlockState blockstate2 = blockstate1.setValue(MalumLeavesBlock.DISTANCE, l + 1);
-                                pLevel.setBlock(mutable, blockstate2, 19);
-                                set1.add(mutable.immutable());
-                            }
-                        }
+            for (BlockPos pos : previous) {
+                for (Direction direction : Direction.values()) {
+                    mutable.setWithOffset(pos, direction);
+                    if (previous.contains(mutable) || current.contains(mutable)) {
+                        continue;
                     }
+                    var otherState = pLevel.getBlockState(mutable);
+                    if (!otherState.hasProperty(MalumLeavesBlock.DISTANCE)) {
+                        continue;
+                    }
+                    int distance = otherState.getValue(MalumLeavesBlock.DISTANCE);
+                    int threshold = i + 1;
+                    if (distance <= threshold) {
+                        continue;
+                    }
+                    if (threshold == 6) {
+                        System.out.println("[Leaf Debug] i=" + i + ", k=" + distance + ", pos=" + mutable);
+                    }
+                    var updated = otherState.setValue(MalumLeavesBlock.DISTANCE, threshold);
+                    pLevel.setBlock(mutable, updated, 19);
+                    current.add(mutable.immutable());
                 }
             }
         }
+
     }
 
     public static double getNoise(ImprovedNoise noiseSampler, int blockX, int blockZ, float noiseFrequency, boolean blur) {

@@ -40,7 +40,7 @@ public class ArcaneBoltRenderer extends EntityRenderer<ArcaneBolt> {
         if (entity.isAwaitingSpawn()) {
             return;
         }
-        TrailVFXBody
+
         super.render(entity, entityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
     }
 
