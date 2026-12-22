@@ -27,4 +27,4 @@ logs
 forge*changelog.txt
 /src/generated/resources/.cache/
 /Lodestone
-WaywardAttributes
+/WaywardAttributes

@@ -9,7 +9,6 @@ import team.lodestar.lodestone.modules.toolkit.creative_tab.*;
 import java.util.Optional;
 
 public abstract class AbstractMalumCreativeTab extends CategorizedCreativeTab {
-
         protected AbstractMalumCreativeTab(CategorizedBuilder categorizedBuilder) {
                 super(MalumMod.MALUM, categorizedBuilder);
         }

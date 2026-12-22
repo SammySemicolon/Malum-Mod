@@ -24,10 +24,13 @@ import team.lodestar.lodestone.modules.rendering.particle.standard.data.spin.Spi
 import team.lodestar.lodestone.modules.rendering.particle.standard.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.modules.rendering.particle.standard.world.LodestoneWorldParticle;
 import team.lodestar.lodestone.modules.rendering.particle.standard.world.behaviors.DirectionalParticleBehavior;
+import team.lodestar.lodestone.modules.rendering.trail.TrailDefinition;
 
 import java.util.function.Consumer;
 
 public class ArcaneBolt extends AbstractWandBoltProjectile {
+
+    protected final TrailDefinition trailDefinition = new TrailDefinition(20);
 
     public ArcaneBolt(Level level) {
         super(MalumEntityTypes.ARCANE_BOLT.get(), level);
@@ -41,6 +44,14 @@ public class ArcaneBolt extends AbstractWandBoltProjectile {
     @Override
     public Pair<BoltImpactParticleEffect, MalumNetworkedParticleEffectColorData> getImpactParticleEffect() {
         return null;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            trailDefinition.captureData(position(), getDeltaMovement());
+        }
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -59,5 +70,9 @@ public class ArcaneBolt extends AbstractWandBoltProjectile {
                 .multiplyLifetime(1.25f)
                 .setMotion(norm);
         lightSpecs.spawnParticles();
+    }
+
+    public TrailDefinition getTrailDefinition() {
+        return trailDefinition;
     }
 }

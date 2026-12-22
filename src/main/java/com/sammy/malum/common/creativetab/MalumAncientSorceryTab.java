@@ -75,6 +75,7 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
                         ).nextLine()
                         .addItems(
                                 Gear.SOULED_IRON_SCYTHE,
+                                Gear.SOULED_IRON_WAND,
                                 Gear.SOULED_IRON_SWORD,
                                 Gear.SOULED_IRON_KNIFE,
 
