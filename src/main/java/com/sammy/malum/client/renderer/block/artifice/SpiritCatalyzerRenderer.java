@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.*;
@@ -76,7 +76,7 @@ public class SpiritCatalyzerRenderer implements BlockEntityRenderer<SpiritCataly
         var difference = targetPos.subtract(startPos);
         float distance = 0.35f + Easing.SINE_OUT.lerp(delta, 0, 0.35f);
         var midPoint = startPos.add(difference.scale(distance));
-        var renderType = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+        var renderType = LodestoneMaterials.ADDITIVE_TEXTURE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
         PoseStack.Pose last = poseStack.last();
         SpiritBasedWorldVFXBuilder.create(spiritType)
                 .setColor(spiritType.getPrimaryColor())

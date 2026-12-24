@@ -16,9 +16,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
-import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
-import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
+import team.lodestar.lodestone.systems.rendering.rendeertype.TextureMaterialToken;
 
 import java.awt.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -81,8 +81,8 @@ public class SoulBrazierRenderer implements BlockEntityRenderer<SoulBrazierBlock
             var spirits = recipe.spirits;
             var geas = recipe.result;
             var texture = geas.getIcon();
-            var additive = LodestoneRenderTypes.ADDITIVE_DISTORTED_TEXTURE.apply(RenderTypeToken.createToken(texture));
-            var transparent = LodestoneRenderTypes.TRANSPARENT_DISTORTED_TEXTURE.apply(RenderTypeToken.createToken(texture));
+            var additive = LodestoneMaterials.ADDITIVE_DISTORTED_TEXTURE.apply(TextureMaterialToken.createToken(texture));
+            var transparent = LodestoneMaterials.TRANSPARENT_DISTORTED_TEXTURE.apply(TextureMaterialToken.createToken(texture));
             var offset = SoulBrazierBlockEntity.BRAZIER_GEAS_ICON_OFFSET;
             float progress = blockEntityIn.progress + partialTicks;
             float alpha = 0.9f * Math.clamp(progress / 5f, 0, 1);

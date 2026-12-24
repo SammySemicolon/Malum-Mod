@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
 import team.lodestar.lodestone.helpers.ColorHelper;
-import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 
 import team.lodestar.lodestone.systems.rendering.wrapper.LodestoneBufferWrapper;
@@ -25,7 +25,7 @@ import team.lodestar.lodestone.systems.rendering.wrapper.LodestoneBufferWrapper;
 
 public abstract class SpiritDiodeRenderer<T extends WaveformDiodeBlockEntity> implements BlockEntityRenderer<T> {
 
-    private static final MultiBufferSource TEXT = new LodestoneBufferWrapper(LodestoneRenderTypes.ADDITIVE_TEXT, LodestoneRenderingSystem.DEFERRED_RENDER.getTarget());
+    private static final MultiBufferSource TEXT = new LodestoneBufferWrapper(LodestoneMaterials.ADDITIVE_TEXT, LodestoneRenderingSystem.DEFERRED_RENDER.getTarget());
 
     protected final String langKey;
 

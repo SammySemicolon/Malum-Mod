@@ -12,25 +12,25 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
 import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
-import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
+import team.lodestar.lodestone.modules.rendering.material.LodestoneMaterial;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
-import team.lodestar.lodestone.systems.rendering.rendeertype.LodestoneRenderTypeBuilder;
-import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.systems.rendering.rendeertype.TextureMaterialToken;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 public class EntropyChargeRenderer extends AbstractBoltEntityRenderer<EntropyChargeProjectile> {
 
-    public static final RenderTypeToken ENTROPY_CHARGE = RenderTypeToken.createToken(MalumMod.malumPath("textures/vfx/entropy_charge.png"));
-    public static final RenderTypeToken ENTROPY_CHARGE_SECONDARY = RenderTypeToken.createToken(MalumMod.malumPath("textures/vfx/entropy_charge_secondary.png"));
-    public static final RenderTypeToken ENTROPY_CHARGE_TRINARY = RenderTypeToken.createToken(MalumMod.malumPath("textures/vfx/entropy_charge_trinary.png"));
+    public static final TextureMaterialToken ENTROPY_CHARGE = TextureMaterialToken.createToken(MalumMod.malumPath("textures/vfx/entropy_charge.png"));
+    public static final TextureMaterialToken ENTROPY_CHARGE_SECONDARY = TextureMaterialToken.createToken(MalumMod.malumPath("textures/vfx/entropy_charge_secondary.png"));
+    public static final TextureMaterialToken ENTROPY_CHARGE_TRINARY = TextureMaterialToken.createToken(MalumMod.malumPath("textures/vfx/entropy_charge_trinary.png"));
 
     public EntropyChargeRenderer(EntityRendererProvider.Context context) {
         super(context, CursedBoltProjectile.CULTIST_RED, CursedBoltProjectile.CULTIST_CRIMSON);
     }
 
     @Override
-    public LodestoneRenderTypeBuilder getTrailRenderType(boolean isTransparent) {
-        return LodestoneRenderTypes.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL).addUniformData(UniformData.LUMITRANSPARENT);
+    public LodestoneMaterial getTrailRenderType(boolean isTransparent) {
+        return LodestoneMaterials.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA));
     }
 
     @Override
@@ -70,8 +70,8 @@ public class EntropyChargeRenderer extends AbstractBoltEntityRenderer<EntropyCha
             poseStack.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
             for (int j = 0; j < 2; j++) {
                 float alpha = (j == 1 ? 0.3f : 1.0f) * falloff;
-                var renderType = j == 1 ? LodestoneRenderTypes.ADDITIVE_DISTORTED_TEXTURE : LodestoneRenderTypes.TRANSPARENT_DISTORTED_TEXTURE;
-                var wawawawa = renderType.apply(texture).addUniformData(UniformData.LUMITRANSPARENT);
+                var renderType = j == 1 ? LodestoneMaterials.ADDITIVE_DISTORTED_TEXTURE : LodestoneMaterials.TRANSPARENT_DISTORTED_TEXTURE;
+                var wawawawa = renderType.apply(texture.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA));
 
                 builder.setRenderType(wawawawa)
                         .setColor(primaryColor, 0.8f * alpha).renderQuad(poseStack, scale)

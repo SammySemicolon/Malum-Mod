@@ -9,11 +9,10 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.AABB;
-import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
 import team.lodestar.lodestone.modules.toolkit.inventory.display.ItemStackDisplayDataRenderer;
-import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
 
@@ -44,7 +43,7 @@ public class MyriadGatewayRenderer implements BlockEntityRenderer<MyriadGatewayB
 
         poseStack.translate(0f, 0f, MyriadGatewayBlockEntity.TUNNEL_OFFSET-0.51f);
 
-        var vignette = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(MalumRenderTypeTokens.VOID_VIGNETTE);
+        var vignette = LodestoneMaterials.TRANSPARENT_TEXTURE.apply(MalumRenderTypeTokens.VOID_VIGNETTE);
         builder.replaceBufferSource(LodestoneRenderingSystem.LATE_DEFERRED_RENDER)
                 .setRenderType(vignette);
 

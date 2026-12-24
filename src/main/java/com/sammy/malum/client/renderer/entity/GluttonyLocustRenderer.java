@@ -8,10 +8,10 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.trail.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 import java.awt.*;
 import java.util.List;
@@ -29,8 +29,8 @@ public class GluttonyLocustRenderer extends EntityRenderer<GluttonyLocustEntity>
    @Override
    public void render(GluttonyLocustEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
       float delta = entity.getVisualEffectScalar();
-      var additive = LodestoneRenderTypes.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
-      var transparent = LodestoneRenderTypes.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL).addUniformData(UniformData.LUMITRANSPARENT);
+      var additive = LodestoneMaterials.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+      var transparent = LodestoneMaterials.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA));
       var trails = List.of(entity.trail, entity.longTrail);
 
       var builder = VFXBuilders.createWorld().setRenderType(additive);

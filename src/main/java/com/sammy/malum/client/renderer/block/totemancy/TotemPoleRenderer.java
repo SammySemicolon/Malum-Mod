@@ -7,10 +7,9 @@ import com.sammy.malum.common.block.curiosities.totem.*;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.*;
-import net.minecraft.util.*;
 import net.minecraft.world.level.block.state.properties.*;
 import org.joml.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 import team.lodestar.lodestone.systems.rendering.rendeertype.*;
@@ -32,7 +31,7 @@ public class TotemPoleRenderer implements BlockEntityRenderer<TotemPoleBlockEnti
         var direction = blockEntityIn.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
 
         var level = Minecraft.getInstance().level;
-        var renderType = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(RenderTypeToken.createToken(spiritType.getGlowTexture()));
+        var renderType = LodestoneMaterials.ADDITIVE_TEXTURE.apply(TextureMaterialToken.createToken(spiritType.getGlowTexture()));
         float delta = blockEntityIn.getGlowDelta();
         float alpha = delta * 0.7f;
         float ease = Easing.SINE_OUT.ease(delta);

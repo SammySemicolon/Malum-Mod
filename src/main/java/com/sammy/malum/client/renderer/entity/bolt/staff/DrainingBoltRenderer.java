@@ -5,9 +5,9 @@ import com.sammy.malum.common.entity.bolt.staff.DrainingBolt;
 import com.sammy.malum.common.item.curiosities.weapons.staff.*;
 import com.sammy.malum.registry.client.MalumRenderTypeTokens;
 import net.minecraft.client.renderer.entity.*;
-import team.lodestar.lodestone.registry.client.*;
-import team.lodestar.lodestone.systems.rendering.rendeertype.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
+import team.lodestar.lodestone.modules.rendering.material.LodestoneMaterial;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 public class DrainingBoltRenderer extends AbstractBoltEntityRenderer<DrainingBolt> {
 
@@ -16,8 +16,8 @@ public class DrainingBoltRenderer extends AbstractBoltEntityRenderer<DrainingBol
     }
 
     @Override
-    public LodestoneRenderTypeBuilder getTrailRenderType(boolean isTransparent) {
-        return LodestoneRenderTypes.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL).addUniformData(UniformData.LUMITRANSPARENT);
+    public LodestoneMaterial getTrailRenderType(boolean isTransparent) {
+        return LodestoneMaterials.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA));
     }
 
     @Override

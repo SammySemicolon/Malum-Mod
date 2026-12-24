@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import team.lodestar.lodestone.helpers.ColorHelper;
-import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 
@@ -67,8 +67,7 @@ public abstract class ArtificeAcceptorRenderer<T extends LodestoneBlockEntity> i
         }
         Minecraft minecraft = Minecraft.getInstance();
         Color color = DEBUG_COLORS.computeIfAbsent(target, a -> ColorHelper.getColor(Mth.abs(a.hashCode())));
-        var debugGizmo = LodestoneRenderTypes.TEXTURE.apply(MalumRenderTypeTokens.DEBUG_GIZMO)
-                .addModifier(b -> b.setWriteMaskState(RenderStateShard.COLOR_WRITE).setDepthTestState(RenderStateShard.NO_DEPTH_TEST));
+        var debugGizmo = LodestoneMaterials.CUTOUT_TEXTURE.apply(MalumRenderTypeTokens.DEBUG_GIZMO.withStateData(RenderStateShard.COLOR_WRITE, RenderStateShard.NO_DEPTH_TEST));
         stack.pushPose();
         stack.translate(0.5f, 4f, 0.5f);
         stack.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());

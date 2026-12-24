@@ -11,11 +11,12 @@ import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import team.lodestar.lodestone.helpers.ColorHelper;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
+import team.lodestar.lodestone.modules.rendering.material.LodestoneMaterial;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
-import team.lodestar.lodestone.systems.rendering.rendeertype.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
+import team.lodestar.lodestone.systems.rendering.rendeertype.TextureMaterialToken;
 
 import java.awt.*;
 
@@ -31,10 +32,10 @@ public abstract class AbstractBoltEntityRenderer<T extends AbstractBoltProjectil
         this.shadowStrength = 0;
     }
 
-    public LodestoneRenderTypeBuilder getTrailRenderType(boolean isTransparent) {
+    public LodestoneMaterial getTrailRenderType(boolean isTransparent) {
         return isTransparent ?
-                LodestoneRenderTypes.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL).addUniformData(UniformData.LUMITRANSPARENT) :
-                LodestoneRenderTypes.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+                LodestoneMaterials.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA)) :
+                LodestoneMaterials.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
     }
 
     public Color getPrimaryColor(int trailIndex) {

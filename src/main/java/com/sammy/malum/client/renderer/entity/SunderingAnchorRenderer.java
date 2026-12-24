@@ -14,12 +14,10 @@ import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import net.minecraft.world.item.*;
-import team.lodestar.lodestone.registry.client.*;
-import team.lodestar.lodestone.systems.rendering.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
-import team.lodestar.lodestone.systems.rendering.rendeertype.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 public class SunderingAnchorRenderer extends EntityRenderer<SunderingAnchorProjectile> {
 
@@ -49,8 +47,8 @@ public class SunderingAnchorRenderer extends EntityRenderer<SunderingAnchorProje
         float delta = entity.getVisualEffectScalar();
         float scale = delta * 0.7f;
         float alpha = Mth.clamp(delta * 0.4f, 0, 1);
-        var additive = LodestoneRenderTypes.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
-        var transparent = LodestoneRenderTypes.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL).addUniformData(UniformData.LUMITRANSPARENT);
+        var additive = LodestoneMaterials.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+        var transparent = LodestoneMaterials.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA));
         WorldVFXBuilder builder = VFXBuilders.createWorld().setRenderType(additive);
         RenderUtils.renderEntityTrail(poseStack, builder, entity.trailPointBuilder, entity, MalumSpiritTypes.EARTHEN_SPIRIT, scale * 1.2f, alpha*0.4f, partialTicks);
         RenderUtils.renderEntityTrail(poseStack, builder, entity.spinningTrailPointBuilder, entity, MalumSpiritTypes.EARTHEN_SPIRIT, scale * 2f, alpha, partialTicks);

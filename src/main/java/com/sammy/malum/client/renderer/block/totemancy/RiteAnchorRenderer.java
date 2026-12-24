@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.core.*;
 import org.jetbrains.annotations.*;
 import org.joml.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 import team.lodestar.lodestone.systems.rendering.rendeertype.*;
@@ -84,7 +84,7 @@ public class RiteAnchorRenderer implements BlockEntityRenderer<RiteAnchorBlockEn
         poseStack.popPose();
     }
 
-    private static void renderFace(PoseStack poseStack, SpiritArcanaType spiritType, RenderTypeToken token, Vector3f[] vertices, float delta, float partialTicks) {
+    private static void renderFace(PoseStack poseStack, SpiritArcanaType spiritType, TextureMaterialToken token, Vector3f[] vertices, float delta, float partialTicks) {
         var level = Minecraft.getInstance().level;
         float gameTime = level.getGameTime() + partialTicks;
         float alpha = delta * 0.7f;
@@ -93,7 +93,7 @@ public class RiteAnchorRenderer implements BlockEntityRenderer<RiteAnchorBlockEn
         float wobbleStrength = 0.1f - ease * 0.075f;
         int time = 160;
         float timer = ((gameTime % time) / time);
-        var renderType = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(token).addModifier(r -> r.setCullState(RenderStateShard.NO_CULL));
+        var renderType = LodestoneMaterials.ADDITIVE_TEXTURE.apply(token.withStateData(RenderStateShard.NO_CULL));
         for (int j = 0; j < 4; j++) {
             var color = j <= 1 ? spiritType.getPrimaryColor() : spiritType.getSecondaryColor();
             double offset = 0;

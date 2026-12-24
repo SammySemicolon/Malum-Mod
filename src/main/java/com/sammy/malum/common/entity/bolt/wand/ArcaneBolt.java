@@ -1,10 +1,6 @@
 package com.sammy.malum.common.entity.bolt.wand;
 
 import com.mojang.datafixers.util.Pair;
-import com.sammy.malum.common.entity.bolt.AbstractBoltProjectile;
-import com.sammy.malum.common.entity.bolt.staff.AbstractStaffBoltProjectile;
-import com.sammy.malum.registry.common.MalumParticleEffectTypes;
-import com.sammy.malum.registry.common.MalumParticles;
 import com.sammy.malum.registry.common.entity.MalumEntityTypes;
 import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
 import com.sammy.malum.visual_effects.SpiritLightSpecs;
@@ -14,23 +10,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import team.lodestar.lodestone.helpers.ColorHelper;
-import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
-import team.lodestar.lodestone.modules.rendering.particle.standard.builder.WorldParticleBuilder;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.GenericParticleData;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.color.ColorParticleData;
-import team.lodestar.lodestone.modules.rendering.particle.standard.data.spin.SpinParticleData;
-import team.lodestar.lodestone.modules.rendering.particle.standard.render_types.LodestoneWorldParticleRenderType;
-import team.lodestar.lodestone.modules.rendering.particle.standard.world.LodestoneWorldParticle;
-import team.lodestar.lodestone.modules.rendering.particle.standard.world.behaviors.DirectionalParticleBehavior;
-import team.lodestar.lodestone.modules.rendering.trail.TrailDefinition;
-
-import java.util.function.Consumer;
+import team.lodestar.lodestone.modules.rendering.vfx.body.trail.TrailDefinition;
 
 public class ArcaneBolt extends AbstractWandBoltProjectile {
 
-    protected final TrailDefinition trailDefinition = new TrailDefinition(20);
+    protected final TrailDefinition trailDefinition = new TrailDefinition(30);
+    protected final TrailDefinition secondaryTrailDefinition = new TrailDefinition(10);
 
     public ArcaneBolt(Level level) {
         super(MalumEntityTypes.ARCANE_BOLT.get(), level);
@@ -50,7 +36,10 @@ public class ArcaneBolt extends AbstractWandBoltProjectile {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            trailDefinition.captureData(position(), getDeltaMovement());
+            Vec3 velocity = getDeltaMovement();
+            Vec3 position = position();
+            trailDefinition.captureData(position, velocity);
+            secondaryTrailDefinition.captureData(position.offsetRandom(random, 0.2f), velocity);
         }
     }
 
@@ -72,7 +61,7 @@ public class ArcaneBolt extends AbstractWandBoltProjectile {
         lightSpecs.spawnParticles();
     }
 
-    public TrailDefinition getTrailDefinition() {
-        return trailDefinition;
+    public TrailDefinition getTrailDefinition(boolean secondary) {
+        return secondary ? secondaryTrailDefinition : trailDefinition;
     }
 }

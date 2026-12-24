@@ -18,7 +18,7 @@ import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 
 import team.lodestar.lodestone.systems.rendering.renderpass.BeforeLevelRenderPass;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 public class ParallelWorldRenderer extends BeforeLevelRenderPass {
     public static ParallelWorldRenderer INSTANCE;
@@ -75,14 +75,12 @@ public class ParallelWorldRenderer extends BeforeLevelRenderPass {
                     .setUniform("UVCoordinates", -20f, 40f, -20f, 40f)
                     .build();
 
-            var builder = MalumRenderTypes.WEEPING_SKYBOX.apply(MalumRenderTypeTokens.VOID_NOISE)
-                    .addUniformData(uniforms);
+            var material = MalumRenderTypes.WEEPING_SKYBOX.apply(MalumRenderTypeTokens.VOID_NOISE.withUniformData(uniforms));
 
-            var renderType = builder.getRenderType();
-            VertexConsumer consumer = bufferSource.getBuffer(renderType);
+            VertexConsumer consumer = bufferSource.getBuffer(material);
             var vfxBuilder = VFXBuilders.createWorld()
                     .setVertexConsumer(consumer)
-                    .setRenderType(renderType)
+                    .setRenderType(material)
                     .setColor(red, green, blue)
                     .setAlpha(alpha);
             var cubeData = CubeVertexData.makeCubePositions(-scale).applyWobble(0, 0.5f, 0.015f);
@@ -92,7 +90,7 @@ public class ParallelWorldRenderer extends BeforeLevelRenderPass {
 
             uOffset = -uOffset * 1.25f - 0.2f;
             vOffset = -vOffset * 1.25f + 0.4f;
-            bufferSource.endBatch(renderType);
+            bufferSource.endBatch(material);
         }
         poseStack.popPose();
 

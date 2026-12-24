@@ -7,6 +7,7 @@ import com.sammy.malum.client.renderer.block.artifice.SpiritCrucibleRenderer;
 import com.sammy.malum.client.renderer.block.banner.FancyBannerRenderer;
 import com.sammy.malum.client.renderer.block.banner.SoulwovenBannerRenderer;
 import com.sammy.malum.client.renderer.block.enscription.MyriadGatewayRenderer;
+import com.sammy.malum.client.renderer.block.enscription.VoidConduitRenderer;
 import com.sammy.malum.client.renderer.block.redstone.WaveMakerRenderer;
 import com.sammy.malum.client.renderer.block.redstone.WaveChargerRenderer;
 import com.sammy.malum.client.renderer.block.redstone.WaveBankerRenderer;
@@ -211,6 +212,7 @@ public class MalumBlockEntities {
             event.registerBlockEntityRenderer(SOULWOVEN_BANNER.get(), SoulwovenBannerRenderer::new);
 
             event.registerBlockEntityRenderer(MYRIAD_GATEWAY.get(), MyriadGatewayRenderer::new);
+            event.registerBlockEntityRenderer(VOID_CONDUIT.get(), VoidConduitRenderer::new);
 
         }
     }

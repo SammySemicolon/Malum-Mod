@@ -1,6 +1,5 @@
 package com.sammy.malum.client.renderer.texture.request;
 
-import com.mojang.blaze3d.shaders.*;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.sammy.malum.client.renderer.texture.LodestoneDynamicTexture;
@@ -11,10 +10,10 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.shader.ExtendedShaderInstance;
 import team.lodestar.lodestone.systems.rendering.shader.ShaderHolder;
-import team.lodestar.lodestone.systems.rendering.uniform.*;
 
 public class VFXBuilderTextureRenderRequest extends DynamicTextureRenderRequest {
 

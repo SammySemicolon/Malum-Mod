@@ -10,9 +10,9 @@ import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.*;
 import org.joml.Vector3f;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
-import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
+import team.lodestar.lodestone.systems.rendering.rendeertype.TextureMaterialToken;
 
 public class FancyBannerRenderer extends MalumBannerRenderer<AlchemizedBannerBlockEntity> {
     public FancyBannerRenderer(BlockEntityRendererProvider.Context context) {
@@ -36,8 +36,8 @@ public class FancyBannerRenderer extends MalumBannerRenderer<AlchemizedBannerBlo
             }
             texture = request.getWriteLocation();
         }
-        var token = RenderTypeToken.createToken(texture);
-        var banner = LodestoneRenderTypes.CUTOUT_TEXTURE.apply(token).addModifier(b -> b.setCullState(RenderStateShard.NO_CULL));
+        var token = TextureMaterialToken.createToken(texture);
+        var banner = LodestoneMaterials.CUTOUT_TEXTURE.apply(token.withStateData(RenderStateShard.NO_CULL));
         builder.setRenderType(banner).renderQuad(poseStack, vertices);
     }
 

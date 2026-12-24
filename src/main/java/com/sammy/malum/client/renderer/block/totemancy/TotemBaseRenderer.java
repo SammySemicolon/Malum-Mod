@@ -10,13 +10,12 @@ import com.sammy.malum.registry.common.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.world.phys.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformDataBuilder;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 
-import team.lodestar.lodestone.systems.rendering.rendeertype.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformDataBuilder;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 
 public class TotemBaseRenderer implements BlockEntityRenderer<TotemBaseBlockEntity> {
@@ -54,24 +53,18 @@ public class TotemBaseRenderer implements BlockEntityRenderer<TotemBaseBlockEnti
         float distortion = 6f + size;
 
 
-        var border = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_BORDER)
-                .addUniformData(UniformData.create()
-                        .setUniform("Speed", 1500f)
-                        .setUniform("Distortion", distortion)
-                        .build()
-                );
-        var squiggles = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_SQUIGGLES)
-                .addUniformData(UniformData.create()
-                        .setUniform("Speed", 2500f)
-                        .setUniform("Distortion", distortion * 2f)
-                        .build()
-                );
-        var checkerboard = LodestoneRenderTypes.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_CHECKERBOARD)
-                .addUniformData(UniformData.create()
-                        .setUniform("Speed", 500f)
-                        .setUniform("Distortion", distortion / 2f)
-                        .build()
-                );
+        var borderData = UniformData.create()
+                .setUniform("Speed", 1500f)
+                .setUniform("Distortion", distortion);
+        var squiggleData = UniformData.create()
+                .setUniform("Speed", 2500f)
+                .setUniform("Distortion", distortion * 2f);
+        var checkerboardData = UniformData.create()
+                .setUniform("Speed", 500f)
+                .setUniform("Distortion", distortion / 2f);
+        var border = LodestoneMaterials.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_BORDER.withUniformData(borderData));
+        var squiggles = LodestoneMaterials.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_SQUIGGLES.withUniformData(squiggleData));
+        var checkerboard = LodestoneMaterials.ADDITIVE_DISTORTED_NINE_SLICE_TEXTURE.apply(MalumRenderTypeTokens.AREA_COVERAGE_CHECKERBOARD.withUniformData(checkerboardData));
 
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.5f, 0.5f);

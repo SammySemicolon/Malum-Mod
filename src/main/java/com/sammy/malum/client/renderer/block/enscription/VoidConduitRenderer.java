@@ -10,12 +10,11 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.world.phys.*;
 import org.joml.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
-import team.lodestar.lodestone.registry.client.*;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
-import team.lodestar.lodestone.systems.rendering.rendeertype.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 import java.awt.*;
 
@@ -35,7 +34,7 @@ public class VoidConduitRenderer implements BlockEntityRenderer<VoidConduitBlock
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.01f, 0.5f);
 
-        var vignette = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(MalumRenderTypeTokens.VOID_VIGNETTE);
+        var vignette = LodestoneMaterials.TRANSPARENT_TEXTURE.apply(MalumRenderTypeTokens.VOID_VIGNETTE);
         builder.replaceBufferSource(LodestoneRenderingSystem.LATE_DEFERRED_RENDER)
                 .setRenderType(vignette);
 
@@ -70,7 +69,7 @@ public class VoidConduitRenderer implements BlockEntityRenderer<VoidConduitBlock
                     .setSampler("Skybox", ParallelWorldRenderer.INSTANCE.getTarget().getColorTextureId())
                     .build();
 
-            var distortion = MalumRenderTypes.WEEPING_SPYHOLE.apply(MalumRenderTypeTokens.VOID_NOISE).addUniformData(uniforms);
+            var distortion = MalumRenderTypes.WEEPING_SPYHOLE.apply(MalumRenderTypeTokens.VOID_NOISE.withUniformData(uniforms));
             builder.setColor(colors[i % 4]).setLightLevel(blockEntityIn.getBlockPos()).setRenderType(distortion);
 
             builder.setAlpha(alpha);
