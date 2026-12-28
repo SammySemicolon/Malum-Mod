@@ -1,5 +1,7 @@
 {
   "values": [
+    "malum:stone_bridge",
+    "malum:stone_bookshelf",
     "malum:sacred_spirited_glass",
     "malum:wicked_spirited_glass",
     "malum:arcane_spirited_glass",
@@ -182,7 +184,6 @@
     "malum:twisted_rock_pressure_plate",
     "malum:twisted_rock_item_pedestal",
     "malum:twisted_rock_item_stand",
-    "malum:stone_bookshelf",
     "malum:the_device",
     "malum:the_vessel",
     "malum:block_of_raw_soulstone",

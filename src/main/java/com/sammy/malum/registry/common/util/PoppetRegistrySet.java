@@ -1,9 +1,12 @@
 package com.sammy.malum.registry.common.util;
 
 import com.sammy.malum.common.block.curiosities.poppetry.PoppetPillowBlock;
+import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.block.properties.MalumBlockProperties;
+import com.sammy.malum.registry.common.util.dye.DyedVariantBundle;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import team.lodestar.lodestone.modules.toolkit.block.BlockBlockItemHolder;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CreativeTabCategoryBuilder;
@@ -22,7 +25,7 @@ public class PoppetRegistrySet extends MalumRegistrySet {
         return pillow;
     }
 
-    public void addToCreativeTab(CreativeTabCategoryBuilder builder) {
-        builder.nextLine().addItems(b -> pillow.addToCreativeTab(b::addItems));
+    public void addToCreativeTab(GroupSelectionTracker<DyeColor> tracker, CreativeTabCategoryBuilder builder) {
+        pillow.addToCreativeTab(tracker, builder);
     }
 }

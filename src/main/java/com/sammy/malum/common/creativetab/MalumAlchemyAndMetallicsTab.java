@@ -1,6 +1,6 @@
 package com.sammy.malum.common.creativetab;
 
-import com.sammy.malum.MalumMod;
+import com.sammy.malum.common.creativetab.core.AbstractMalumCreativeTab;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CategorizedBuilder;
 
 import static com.sammy.malum.registry.common.MalumContent.*;

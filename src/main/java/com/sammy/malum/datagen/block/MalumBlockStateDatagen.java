@@ -67,6 +67,7 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
 
         setTexturePath("building/stone");
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::simpleBlock, this::stoneBookshelfModel, BuildingBlocks.STONE_BOOKSHELF);
+        MalumBlockStateSmithTypes.STONE_BRIDGE_BLOCK.act(data, BuildingBlocks.STONE_BRIDGE);
 
         for (CommonStoneBuildingSet malumSet : CommonStoneBuildingSet.getMalumSets()) {
             malumSet.addBlockStates(this, data);

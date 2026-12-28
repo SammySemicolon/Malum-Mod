@@ -8,6 +8,7 @@ import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.entity.*;
 import com.sammy.malum.registry.common.sound.*;
+import com.sammy.malum.registry.common.util.dye.OrderedDyeLookup;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import net.neoforged.bus.api.IEventBus;
@@ -48,6 +49,8 @@ public class MalumMod {
         CommonConfig.HOLDER.register(modContainer);
 
         NeoForgeMod.enableMergedAttributeTooltips();
+
+        OrderedDyeLookup.bakeDyeOrder();
 
         FarmersDelightCompat.init();
         AttributeLibCompat.init();

@@ -5,6 +5,8 @@ import com.sammy.malum.common.block.blight.scarstone.LargeStrangeCrystalBlock;
 import com.sammy.malum.common.block.blight.scarstone.ScarstoneBlock;
 import com.sammy.malum.common.block.blight.scarstone.StrangeCrystalBlock;
 import com.sammy.malum.common.block.blight.scarstone.StrangeRootBlock;
+import com.sammy.malum.common.block.building.bridge.BridgeBlock;
+import com.sammy.malum.common.block.building.bridge.BridgeBlockItem;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.alchemical.AlchemicalFurnaceBlock;
 import com.sammy.malum.common.block.curiosities.artifice.furnace.crystallarium.*;
 import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlock;
@@ -428,6 +430,9 @@ public class MalumContent {
 
         }
 
+        public static final BlockBlockItemHolder<Block, BlockItem> STONE_BRIDGE = registerBlock("stone_bridge", () -> new BridgeBlock(MalumStoneBlockProperties.STONE()), BridgeBlockItem::new);
+        public static final BlockBlockItemHolder<Block, BlockItem> STONE_BOOKSHELF = registerBlock("stone_bookshelf", () -> new BookshelfBlock(MalumStoneBlockProperties.STONE()));
+
         public static final BlockBlockItemHolder<Block, BlockItem> SACRED_SPIRITED_GLASS = registerBlock("sacred_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));
         public static final BlockBlockItemHolder<Block, BlockItem> WICKED_SPIRITED_GLASS = registerBlock("wicked_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));
         public static final BlockBlockItemHolder<Block, BlockItem> ARCANE_SPIRITED_GLASS = registerBlock("arcane_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));
@@ -482,9 +487,6 @@ public class MalumContent {
         public static final RockBlockSet TWISTED_ROCK_SET = new RockBlockSet("twisted_rock", MalumStoneBlockProperties::TWISTED_ROCK, MalumStoneBlockProperties::TWISTED_ROCK_BRICKS, MalumStoneBlockProperties::CHISELED_TWISTED_ROCK);
 
         public static final WoolRegistrySet ALCHEMIZED_WOOL = new WoolRegistrySet("alchemized");
-
-        public static final BlockBlockItemHolder<Block, BlockItem> STONE_BOOKSHELF = registerBlock("stone_bookshelf", () -> new StoneBookshelfBlock(MalumStoneBlockProperties.STONE_BOOKSHELF()));
-
 
         public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_SAPLING = registerBlock("runewood_sapling", () -> new MalumSaplingBlock(MalumTreeGrowers.RUNEWOOD, MalumWoodBlockProperties.RUNEWOOD_SAPLING()));
         public static final BlockBlockItemHolder<Block, BlockItem> RUNEWOOD_LEAVES = registerBlock("runewood_leaves", () -> new MalumLeavesBlock(MalumWoodBlockProperties.RUNEWOOD_LEAVES()));

@@ -14,8 +14,8 @@ import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
 import team.lodestar.lodestone.systems.rendering.rendeertype.TextureMaterialToken;
 
-public class FancyBannerRenderer extends MalumBannerRenderer<AlchemizedBannerBlockEntity> {
-    public FancyBannerRenderer(BlockEntityRendererProvider.Context context) {
+public class AlchemizedBannerRenderer extends MalumBannerRenderer<AlchemizedBannerBlockEntity> {
+    public AlchemizedBannerRenderer(BlockEntityRendererProvider.Context context) {
         super(context);
     }
 

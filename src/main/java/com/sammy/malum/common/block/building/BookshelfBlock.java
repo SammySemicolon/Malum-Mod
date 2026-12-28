@@ -5,9 +5,9 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 
-public class StoneBookshelfBlock extends Block {
+public class BookshelfBlock extends Block {
 
-    public StoneBookshelfBlock(Properties properties) {
+    public BookshelfBlock(Properties properties) {
         super(properties);
     }
 

@@ -1,4 +1,4 @@
-package com.sammy.malum.common.block.building;
+package com.sammy.malum.common.block.building.bridge;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -18,35 +18,41 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import team.lodestar.lodestone.modules.toolkit.block.VoxelShapeRotator;
 
 public class BridgeBlock extends Block implements SimpleWaterloggedBlock {
-    public static final MapCodec<BridgeBlock> CODEC = simpleCodec(BridgeBlock::new);
 
-    public static final IntegerProperty DISTANCE = IntegerProperty.create("distance", 0, 12);
+    public static final VoxelShape[] SHAPES = new VoxelShape[]{
+            box(0, 0, 0, 16, 16, 16),
+            box(0, 2, 0, 16, 16, 16),
+            box(0, 4, 0, 16, 16, 16),
+            box(0, 6, 0, 16, 16, 16),
+            box(0, 8, 0, 16, 16, 16)
+    };
+
+    public static final int MAX_DISTANCE = 13;
+    public static final IntegerProperty DISTANCE = IntegerProperty.create("distance", 0, MAX_DISTANCE);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-
-    @Override
-    public MapCodec<BridgeBlock> codec() {
-        return CODEC;
-    }
+    public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
 
     public BridgeBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState()
-                .setValue(DISTANCE, 12)
+                .setValue(DISTANCE, 0)
                 .setValue(WATERLOGGED, false)
+                .setValue(AXIS, Direction.Axis.X)
         );
     }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(DISTANCE, WATERLOGGED);
+        builder.add(DISTANCE, WATERLOGGED, AXIS);
     }
 
     @Override
@@ -58,11 +64,19 @@ public class BridgeBlock extends Block implements SimpleWaterloggedBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         var pos = context.getClickedPos();
         var level = context.getLevel();
-        int dist = getDistance(level, pos);
         boolean hasWater = level.getFluidState(pos).getType() == Fluids.WATER;
-        return defaultBlockState()
+        var horizontalDirection = context.getHorizontalDirection().getAxis();
+        var state = defaultBlockState()
                 .setValue(WATERLOGGED, hasWater)
-                .setValue(DISTANCE, dist);
+                .setValue(AXIS, horizontalDirection);
+        int dist = getDistance(level, state, pos);
+        return state.setValue(DISTANCE, dist);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        int index = getShapeIndex(state);
+        return SHAPES[index];
     }
 
     @Override
@@ -88,22 +102,23 @@ public class BridgeBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        int distance = getDistance(level, pos);
-        var blockstate = state.setValue(DISTANCE, distance);
-        if (distance == 12) {
-            if (state.getValue(DISTANCE) == 12) {
-                FallingBlockEntity.fall(level, pos, blockstate);
+        int distance = getDistance(level, state, pos);
+        var newState = state.setValue(DISTANCE, distance);
+        if (distance == MAX_DISTANCE) {
+            var value = state.getValue(DISTANCE);
+            if (value == MAX_DISTANCE) {
+                FallingBlockEntity.fall(level, pos, newState);
             } else {
                 level.destroyBlock(pos, true);
             }
-        } else if (state != blockstate) {
-            level.setBlock(pos, blockstate, 3);
+        } else if (state != newState) {
+            level.setBlock(pos, newState, 3);
         }
     }
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return getDistance(level, pos) < 12;
+        return getDistance(level, state, pos) < MAX_DISTANCE;
     }
 
     @Override
@@ -111,21 +126,43 @@ public class BridgeBlock extends Block implements SimpleWaterloggedBlock {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    public static int getDistance(BlockGetter level, BlockPos pos) {
+    public static int getShapeIndex(BlockState state) {
+        int value = state.getValue(DISTANCE);
+        if (value == 0) {
+            return 0;
+        }
+        if (value <= 2) {
+            return 1;
+        }
+        if (value <= 5) {
+            return 2;
+        }
+        if (value <= 8) {
+            return 3;
+        }
+        return 4;
+    }
+
+    public static int getDistance(BlockGetter level, BlockState bridgeState, BlockPos pos) {
         var mutable = pos.mutable().move(Direction.DOWN);
         var belowState = level.getBlockState(mutable);
+        var axis = bridgeState.getValue(AXIS);
 
 
-        int dist = 12;
-        if (belowState.getBlock() instanceof BridgeBlock) {
+        int dist = MAX_DISTANCE;
+        if (matches(bridgeState, belowState)) {
             dist = belowState.getValue(DISTANCE);
         } else if (belowState.isFaceSturdy(level, mutable, Direction.UP)) {
             return 0;
         }
 
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
+        var directions = new Direction[] {
+                Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE),
+                Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE)
+        };
+        for (Direction direction : directions) {
             var otherState = level.getBlockState(mutable.setWithOffset(pos, direction));
-            if (otherState.getBlock() instanceof BridgeBlock) {
+            if (matches(bridgeState, otherState)) {
                 dist = Math.min(dist, otherState.getValue(DISTANCE) + 1);
                 if (dist == 1) {
                     break;
@@ -134,5 +171,12 @@ public class BridgeBlock extends Block implements SimpleWaterloggedBlock {
         }
 
         return dist;
+    }
+
+    public static boolean matches(BlockState bridgeState, BlockState otherState) {
+        if (otherState.getBlock() instanceof BridgeBlock) {
+            return otherState.getValue(AXIS).equals(bridgeState.getValue(AXIS));
+        }
+        return false;
     }
 }

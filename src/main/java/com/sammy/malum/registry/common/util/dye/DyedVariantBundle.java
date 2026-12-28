@@ -1,25 +1,22 @@
-package com.sammy.malum.registry.common.util;
+package com.sammy.malum.registry.common.util.dye;
 
 import com.google.common.collect.ImmutableMap;
-import com.sammy.malum.common.block.curiosities.poppetry.PoppetPillowBlock;
-import com.sammy.malum.registry.common.block.properties.MalumBlockProperties;
-import net.minecraft.world.item.BlockItem;
+import com.sammy.malum.common.creativetab.entry.dye.GroupedEntry;
+import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
+import com.sammy.malum.registry.common.util.MalumRegistrySet;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import team.lodestar.lodestone.modules.toolkit.block.BlockBlockItemHolder;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CreativeTabCategoryBuilder;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.function.*;
 
-import static com.sammy.malum.registry.common.MalumContent.Materials;
 import static com.sammy.malum.registry.common.MalumContent.registerBlock;
 
-public class DyedVariantBundle<T> extends MalumRegistrySet {
+public final class DyedVariantBundle<T extends ItemLike> extends MalumRegistrySet {
 
-    protected static final List<DyeColor> ORDERED = List.of(
+    private static final List<DyeColor> ORDERED = List.of(
             DyeColor.WHITE,
             DyeColor.LIGHT_GRAY,
             DyeColor.GRAY,
@@ -37,7 +34,7 @@ public class DyedVariantBundle<T> extends MalumRegistrySet {
             DyeColor.MAGENTA,
             DyeColor.PINK
     );
-    protected final ImmutableMap<DyeColor, T> variants;
+    private final ImmutableMap<DyeColor, T> variants;
 
     public DyedVariantBundle(String id, BiFunction<String, DyeColor, T> registry) {
         super(id.replace("%c_", ""));
@@ -50,10 +47,8 @@ public class DyedVariantBundle<T> extends MalumRegistrySet {
         variants = builder.build();
     }
 
-    public void addToCreativeTab(Consumer<T> acceptor) {
-        for (DyeColor color : ORDERED) {
-            acceptor.accept(variants.get(color));
-        }
+    public void addToCreativeTab(GroupSelectionTracker<DyeColor> tracker, CreativeTabCategoryBuilder builder) {
+        builder.addEntry(GroupedEntry.groupVariant(tracker, this::getDefaultInstance));
     }
 
     public ImmutableMap<DyeColor, T> getVariants() {
@@ -62,6 +57,10 @@ public class DyedVariantBundle<T> extends MalumRegistrySet {
 
     public T getVariant(DyeColor color) {
         return variants.get(color);
+    }
+
+    public ItemStack getDefaultInstance(DyeColor color) {
+        return getVariant(color).asItem().getDefaultInstance();
     }
 
     public void forEachVariant(BiConsumer<DyeColor, T> consumer) {

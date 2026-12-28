@@ -1,0 +1,200 @@
+{
+  "variants": {
+    "axis=x,distance=0,waterlogged=false": {
+      "model": "malum:block/stone_bridge",
+      "y": 90
+    },
+    "axis=x,distance=0,waterlogged=true": {
+      "model": "malum:block/stone_bridge",
+      "y": 90
+    },
+    "axis=x,distance=1,waterlogged=false": {
+      "model": "malum:block/stone_bridge_0",
+      "y": 90
+    },
+    "axis=x,distance=1,waterlogged=true": {
+      "model": "malum:block/stone_bridge_0",
+      "y": 90
+    },
+    "axis=x,distance=10,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=10,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=11,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=11,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=12,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=12,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=13,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=13,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=2,waterlogged=false": {
+      "model": "malum:block/stone_bridge_0",
+      "y": 90
+    },
+    "axis=x,distance=2,waterlogged=true": {
+      "model": "malum:block/stone_bridge_0",
+      "y": 90
+    },
+    "axis=x,distance=3,waterlogged=false": {
+      "model": "malum:block/stone_bridge_1",
+      "y": 90
+    },
+    "axis=x,distance=3,waterlogged=true": {
+      "model": "malum:block/stone_bridge_1",
+      "y": 90
+    },
+    "axis=x,distance=4,waterlogged=false": {
+      "model": "malum:block/stone_bridge_1",
+      "y": 90
+    },
+    "axis=x,distance=4,waterlogged=true": {
+      "model": "malum:block/stone_bridge_1",
+      "y": 90
+    },
+    "axis=x,distance=5,waterlogged=false": {
+      "model": "malum:block/stone_bridge_1",
+      "y": 90
+    },
+    "axis=x,distance=5,waterlogged=true": {
+      "model": "malum:block/stone_bridge_1",
+      "y": 90
+    },
+    "axis=x,distance=6,waterlogged=false": {
+      "model": "malum:block/stone_bridge_2",
+      "y": 90
+    },
+    "axis=x,distance=6,waterlogged=true": {
+      "model": "malum:block/stone_bridge_2",
+      "y": 90
+    },
+    "axis=x,distance=7,waterlogged=false": {
+      "model": "malum:block/stone_bridge_2",
+      "y": 90
+    },
+    "axis=x,distance=7,waterlogged=true": {
+      "model": "malum:block/stone_bridge_2",
+      "y": 90
+    },
+    "axis=x,distance=8,waterlogged=false": {
+      "model": "malum:block/stone_bridge_2",
+      "y": 90
+    },
+    "axis=x,distance=8,waterlogged=true": {
+      "model": "malum:block/stone_bridge_2",
+      "y": 90
+    },
+    "axis=x,distance=9,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=x,distance=9,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3",
+      "y": 90
+    },
+    "axis=z,distance=0,waterlogged=false": {
+      "model": "malum:block/stone_bridge"
+    },
+    "axis=z,distance=0,waterlogged=true": {
+      "model": "malum:block/stone_bridge"
+    },
+    "axis=z,distance=1,waterlogged=false": {
+      "model": "malum:block/stone_bridge_0"
+    },
+    "axis=z,distance=1,waterlogged=true": {
+      "model": "malum:block/stone_bridge_0"
+    },
+    "axis=z,distance=10,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=10,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=11,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=11,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=12,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=12,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=13,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=13,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=2,waterlogged=false": {
+      "model": "malum:block/stone_bridge_0"
+    },
+    "axis=z,distance=2,waterlogged=true": {
+      "model": "malum:block/stone_bridge_0"
+    },
+    "axis=z,distance=3,waterlogged=false": {
+      "model": "malum:block/stone_bridge_1"
+    },
+    "axis=z,distance=3,waterlogged=true": {
+      "model": "malum:block/stone_bridge_1"
+    },
+    "axis=z,distance=4,waterlogged=false": {
+      "model": "malum:block/stone_bridge_1"
+    },
+    "axis=z,distance=4,waterlogged=true": {
+      "model": "malum:block/stone_bridge_1"
+    },
+    "axis=z,distance=5,waterlogged=false": {
+      "model": "malum:block/stone_bridge_1"
+    },
+    "axis=z,distance=5,waterlogged=true": {
+      "model": "malum:block/stone_bridge_1"
+    },
+    "axis=z,distance=6,waterlogged=false": {
+      "model": "malum:block/stone_bridge_2"
+    },
+    "axis=z,distance=6,waterlogged=true": {
+      "model": "malum:block/stone_bridge_2"
+    },
+    "axis=z,distance=7,waterlogged=false": {
+      "model": "malum:block/stone_bridge_2"
+    },
+    "axis=z,distance=7,waterlogged=true": {
+      "model": "malum:block/stone_bridge_2"
+    },
+    "axis=z,distance=8,waterlogged=false": {
+      "model": "malum:block/stone_bridge_2"
+    },
+    "axis=z,distance=8,waterlogged=true": {
+      "model": "malum:block/stone_bridge_2"
+    },
+    "axis=z,distance=9,waterlogged=false": {
+      "model": "malum:block/stone_bridge_3"
+    },
+    "axis=z,distance=9,waterlogged=true": {
+      "model": "malum:block/stone_bridge_3"
+    }
+  }
+}

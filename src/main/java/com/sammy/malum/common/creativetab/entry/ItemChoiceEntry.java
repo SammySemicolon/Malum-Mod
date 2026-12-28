@@ -1,15 +1,12 @@
-package com.sammy.malum.common.creativetab.button;
+package com.sammy.malum.common.creativetab.entry;
 
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CategorizedCreativeTab;
-import team.lodestar.lodestone.modules.toolkit.creative_tab.entries.CreativeTabCategoryEntry;
+import team.lodestar.lodestone.modules.toolkit.creative_tab.entries.CategorizedTabEntry;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.slot.SlotLocation;
-import team.lodestar.lodestone.modules.toolkit.creative_tab.slot.SlotStorage;
+import team.lodestar.lodestone.modules.toolkit.creative_tab.slot.SlotIdentity;
 
-import java.util.function.Supplier;
-
-public class ItemChoiceEntry extends CreativeTabCategoryEntry {
+public class ItemChoiceEntry extends CategorizedTabEntry {
 
     protected final ItemLike left;
     protected final ItemLike right;
@@ -25,7 +22,7 @@ public class ItemChoiceEntry extends CreativeTabCategoryEntry {
     }
 
     @Override
-    public SlotStorage bake(CategorizedCreativeTab tab, SlotLocation location) {
+    public SlotIdentity bake(CategorizedCreativeTab tab, SlotLocation location) {
         return new ItemChoiceSlotStorage(location, left.asItem().getDefaultInstance(), right.asItem().getDefaultInstance());
     }
 

@@ -1,0 +1,8 @@
+{
+  "parent": "malum:block/bridge/bridge_0",
+  "textures": {
+    "bottom": "malum:block/building/stone/stone_bridge_bottom",
+    "side": "malum:block/building/stone/stone_bridge_0",
+    "top": "malum:block/building/stone/stone_bridge_top"
+  }
+}

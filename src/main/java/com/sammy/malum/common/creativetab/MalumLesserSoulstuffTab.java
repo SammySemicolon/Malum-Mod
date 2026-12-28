@@ -1,8 +1,13 @@
 package com.sammy.malum.common.creativetab;
 
 import com.sammy.malum.common.block.building.banner.soulwoven.SoulwovenBannerBlockItem;
+import com.sammy.malum.common.creativetab.core.AbstractMalumCreativeTab;
+import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
+import com.sammy.malum.common.creativetab.entry.group.GroupSelectorEntry;
+import com.sammy.malum.registry.common.util.CofferRegistrySet;
 import com.sammy.malum.registry.common.util.building.CommonStoneBuildingSet;
 import com.sammy.malum.registry.common.util.building.WoolRegistrySet;
+import net.minecraft.world.item.DyeColor;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CategorizedBuilder;
 
 import static com.sammy.malum.registry.common.MalumContent.*;
@@ -14,6 +19,13 @@ public class MalumLesserSoulstuffTab extends AbstractMalumCreativeTab {
         }
 
         public void buildCategories() {
+                var dyeHandler = GroupSelectionTracker.dyeHandler();
+
+                createCategory("souled_silk")
+                        .addEntries(GroupSelectorEntry.createSelector(dyeHandler))
+                        .addItems(b -> WoolRegistrySet.addWools(dyeHandler, b))
+                        .bake();
+
                 createCategory("soulstuff")
                         .addItems(
                                 BuildingBlocks.SACRED_SPIRITED_GLASS,
@@ -37,14 +49,12 @@ public class MalumLesserSoulstuffTab extends AbstractMalumCreativeTab {
                                 BuildingBlocks.INFERNAL_VARNISHED_TERRACOTTA,
                                 BuildingBlocks.NULL_VARNISHED_TERRACOTTA
                         ).nextLine()
+                        .addItems(SoulwovenBannerBlockItem::addBannerPatterns)
                         .bake();
                 createCategory("common_rock")
                         .addItems(CommonStoneBuildingSet::addCommonRock)
                         .bake();
-                createCategory("textile_works")
-                        .addItems(WoolRegistrySet::addWools)
-                        .addItems(SoulwovenBannerBlockItem::addBannerPatterns)
-                        .bake();
+
                 createCategory("ether")
                         .addItems(
                                 BuildingBlocks.ETHER,

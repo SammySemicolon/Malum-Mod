@@ -4,7 +4,7 @@ import com.sammy.malum.*;
 import com.sammy.malum.client.renderer.block.*;
 import com.sammy.malum.client.renderer.block.artifice.SpiritCatalyzerRenderer;
 import com.sammy.malum.client.renderer.block.artifice.SpiritCrucibleRenderer;
-import com.sammy.malum.client.renderer.block.banner.FancyBannerRenderer;
+import com.sammy.malum.client.renderer.block.banner.AlchemizedBannerRenderer;
 import com.sammy.malum.client.renderer.block.banner.SoulwovenBannerRenderer;
 import com.sammy.malum.client.renderer.block.enscription.MyriadGatewayRenderer;
 import com.sammy.malum.client.renderer.block.enscription.VoidConduitRenderer;
@@ -208,7 +208,7 @@ public class MalumBlockEntities {
 
             event.registerBlockEntityRenderer(WIND_TUNNEL.get(), WindTunnelRenderer::new);
 
-            event.registerBlockEntityRenderer(FANCY_BANNER.get(), FancyBannerRenderer::new);
+            event.registerBlockEntityRenderer(FANCY_BANNER.get(), AlchemizedBannerRenderer::new);
             event.registerBlockEntityRenderer(SOULWOVEN_BANNER.get(), SoulwovenBannerRenderer::new);
 
             event.registerBlockEntityRenderer(MYRIAD_GATEWAY.get(), MyriadGatewayRenderer::new);
