@@ -10,17 +10,17 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.core.*;
 import net.minecraft.util.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 import team.lodestar.lodestone.systems.rendering.rendeertype.*;
 import team.lodestar.lodestone.systems.rendering.trail.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 public class BlockRiteEffectWaveActivatorRenderer extends AbstractEffectActivatorEntityRenderer<BlockRiteEffectWaveActivator> {
 
-    public static final RenderTypeToken FRONT = RenderTypeToken.createToken(MalumMod.malumPath("textures/vfx/rite_wave.png"));
-    public static final RenderTypeToken SIDE = RenderTypeToken.createToken(MalumMod.malumPath("textures/vfx/rite_wave_side.png"));
+    public static final TextureMaterialToken FRONT = TextureMaterialToken.createToken(MalumMod.malumPath("textures/vfx/rite_wave.png"));
+    public static final TextureMaterialToken SIDE = TextureMaterialToken.createToken(MalumMod.malumPath("textures/vfx/rite_wave_side.png"));
 
     public BlockRiteEffectWaveActivatorRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -54,8 +54,8 @@ public class BlockRiteEffectWaveActivatorRenderer extends AbstractEffectActivato
     @Override
     public void render(BlockRiteEffectWaveActivator entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
         var spirit = entity.getSpiritType();
-        var front = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(FRONT).addUniformData(UniformData.LUMITRANSPARENT);
-        var side = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(SIDE).addUniformData(UniformData.LUMITRANSPARENT);
+        var front = LodestoneMaterials.ADDITIVE_TEXTURE.apply(FRONT.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA));
+        var side = LodestoneMaterials.ADDITIVE_TEXTURE.apply(SIDE.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA));
         var builder = SpiritBasedWorldVFXBuilder.create(spirit);
         var primaryColor = spirit.getPrimaryColor();
 

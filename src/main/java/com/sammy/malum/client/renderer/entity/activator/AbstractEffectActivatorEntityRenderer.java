@@ -9,8 +9,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.entity.*;
-import team.lodestar.lodestone.registry.client.*;
-import team.lodestar.lodestone.systems.rendering.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.trail.*;
 
@@ -25,7 +24,7 @@ public abstract class AbstractEffectActivatorEntityRenderer<T extends Entity> ex
 
     @Override
     public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
-        var renderType = LodestoneRenderTypes.ADDITIVE_ROUNDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+        var renderType = LodestoneMaterials.ADDITIVE_ROUNDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
         var builder = VFXBuilders.createWorld().setRenderType(renderType);
         var primaryColor = getSpiritType(entity).getPrimaryColor();
         var secondaryColor = getSpiritType(entity).getSecondaryColor();

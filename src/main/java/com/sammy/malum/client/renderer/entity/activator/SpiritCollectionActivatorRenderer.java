@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.trail.*;
 
 import java.awt.*;
@@ -31,8 +31,8 @@ public class SpiritCollectionActivatorRenderer extends EntityRenderer<SpiritColl
     public void render(SpiritCollectionActivator entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
         var spiritType = UMBRAL_SPIRIT;
         var secondarySpiritType = ELDRITCH_SPIRIT;
-        var additive = LodestoneRenderTypes.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
-        var transparent = LodestoneRenderTypes.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+        var additive = LodestoneMaterials.ADDITIVE_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+        var transparent = LodestoneMaterials.TRANSPARENT_TWO_SIDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
         var trailBuilder = SpiritBasedWorldVFXBuilder.create(spiritType).setRenderType(additive);
         float yOffset = entity.getYOffset(partialTicks);
 

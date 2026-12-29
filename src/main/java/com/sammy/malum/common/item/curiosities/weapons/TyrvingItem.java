@@ -28,8 +28,8 @@ import team.lodestar.wayward_attributes.WaywardTags;
 
 public class TyrvingItem extends LodestoneSwordItem implements IMalumEventResponderBody, ISpiritAffiliatedItem {
 
-    public TyrvingItem(Tier tier, float attackDamage, float attackSpeed, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, properties);
+    public TyrvingItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed) {
+        super(tier, properties, attackDamage, attackSpeed);
     }
 
     @Override

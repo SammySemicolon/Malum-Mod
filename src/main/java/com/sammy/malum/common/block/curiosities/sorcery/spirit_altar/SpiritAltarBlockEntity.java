@@ -150,7 +150,7 @@ public class SpiritAltarBlockEntity extends LodestoneBlockEntity implements IInv
         if (inventoryHandler.interact(serverLevel, player, hand)) {
             return ItemInteractionResult.SUCCESS;
         }
-        return super.onUse(player, hand);
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override

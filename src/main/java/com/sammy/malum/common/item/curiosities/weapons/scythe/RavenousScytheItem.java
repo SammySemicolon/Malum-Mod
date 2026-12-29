@@ -19,8 +19,8 @@ import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 
 public class RavenousScytheItem extends MagicScytheItem implements ISpiritAffiliatedItem {
 
-    public RavenousScytheItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, magicDamage, 0.5f, 3f, properties);
+    public RavenousScytheItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage, float sweepDamage, float sweepRadius) {
+        super(tier, properties, attackDamage, attackSpeed, magicDamage, sweepDamage, sweepRadius);
     }
 
     @Override

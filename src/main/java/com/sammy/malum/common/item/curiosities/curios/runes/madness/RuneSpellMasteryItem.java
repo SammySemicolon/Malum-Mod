@@ -18,7 +18,7 @@ public class RuneSpellMasteryItem extends MadnessRuneCurioItem {
     @Override
     public void addAttributeModifiers(Multimap<Holder<Attribute>, AttributeModifier> map, SlotContext slotContext, ItemStack stack) {
         var id = MalumMod.malumPath("spell_mastery_rune");
-        addAttributeModifier(map, MalumAttributes.CHARGE_DURATION,
+        addAttributeModifier(map, MalumAttributeTypes.CHARGE_DURATION,
                 new AttributeModifier(id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 
     }

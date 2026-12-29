@@ -1,6 +1,7 @@
 package com.sammy.malum.common.creativetab;
 
-import com.sammy.malum.common.creativetab.button.ItemChoiceEntry;
+import com.sammy.malum.common.creativetab.entry.ItemChoiceEntry;
+import com.sammy.malum.common.creativetab.core.AbstractMalumCreativeTab;
 import com.sammy.malum.registry.common.*;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CategorizedBuilder;
 
@@ -75,6 +76,7 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
                         ).nextLine()
                         .addItems(
                                 Gear.SOULED_IRON_SCYTHE,
+                                Gear.SOULED_IRON_WAND,
                                 Gear.SOULED_IRON_SWORD,
                                 Gear.SOULED_IRON_KNIFE,
 

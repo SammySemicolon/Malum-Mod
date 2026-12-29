@@ -17,7 +17,7 @@ public class CurioMysticNecklace extends MalumCurioItem implements IMalumEventRe
 
     @Override
     public void addAttributeModifiers(Multimap<Holder<Attribute>, AttributeModifier> map, SlotContext slotContext, ItemStack stack) {
-        addAttributeModifier(map, MalumAttributes.ARCANE_RESONANCE,
+        addAttributeModifier(map, MalumAttributeTypes.ARCANE_RESONANCE,
                 new AttributeModifier(MalumMod.malumPath("mirror_necklace"), 1f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
     }
 }

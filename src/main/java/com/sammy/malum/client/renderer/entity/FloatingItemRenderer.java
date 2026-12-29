@@ -13,8 +13,7 @@ import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import net.minecraft.world.item.*;
-import team.lodestar.lodestone.registry.client.*;
-import team.lodestar.lodestone.systems.rendering.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
 
@@ -33,8 +32,8 @@ public class FloatingItemRenderer extends EntityRenderer<FloatingItemEntity> {
     @Override
     public void render(FloatingItemEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
         var spiritType = entity.getSpiritType();
-        var trail = LodestoneRenderTypes.ADDITIVE_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
-        var longTrail = LodestoneRenderTypes.ADDITIVE_ROUNDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+        var trail = LodestoneMaterials.ADDITIVE_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
+        var longTrail = LodestoneMaterials.ADDITIVE_ROUNDED_TEXTURE_TRIANGLE.apply(MalumRenderTypeTokens.CONCENTRATED_TRAIL);
         var builder = SpiritBasedWorldVFXBuilder.create(spiritType);
         float effectScalar = entity.getVisualEffectScalar();
 
@@ -88,8 +87,8 @@ public class FloatingItemRenderer extends EntityRenderer<FloatingItemEntity> {
     public static void renderSpiritGlimmer(PoseStack poseStack, WorldVFXBuilder builder, Color primaryColor, Color secondaryColor, float scaleScalar, float alphaScalar, float partialTicks) {
         var minecraft = Minecraft.getInstance();
         var level = minecraft.level;
-        var star = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(MalumRenderTypeTokens.STAR);
-        var twinkle = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(MalumRenderTypeTokens.TWINKLE);
+        var star = LodestoneMaterials.ADDITIVE_TEXTURE.apply(MalumRenderTypeTokens.STAR);
+        var twinkle = LodestoneMaterials.ADDITIVE_TEXTURE.apply(MalumRenderTypeTokens.TWINKLE);
 
         float gameTime = level.getGameTime() + partialTicks;
         double sine = Math.abs(((Math.sin((gameTime / 80f) % 360)) * 0.075f));

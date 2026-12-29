@@ -2,11 +2,14 @@ package com.sammy.malum.registry.common.util;
 
 import com.sammy.malum.common.block.storage.coffer.CofferBlock;
 import com.sammy.malum.common.block.storage.coffer.DyedCofferBlock;
+import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
 import com.sammy.malum.datagen.block.MalumBlockStateDatagen;
 import com.sammy.malum.datagen.block.MalumBlockStateSmithTypes;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.block.properties.MalumBlockProperties;
+import com.sammy.malum.registry.common.util.dye.DyedVariantBundle;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import team.lodestar.lodestone.modules.datagen.DatagenSystemCommons;
 import team.lodestar.lodestone.modules.datagen.smith.blockstate.BlockStateSystemData;
@@ -39,10 +42,10 @@ public class CofferRegistrySet extends MalumRegistrySet {
         return dyedCoffers;
     }
 
-    public void addToCreativeTab(CreativeTabCategoryBuilder builder) {
+    public void addToCreativeTab(GroupSelectionTracker<DyeColor> tracker, CreativeTabCategoryBuilder builder) {
         builder.nextLine();
         builder.addItem(coffer);
-        dyedCoffers.addToCreativeTab(builder::addItems);
+        dyedCoffers.addToCreativeTab(tracker, builder);
     }
 
     public void addBlockStates(MalumBlockStateDatagen datagen, BlockStateSystemData<MalumBlockStateDatagen> data) {

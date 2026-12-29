@@ -18,7 +18,6 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import org.jetbrains.annotations.*;
 import team.lodestar.lodestone.helpers.*;
-import team.lodestar.lodestone.registry.common.tag.*;
 import team.lodestar.wayward_attributes.WaywardTags;
 
 import java.util.function.*;
@@ -31,8 +30,8 @@ public class ArcanaphageGeas extends GeasEffect {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers) {
-        addAttributeModifier(modifiers, MalumAttributes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
-        addAttributeModifier(modifiers, MalumAttributes.SOUL_WARD_INTEGRITY, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SOUL_WARD_INTEGRITY, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         return modifiers;
     }
 

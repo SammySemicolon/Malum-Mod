@@ -10,8 +10,8 @@ import team.lodestar.lodestone.modules.toolkit.item.tools.LodestoneSwordItem;
 
 public class ShapedSlabSwordItem extends LodestoneSwordItem {
 
-    public ShapedSlabSwordItem(Tier tier, float attackDamage, float attackSpeed, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, properties);
+    public ShapedSlabSwordItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed) {
+        super(tier, properties, attackDamage, attackSpeed);
     }
 
     @Override

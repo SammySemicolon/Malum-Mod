@@ -11,15 +11,13 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.level.*;
 import team.lodestar.lodestone.modules.toolkit.item.*;
+import team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes;
 import team.lodestar.wayward_attributes.util.MagicAxeItem;
 
 public class SpellweavingAxeItem extends MagicAxeItem implements ISpiritAffiliatedItem, ISpellweavingTool {
 
-    public SpellweavingAxeItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, magicDamage, properties.mergeAttributes(
-                ItemAttributeModifiers.builder()
-                        .add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(SpellweavingPickaxeItem.BASE_INTERACTION_RANGE, 1.5f, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .build()));
+    public SpellweavingAxeItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage) {
+        super(tier, properties.attributes(b -> b.setValue(WaywardBaseItemAttributes.BLOCK_RANGE, 1.5f)), attackDamage, attackSpeed, magicDamage);
     }
 
     @Override

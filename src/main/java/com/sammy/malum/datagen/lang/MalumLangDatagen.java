@@ -36,7 +36,7 @@ import team.lodestar.lodestone.helpers.DataHelper;
 import java.util.*;
 import java.util.function.Supplier;
 
-import static com.sammy.malum.registry.common.MalumAttributes.ATTRIBUTES;
+import static com.sammy.malum.registry.common.MalumAttributeTypes.ATTRIBUTES;
 import static com.sammy.malum.registry.common.MalumMobEffects.MOB_EFFECTS;
 import static com.sammy.malum.registry.common.sound.MalumSoundEvents.SOUND_EVENTS;
 import static com.sammy.malum.registry.common.magic.MalumGeasEffectTypes.GEAS_TYPES;
@@ -346,25 +346,25 @@ public class MalumLangDatagen extends LanguageProvider {
         addEnchantmentNameAndDescription(EnchantmentKeys.REPLENISHING, "Restores Spell Charges when dealing melee damage with the staff.");
         addEnchantmentNameAndDescription(EnchantmentKeys.CAPACITOR, "Adds additional Spell Charges for use with the staff");
 
-        addAttributeLibAttributeDescription(MalumAttributes.SCYTHE_PROFICIENCY, "Damage multiplier for Scythes");
-        addAttributeLibAttributeDescription(MalumAttributes.SPIRIT_SPOILS, "Flat increase to spirits looted from slain foes");
-        addAttributeLibAttributeDescription(MalumAttributes.ARCANE_RESONANCE, "Bonus potency for spirit-collection effects");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.SCYTHE_PROFICIENCY, "Damage multiplier for Scythes");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.SPIRIT_SPOILS, "Flat increase to spirits looted from slain foes");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.ARCANE_RESONANCE, "Bonus potency for spirit-collection effects");
 
         //addAttributeLibAttributeDescription(MalumAttributes.HEALING_MULTIPLIER, "An increase in healing received");
 
-        addAttributeLibAttributeDescription(MalumAttributes.SOUL_WARD_INTEGRITY, "A percentile increase in durability for Soul Ward");
-        addAttributeLibAttributeDescription(MalumAttributes.SOUL_WARD_RECOVERY_RATE, "A percentile increase in recovery rate for Soul Ward");
-        addAttributeLibAttributeDescription(MalumAttributes.SOUL_WARD_RECOVERY_GAIN, "A percentile increase the amount of Soul Ward recovered");
-        addAttributeLibAttributeDescription(MalumAttributes.SOUL_WARD_CAPACITY, "The capacity for Soul Ward");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.SOUL_WARD_INTEGRITY, "A percentile increase in durability for Soul Ward");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.SOUL_WARD_RECOVERY_RATE, "A percentile increase in recovery rate for Soul Ward");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.SOUL_WARD_RECOVERY_GAIN, "A percentile increase the amount of Soul Ward recovered");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.SOUL_WARD_CAPACITY, "The capacity for Soul Ward");
 
-        addAttributeLibAttributeDescription(MalumAttributes.CHARGE_DURATION, "The duration for charging a staff");
-        addAttributeLibAttributeDescription(MalumAttributes.CHARGE_CAPACITY, "The capacity for Spell Charges");
-        addAttributeLibAttributeDescription(MalumAttributes.CHARGE_RECOVERY_RATE, "A percentile increase in recovery rate for Spell Charges");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.CHARGE_DURATION, "The duration for charging a staff");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.CHARGE_CAPACITY, "The capacity for Spell Charges");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.CHARGE_RECOVERY_RATE, "A percentile increase in recovery rate for Spell Charges");
 
-        addAttributeLibAttributeDescription(MalumAttributes.GEAS_LIMIT, "The limit for active Geas Bindings that can be sworn at once");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.GEAS_LIMIT, "The limit for active Geas Bindings that can be sworn at once");
 
-        addAttributeLibAttributeDescription(MalumAttributes.MALIGNANT_CONVERSION, "A percentile conversion rate in which certain magical attributes are converted into Malignant Aegis");
-        addAttributeLibAttributeDescription(MalumAttributes.MALIGNANT_AEGIS_CAPACITY, "A powerful multipurpose damage resistance attribute gained through Malignant Aegis");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.MALIGNANT_CONVERSION, "A percentile conversion rate in which certain magical attributes are converted into Malignant Aegis");
+        addAttributeLibAttributeDescription(MalumAttributeTypes.MALIGNANT_AEGIS_CAPACITY, "A powerful multipurpose damage resistance attribute gained through Malignant Aegis");
 
     }
 

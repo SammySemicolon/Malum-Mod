@@ -15,7 +15,7 @@ public class DesperateNeedEffect extends MobEffect {
     public DesperateNeedEffect() {
         super(MobEffectCategory.BENEFICIAL, ColorHelper.getColor(88, 86, 60));
         final ResourceLocation id = MalumMod.malumPath("desperate_need");
-        addAttributeModifier(MalumAttributes.SCYTHE_PROFICIENCY, id, 0.1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SCYTHE_PROFICIENCY, id, 0.1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     @Override

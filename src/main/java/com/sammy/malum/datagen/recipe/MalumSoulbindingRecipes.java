@@ -182,15 +182,6 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
                 .addSpirit(AQUEOUS_SPIRIT, 16)
                 .addSpirit(ELDRITCH_SPIRIT, 16)
                 .save(recipeOutput);
-        new SoulBindingRecipeBuilder(ROTTING_ESSENCE, 16, MalumGeasEffectTypes.PACT_OF_THE_PROFANE_GLUTTON)
-                .addExtraItem(IMITATION_HEART, 8)
-                .addExtraItem(ROTTEN_FLESH, 8)
-                .addExtraItem(SPIDER_EYE, 8)
-                .addSpirit(EARTHEN_SPIRIT, 32)
-                .addSpirit(WICKED_SPIRIT, 32)
-                .addSpirit(AQUEOUS_SPIRIT, 16)
-                .addSpirit(ELDRITCH_SPIRIT, 16)
-                .save(recipeOutput);
 
         new SoulBindingRecipeBuilder(GUNPOWDER, 12, MalumGeasEffectTypes.PACT_OF_COMBUSTION)
                 .addExtraItem(BLAZE_POWDER, 8)
@@ -204,15 +195,6 @@ public class MalumSoulbindingRecipes implements IConditionBuilder {
                 .addSpirit(INFERNAL_SPIRIT, 16)
                 .addSpirit(EARTHEN_SPIRIT, 16)
                 .addSpirit(SACRED_SPIRIT, 16)
-                .save(recipeOutput);
-        new SoulBindingRecipeBuilder(BLAZE_POWDER, 16, MalumGeasEffectTypes.PACT_OF_THE_BLASTWEAVER)
-                .addExtraItem(TNT, 8)
-                .addExtraItem(FIRE_CHARGE, 8)
-                .addExtraItem(GUNPOWDER, 8)
-                .addSpirit(ARCANE_SPIRIT, 32)
-                .addSpirit(INFERNAL_SPIRIT, 32)
-                .addSpirit(AERIAL_SPIRIT, 16)
-                .addSpirit(AQUEOUS_SPIRIT, 16)
                 .save(recipeOutput);
         new SoulBindingRecipeBuilder(BLAZE_POWDER, 16, MalumGeasEffectTypes.PACT_OF_WYRD_RECONSTRUCTION)
                 .addExtraItem(IMITATION_FLESH, 8)

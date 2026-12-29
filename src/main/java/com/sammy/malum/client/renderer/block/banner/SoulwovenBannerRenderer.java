@@ -10,10 +10,10 @@ import net.minecraft.core.*;
 import net.minecraft.util.*;
 import net.minecraft.world.phys.*;
 import org.joml.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.*;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 import java.awt.*;
 import java.lang.Math;
@@ -52,18 +52,19 @@ public class SoulwovenBannerRenderer implements BlockEntityRenderer<SoulwovenBan
         float yStart = -2;
         float yEnd = 0;
         var patternData = blockEntityIn.patternData;
-        var token = RenderTypeToken.createToken(patternData.texturePath());
-        var banner = LodestoneRenderTypes.CUTOUT_TEXTURE.apply(token).addModifier(b -> b.setCullState(RenderStateShard.NO_CULL));
+        var token = TextureMaterialToken.createToken(patternData.texturePath());
+        var banner = LodestoneMaterials.CUTOUT_TEXTURE.apply(token.withStateData(RenderStateShard.NO_CULL));
         var vertices = new Vector3f[]{new Vector3f(xEnd, yStart, 0), new Vector3f(xStart, yStart, 0), new Vector3f(xStart, yEnd, 0), new Vector3f(xEnd, yEnd, 0)};
         var builder = VFXBuilders.createWorld()
                 .setRenderType(banner)
                 .setLightLevel(pos);
         builder.renderQuad(poseStack, vertices, 1f);
         if (spirit != null) {
-            var glow = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(token).addModifier(b -> b.setCullState(RenderStateShard.NO_CULL));
-            if (!blockEntityIn.intense) {
-                glow.addUniformData(UniformData.LUMITRANSPARENT);
+            var glowToken = token.withStateData(RenderStateShard.NO_CULL);
+            if (blockEntityIn.intense) {
+                glowToken.withUniformData(UniformData.LUMINESCENCE_AS_ALPHA);
             }
+            var glow = LodestoneMaterials.ADDITIVE_TEXTURE.apply(glowToken);
             for (int i = 1; i < 4; i++) {
                 Color color = spirit.getPrimaryColor();
                 float alpha = 0.9f;

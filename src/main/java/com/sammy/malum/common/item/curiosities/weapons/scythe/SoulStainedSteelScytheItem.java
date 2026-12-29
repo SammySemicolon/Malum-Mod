@@ -10,8 +10,9 @@ import team.lodestar.lodestone.modules.toolkit.item.LodestoneItemProperties;
 import static com.sammy.malum.registry.common.item.MalumItemTiers.SOUL_STAINED_STEEL;
 
 public class SoulStainedSteelScytheItem extends MagicScytheItem implements ISpiritAffiliatedItem {
-    public SoulStainedSteelScytheItem(float attackDamage, float attackSpeed, float magicDamage, float sweepingDamage, float sweepingRadius, LodestoneItemProperties properties) {
-        super(SOUL_STAINED_STEEL, attackDamage, attackSpeed, magicDamage, sweepingDamage, sweepingRadius, properties);
+
+    public SoulStainedSteelScytheItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage, float sweepDamage, float sweepRadius) {
+        super(tier, properties, attackDamage, attackSpeed, magicDamage, sweepDamage, sweepRadius);
     }
 
     @Override

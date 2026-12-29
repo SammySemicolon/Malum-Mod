@@ -3,6 +3,7 @@ package com.sammy.malum.datagen.block;
 import com.sammy.malum.*;
 import com.sammy.malum.common.block.blight.*;
 import com.sammy.malum.common.block.blight.scarstone.*;
+import com.sammy.malum.common.block.building.bridge.BridgeBlock;
 import com.sammy.malum.common.block.building.banner.MalumBannerBlock;
 import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlock;
 import com.sammy.malum.common.block.curiosities.artifice.elemental.base.ElementalArtificeBlock;
@@ -26,6 +27,7 @@ import com.sammy.malum.common.block.storage.coffer.DyedCofferBlock;
 import com.sammy.malum.datagen.item.MalumItemModelSmithTypes;
 import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.neoforged.neoforge.client.model.generators.*;
@@ -66,6 +68,35 @@ public class MalumBlockStateSmithTypes {
         var topTexture = provider.getBlockTexture("polished_" + material);
         var model = provider.models().cubeBottomTop(name, sideTexture, bottomTexture, topTexture);
         provider.simpleBlock(block, model);
+    });
+
+    public static BlockStateSmith<BridgeBlock> STONE_BRIDGE_BLOCK = new BlockStateSmith<>(BridgeBlock.class, (block, provider) -> {
+        var name = provider.getBlockName(block);
+        var base = provider.getBlockTexture(name + "_base");
+        var top = provider.getBlockTexture(name + "_top");
+        var bottom = provider.getBlockTexture(name + "_bottom");
+        var baseModel = provider.models().cubeBottomTop(name, base, bottom, top);
+        var modelPath = "block/bridge/bridge_%s";
+
+        provider.getVariantBuilder(block).forAllStates(s -> {
+            var axis = s.getValue(BridgeBlock.AXIS);
+            var distance = s.getValue(BridgeBlock.DISTANCE);
+            ModelFile usedModel;
+            if (distance.equals(0)) {
+                usedModel = baseModel;
+            }
+            else {
+                int index = BridgeBlock.getShapeIndex(s)-1;
+                var id = name + "_" + index;
+                var side = provider.getBlockTexture(name + "_" + index);
+
+                usedModel = provider.models().withExistingParent(id, malumPath(modelPath.replace("%s", String.valueOf(index)))).texture("top", top).texture("side", side).texture("bottom", bottom);
+            }
+
+            return ConfiguredModel.builder().modelFile(usedModel)
+                    .rotationY(axis.equals(Direction.Axis.X) ? 90 : 0)
+                    .build();
+        });
     });
 
     public static BlockStateSmith<Block> SOULSTONE_BUD = new BlockStateSmith<>(Block.class, ItemModelSmithTypes.GENERATED_ITEM, (block, provider) -> {

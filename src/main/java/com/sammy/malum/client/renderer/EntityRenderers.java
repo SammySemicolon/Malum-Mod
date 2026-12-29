@@ -2,6 +2,10 @@ package com.sammy.malum.client.renderer;
 
 import com.sammy.malum.client.renderer.entity.*;
 import com.sammy.malum.client.renderer.entity.activator.*;
+import com.sammy.malum.client.renderer.entity.bolt.staff.DrainingBoltRenderer;
+import com.sammy.malum.client.renderer.entity.bolt.staff.EntropicFlameBoltRenderer;
+import com.sammy.malum.client.renderer.entity.bolt.staff.HexBoltRenderer;
+import com.sammy.malum.client.renderer.entity.bolt.wand.ArcaneBoltRenderer;
 import com.sammy.malum.client.renderer.entity.cultist.altar.*;
 import com.sammy.malum.client.renderer.entity.cultist.believer.*;
 import com.sammy.malum.client.renderer.entity.cultist.cardinal.*;
@@ -9,7 +13,6 @@ import com.sammy.malum.client.renderer.entity.cultist.cherub.*;
 import com.sammy.malum.client.renderer.entity.cultist.evangelist.*;
 import com.sammy.malum.client.renderer.entity.nitrate.*;
 import com.sammy.malum.client.renderer.entity.weapon.scythe.*;
-import com.sammy.malum.client.renderer.entity.weapon.staff.*;
 import com.sammy.malum.registry.common.entity.*;
 import net.minecraft.client.renderer.entity.*;
 import net.neoforged.neoforge.client.event.*;
@@ -41,6 +44,7 @@ public class EntityRenderers {
         register(MalumEntityTypes.SCYTHE_MAELSTROM.get(), NoopRenderer::new);
 
         register(MalumEntityTypes.GLUTTONY_LOCUST.get(), GluttonyLocustRenderer::new);
+        register(MalumEntityTypes.ARCANE_BOLT.get(), ArcaneBoltRenderer::new);
 
         register(MalumEntityTypes.ETHERIC_NITRATE.get(), EthericNitrateRenderer::new);
         register(MalumEntityTypes.VIVID_NITRATE.get(), VividNitrateRenderer::new);

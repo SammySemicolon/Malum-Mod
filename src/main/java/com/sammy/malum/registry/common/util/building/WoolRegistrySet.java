@@ -2,16 +2,16 @@ package com.sammy.malum.registry.common.util.building;
 
 import com.google.common.base.*;
 import com.sammy.malum.common.block.building.banner.alchemized.AlchemizedBannerBlock;
+import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
 import com.sammy.malum.datagen.block.MalumBlockStateDatagen;
 import com.sammy.malum.datagen.block.MalumBlockStateSmithTypes;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.block.properties.MalumBlockProperties;
-import com.sammy.malum.registry.common.util.DyedVariantBundle;
+import com.sammy.malum.registry.common.util.dye.DyedVariantBundle;
 import com.sammy.malum.registry.common.util.MalumRegistrySet;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WoolCarpetBlock;
-import net.minecraft.world.level.material.*;
 import team.lodestar.lodestone.modules.datagen.BlockStateSmithTypes;
 import team.lodestar.lodestone.modules.datagen.DatagenSystemCommons;
 import team.lodestar.lodestone.modules.datagen.smith.blockstate.BlockStateSystemData;
@@ -51,19 +51,16 @@ public class WoolRegistrySet extends MalumRegistrySet {
         return banner;
     }
 
-    public static void addWools(CreativeTabCategoryBuilder builder) {
+    public static void addWools(GroupSelectionTracker<DyeColor> tracker, CreativeTabCategoryBuilder builder) {
         for (WoolRegistrySet set : getMalumSets()) {
-            set.addToCreativeTab(builder);
+            set.addToCreativeTab(tracker, builder);
         }
     }
 
-    public void addToCreativeTab(CreativeTabCategoryBuilder builder) {
-        builder.nextLine();
-        block.addToCreativeTab(builder::addItems);
-        builder.nextLine();
-        carpet.addToCreativeTab(builder::addItems);
-        builder.nextLine();
-        banner.addToCreativeTab(builder::addItems);
+    public void addToCreativeTab(GroupSelectionTracker<DyeColor> tracker, CreativeTabCategoryBuilder builder) {
+        block.addToCreativeTab(tracker, builder);
+        carpet.addToCreativeTab(tracker, builder);
+        banner.addToCreativeTab(tracker, builder);
     }
 
     public void addBlockStates(MalumBlockStateDatagen datagen, BlockStateSystemData<MalumBlockStateDatagen> data) {

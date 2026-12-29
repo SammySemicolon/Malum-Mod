@@ -1,7 +1,7 @@
 package com.sammy.malum.common.item.curiosities.weapons.staff;
 
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.common.entity.bolt.*;
+import com.sammy.malum.common.entity.bolt.staff.EntropicFlameBolt;
 import com.sammy.malum.common.entity.nitrate.*;
 import com.sammy.malum.common.item.spirit.ISpiritAffiliatedItem;
 import com.sammy.malum.core.helpers.TooltipComponentHelper;
@@ -50,8 +50,8 @@ public class UnwindingChaosStaffItem extends AbstractStaffItem implements ISpiri
 
     public static final ColorParticleData AURIC_COLOR_DATA = EthericNitrate.AURIC_COLOR_DATA;
 
-    public UnwindingChaosStaffItem(Tier tier, float magicDamage, float chargeRate, int chargeCapacity, LodestoneItemProperties properties) {
-        super(tier, magicDamage, chargeRate, chargeCapacity, properties);
+    public UnwindingChaosStaffItem(Tier tier, LodestoneItemProperties properties, float magicDamage, float chargeRate, int chargeCapacity) {
+        super(tier, properties, magicDamage, chargeRate, chargeCapacity);
     }
 
     @Override

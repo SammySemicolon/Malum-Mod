@@ -8,7 +8,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.client.event.*;
 import team.lodestar.lodestone.helpers.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.*;
@@ -68,7 +68,7 @@ public class ScarfRenderHandler {
     }
 
     public static class ScarfRenderData {
-        public final RenderTypeToken token;
+        public final TextureMaterialToken token;
         public final TrailPointBuilder points;
         public Supplier<Boolean> isValid = () -> true;
 
@@ -80,7 +80,7 @@ public class ScarfRenderHandler {
         public float endingScale = 1;
         public float alpha = 1;
 
-        public ScarfRenderData(RenderTypeToken token, int trailLength) {
+        public ScarfRenderData(TextureMaterialToken token, int trailLength) {
             this.token = token;
             this.points = new TrailPointBuilder(trailLength);
         }
@@ -137,7 +137,7 @@ public class ScarfRenderHandler {
             }
             var blockpos = entity.blockPosition().above(2);
             int light = entity.level().hasChunkAt(blockpos) ? LevelRenderer.getLightColor(entity.level(), blockpos) : 0;
-            var renderType = LodestoneRenderTypes.TEXTURE_FADE.apply(token);
+            var renderType = LodestoneMaterials.TRANSPARENT_TEXTURE.apply(token);
             var builder = VFXBuilders.createWorld().setRenderType(renderType).setLight(light).setAlpha(alpha);
             var scarfStart = getScarfStart(entity, partialTicks);
             points.setOrigin(scarfStart);

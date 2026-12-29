@@ -6,7 +6,6 @@ import net.minecraft.resources.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import team.lodestar.lodestone.helpers.*;
-import team.lodestar.lodestone.registry.common.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
 public class ArcanaphageEffect extends MobEffect {
@@ -16,11 +15,11 @@ public class ArcanaphageEffect extends MobEffect {
         addAttributeModifier(WaywardAttributeTypes.MAGIC_RESISTANCE, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         addAttributeModifier(WaywardAttributeTypes.MAGIC_PROFICIENCY, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-        addAttributeModifier(MalumAttributes.SOUL_WARD_INTEGRITY, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(MalumAttributes.SOUL_WARD_RECOVERY_RATE, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(MalumAttributes.SOUL_WARD_RECOVERY_GAIN, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SOUL_WARD_INTEGRITY, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SOUL_WARD_RECOVERY_RATE, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.SOUL_WARD_RECOVERY_GAIN, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-        addAttributeModifier(MalumAttributes.CHARGE_DURATION, id, -0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        addAttributeModifier(MalumAttributes.CHARGE_RECOVERY_RATE, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.CHARGE_DURATION, id, -0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(MalumAttributeTypes.CHARGE_RECOVERY_RATE, id, 0.02f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 }

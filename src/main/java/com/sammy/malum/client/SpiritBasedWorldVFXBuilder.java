@@ -6,8 +6,8 @@ import com.sammy.malum.core.systems.spirit.umbral.UmbralSpiritArcanaType;
 import net.minecraft.client.renderer.RenderType;
 import team.lodestar.lodestone.systems.rendering.StateShards;
 import team.lodestar.lodestone.systems.rendering.builder.WorldVFXBuilder;
-import team.lodestar.lodestone.systems.rendering.rendeertype.LodestoneRenderType;
-import team.lodestar.lodestone.systems.rendering.uniform.UniformData;
+import team.lodestar.lodestone.modules.rendering.material.LodestoneMaterial;
+import team.lodestar.lodestone.modules.rendering.uniform.UniformData;
 
 public class SpiritBasedWorldVFXBuilder extends WorldVFXBuilder {
 
@@ -27,8 +27,8 @@ public class SpiritBasedWorldVFXBuilder extends WorldVFXBuilder {
 
     @Override
     public WorldVFXBuilder setRenderType(RenderType renderType) {
-        if (spiritType instanceof UmbralSpiritArcanaType && renderType instanceof LodestoneRenderType lodestoneRenderType) {
-            var umbral = lodestoneRenderType.copy("umbral", UniformData.LUMITRANSPARENT, b -> b.setTransparencyState(StateShards.NORMAL_TRANSPARENCY));
+        if (spiritType instanceof UmbralSpiritArcanaType && renderType instanceof LodestoneMaterial material) {
+            var umbral = material.dynamicCopy("umbral", b -> b.apply(UniformData.LUMINESCENCE_AS_ALPHA));
             return super.setRenderType(umbral);
         }
         return super.setRenderType(renderType);

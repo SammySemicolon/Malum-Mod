@@ -1,0 +1,67 @@
+package com.sammy.malum.common.entity.bolt.wand;
+
+import com.mojang.datafixers.util.Pair;
+import com.sammy.malum.registry.common.entity.MalumEntityTypes;
+import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
+import com.sammy.malum.visual_effects.SpiritLightSpecs;
+import com.sammy.malum.visual_effects.networked.MalumNetworkedParticleEffectColorData;
+import com.sammy.malum.visual_effects.networked.staff.BoltImpactParticleEffect;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.lodestone.modules.rendering.LodestoneRenderingSystem;
+import team.lodestar.lodestone.modules.rendering.vfx.body.trail.TrailDefinition;
+
+public class ArcaneBolt extends AbstractWandBoltProjectile {
+
+    protected final TrailDefinition trailDefinition = new TrailDefinition(30);
+    protected final TrailDefinition secondaryTrailDefinition = new TrailDefinition(10);
+
+    public ArcaneBolt(Level level) {
+        super(MalumEntityTypes.ARCANE_BOLT.get(), level);
+    }
+
+    @Override
+    public int getMaxAge() {
+        return 40;
+    }
+
+    @Override
+    public Pair<BoltImpactParticleEffect, MalumNetworkedParticleEffectColorData> getImpactParticleEffect() {
+        return null;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            Vec3 velocity = getDeltaMovement();
+            Vec3 position = position();
+            trailDefinition.captureData(position, velocity);
+            secondaryTrailDefinition.captureData(position.offsetRandom(random, 0.2f), velocity);
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void spawnParticles() {
+        Level level = level();
+        Vec3 position = position();
+        Vec3 norm = getDeltaMovement().normalize().scale(0.05f);
+        var lightSpecs = SpiritLightSpecs.spiritLightSpecs(level, position, MalumSpiritTypes.WICKED_SPIRIT);
+        lightSpecs.getBuilder()
+                .setRenderTarget(LodestoneRenderingSystem.LATE_DEFERRED_RENDER)
+                .multiplyLifetime(1.25f)
+                .setMotion(norm);
+        lightSpecs.getBloomBuilder()
+                .setRenderTarget(LodestoneRenderingSystem.LATE_DEFERRED_RENDER)
+                .multiplyLifetime(1.25f)
+                .setMotion(norm);
+        lightSpecs.spawnParticles();
+    }
+
+    public TrailDefinition getTrailDefinition(boolean secondary) {
+        return secondary ? secondaryTrailDefinition : trailDefinition;
+    }
+}

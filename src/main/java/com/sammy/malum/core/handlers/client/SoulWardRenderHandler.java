@@ -9,13 +9,9 @@ import net.minecraft.client.gui.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import net.neoforged.neoforge.client.event.*;
-import org.lwjgl.opengl.*;
 import team.lodestar.lodestone.helpers.DataHelper;
-import team.lodestar.lodestone.registry.client.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.rendering.builder.VFXBuilders;
-
-import java.lang.Math;
 
 public class SoulWardRenderHandler {
 
@@ -40,7 +36,7 @@ public class SoulWardRenderHandler {
             return;
         }
         var data = player.getData(MalumAttachmentTypes.SOUL_WARD);
-        double capacity = player.getAttributeValue(MalumAttributes.SOUL_WARD_CAPACITY);
+        double capacity = player.getAttributeValue(MalumAttributeTypes.SOUL_WARD_CAPACITY);
         if (capacity <= 0) {
             activeDelta = DataHelper.approach(activeDelta, 0, 0.01f);
             glowDelta = 0;
@@ -71,7 +67,7 @@ public class SoulWardRenderHandler {
         if (player.isCreative() || player.isSpectator()) {
             return;
         }
-        double capacity = player.getAttributeValue(MalumAttributes.SOUL_WARD_CAPACITY);
+        double capacity = player.getAttributeValue(MalumAttributeTypes.SOUL_WARD_CAPACITY);
         if (displayedSoulWard <= 0 || capacity <= 0) {
             return;
         }

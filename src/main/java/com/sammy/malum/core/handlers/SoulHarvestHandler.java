@@ -215,7 +215,7 @@ public class SoulHarvestHandler {
             return spirits;
         }
         var random = attacker.getRandom();
-        int bonus = Mth.floor(attacker.getAttributeValue(MalumAttributes.SPIRIT_SPOILS));
+        int bonus = Mth.floor(attacker.getAttributeValue(MalumAttributeTypes.SPIRIT_SPOILS));
 
         var eventProcessor = createEventProcessor(attacker);
         var event = new ModifySpiritSpoilsEvent(target, attacker, bonus);
@@ -251,7 +251,7 @@ public class SoulHarvestHandler {
     }
 
     public static void triggerSpiritCollection(LivingEntity collector) {
-        var resonance = collector.getAttributeValue(MalumAttributes.ARCANE_RESONANCE);
+        var resonance = collector.getAttributeValue(MalumAttributeTypes.ARCANE_RESONANCE);
 
         var eventProcessor = createEventProcessor(collector);
         var event = new CollectSpiritEvent(collector);

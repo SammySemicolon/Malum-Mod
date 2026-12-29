@@ -22,7 +22,7 @@ public class SoulWardHandler {
             if (level.isClientSide) {
                 return;
             }
-            if (living.getAttributeValue(MalumAttributes.SOUL_WARD_CAPACITY) == 0) {
+            if (living.getAttributeValue(MalumAttributeTypes.SOUL_WARD_CAPACITY) == 0) {
                 return;
             }
             var data = living.getData(MalumAttachmentTypes.SOUL_WARD);
@@ -52,7 +52,7 @@ public class SoulWardHandler {
 
         float damage = event.getNewDamage();
         double soulWard = data.getSoulWard();
-        double integrity = wardedEntity.getAttributeValue(MalumAttributes.SOUL_WARD_INTEGRITY);
+        double integrity = wardedEntity.getAttributeValue(MalumAttributeTypes.SOUL_WARD_INTEGRITY);
         double cooldownRatio = 4;
 
         boolean isMagic = source.is(WaywardTags.DamageTypeTags.IS_MAGIC);

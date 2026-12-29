@@ -11,7 +11,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
-import team.lodestar.lodestone.registry.common.*;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
 import static net.minecraft.world.item.enchantment.Enchantment.enchantment;
@@ -103,7 +102,7 @@ public class MalumEnchantmentDatagen {
                 .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
                                 MalumMod.malumPath("enchantment.charge_capacity"),
-                                MalumAttributes.CHARGE_CAPACITY,
+                                MalumAttributeTypes.CHARGE_CAPACITY,
                                 LevelBasedValue.perLevel(1F),
                                 AttributeModifier.Operation.ADD_VALUE
                         )
@@ -120,7 +119,7 @@ public class MalumEnchantmentDatagen {
                 .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
                                 MalumMod.malumPath("enchantment.spirit_spoils"),
-                                MalumAttributes.SPIRIT_SPOILS,
+                                MalumAttributeTypes.SPIRIT_SPOILS,
                                 LevelBasedValue.perLevel(1),
                                 AttributeModifier.Operation.ADD_VALUE
                         )

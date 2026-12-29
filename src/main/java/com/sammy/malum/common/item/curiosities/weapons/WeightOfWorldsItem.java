@@ -15,23 +15,21 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.event.entity.living.*;
-import team.lodestar.lodestone.handlers.*;
 import team.lodestar.lodestone.handlers.item_events.IEventResponderBody;
-import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.modules.toolkit.attribute.BaseItemAttributeRegistry;
 import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper;
 import team.lodestar.lodestone.modules.toolkit.item.tools.LodestoneAxeItem;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
-import team.lodestar.lodestone.registry.common.tag.*;
 import team.lodestar.lodestone.modules.toolkit.item.*;
-import team.lodestar.wayward_attributes.WaywardTags;
 
 import static com.sammy.malum.common.item.curiosities.weapons.scythe.EdgeOfDeliveranceItem.triggerMalignantCrit;
+import static team.lodestar.lodestone.modules.toolkit.attribute.BaseItemAttributeRegistry.*;
 
 public class WeightOfWorldsItem extends LodestoneAxeItem implements IEventResponderBody {
 
-    public WeightOfWorldsItem(Tier tier, float attackDamage, float attackSpeed, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, properties);
+    public WeightOfWorldsItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed) {
+        super(tier, properties.attributes(b -> b.setValue(ATTACK_DAMAGE, attackDamage).setValue(ATTACK_SPEED, attackSpeed)));
     }
 
     @Override

@@ -10,9 +10,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
-import team.lodestar.lodestone.systems.rendering.*;
 import team.lodestar.lodestone.systems.rendering.wrapper.LodestoneBufferWrapper;
 
 import java.awt.*;
@@ -25,7 +24,7 @@ import static com.sammy.malum.client.screen.codex.display.CodexTextRenderer.DEFA
 import static net.minecraft.util.FastColor.ARGB32.color;
 
 public class CodexTextHelper {
-    public static final Function<GuiGraphics, LodestoneBufferWrapper> WRAPPER_FUNCTION = Util.memoize(guiGraphics -> new LodestoneBufferWrapper(LodestoneRenderTypes.ADDITIVE_TEXT, guiGraphics.bufferSource));
+    public static final Function<GuiGraphics, LodestoneBufferWrapper> WRAPPER_FUNCTION = Util.memoize(guiGraphics -> new LodestoneBufferWrapper(LodestoneMaterials.ADDITIVE_TEXT, guiGraphics.bufferSource));
 
 
     @Deprecated

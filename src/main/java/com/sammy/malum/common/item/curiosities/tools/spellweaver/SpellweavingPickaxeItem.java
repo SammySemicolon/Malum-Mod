@@ -32,6 +32,7 @@ import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator;
 import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
+import team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes;
 import team.lodestar.wayward_attributes.util.MagicPickaxeItem;
 
 import java.util.*;
@@ -39,20 +40,8 @@ import java.util.stream.*;
 
 public class SpellweavingPickaxeItem extends MagicPickaxeItem implements ISpiritAffiliatedItem, ISpellweavingTool {
 
-    public static final ResourceLocation BASE_INTERACTION_RANGE = MalumMod.malumPath("spellweaving_tool.base_block_interaction_range");
-
-    public SpellweavingPickaxeItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, magicDamage, properties.mergeAttributes(
-                ItemAttributeModifiers.builder()
-                        .add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(BASE_INTERACTION_RANGE, 1.5f, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .build()));
-    }
-
-    public static ResourceLocation getBaseId(IAttributeExtension attribute) {
-        if (attribute.equals(Attributes.BLOCK_INTERACTION_RANGE.value())) {
-            return BASE_INTERACTION_RANGE;
-        }
-        return null;
+    public SpellweavingPickaxeItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage) {
+        super(tier, properties.attributes(b -> b.setValue(WaywardBaseItemAttributes.BLOCK_RANGE, 1.5f)), attackDamage, attackSpeed, magicDamage);
     }
 
     @Override

@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.sammy.malum.config.CommonConfig;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import com.sammy.malum.registry.common.sound.MalumSoundEvents;
 import io.netty.buffer.ByteBuf;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
@@ -42,10 +42,10 @@ public class SoulWardData {
     }
 
     public void tickData(LivingEntity living) {
-        var capacity = living.getAttributeValue(MalumAttributes.SOUL_WARD_CAPACITY);
+        var capacity = living.getAttributeValue(MalumAttributeTypes.SOUL_WARD_CAPACITY);
             if (soulWard < capacity) {
                 if (soulWardCooldown > 0) {
-                    var recoveryRate = living.getAttributeValue(MalumAttributes.SOUL_WARD_RECOVERY_RATE);
+                    var recoveryRate = living.getAttributeValue(MalumAttributeTypes.SOUL_WARD_RECOVERY_RATE);
                     soulWardCooldown -= recoveryRate;
                 }
                 if (soulWardCooldown <= 0) {
@@ -66,11 +66,11 @@ public class SoulWardData {
 
     public void recoverSoulWard(LivingEntity entity, double amount) {
         addCooldown(1f);
-        var capacity = entity.getAttributeValue(MalumAttributes.SOUL_WARD_CAPACITY);
+        var capacity = entity.getAttributeValue(MalumAttributeTypes.SOUL_WARD_CAPACITY);
         if (soulWard >= capacity) {
             return;
         }
-        var multiplier = entity.getAttributeValue(MalumAttributes.SOUL_WARD_RECOVERY_GAIN);
+        var multiplier = entity.getAttributeValue(MalumAttributeTypes.SOUL_WARD_RECOVERY_GAIN);
         var previousSoulward = soulWard;
         addSoulWard(amount * multiplier);
         if (soulWard > previousSoulward) {

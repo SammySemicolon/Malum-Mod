@@ -1,6 +1,6 @@
 package com.sammy.malum.common.item.curiosities.weapons.staff;
 
-import com.sammy.malum.common.entity.bolt.*;
+import com.sammy.malum.common.entity.bolt.staff.HexBolt;
 import com.sammy.malum.common.item.spirit.ISpiritAffiliatedItem;
 import com.sammy.malum.core.helpers.TooltipComponentHelper;
 import com.sammy.malum.core.systems.spirit.SpiritLike;
@@ -28,8 +28,8 @@ import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 
 public class HexStaffItem extends AbstractStaffItem implements ISpiritAffiliatedItem {
 
-    public HexStaffItem(Tier tier, float magicDamage, float chargeRate, int chargeCapacity, LodestoneItemProperties properties) {
-        super(tier, magicDamage, chargeRate, chargeCapacity, properties);
+    public HexStaffItem(Tier tier, LodestoneItemProperties properties, float magicDamage, float chargeRate, int chargeCapacity) {
+        super(tier, properties, magicDamage, chargeRate, chargeCapacity);
     }
 
     @Override

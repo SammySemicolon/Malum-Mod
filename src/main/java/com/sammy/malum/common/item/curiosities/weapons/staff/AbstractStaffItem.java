@@ -1,6 +1,6 @@
 package com.sammy.malum.common.item.curiosities.weapons.staff;
 
-import com.sammy.malum.common.entity.bolt.AbstractStaffBoltProjectile;
+import com.sammy.malum.common.entity.bolt.staff.AbstractStaffBoltProjectile;
 import com.sammy.malum.common.item.*;
 import com.sammy.malum.core.handlers.*;
 import com.sammy.malum.core.handlers.enchantment.*;
@@ -22,25 +22,24 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 import net.neoforged.neoforge.event.entity.living.*;
+import team.lodestar.lodestone.modules.toolkit.attribute.BaseItemAttributeRegistry;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 import team.lodestar.lodestone.modules.toolkit.item.*;
 import team.lodestar.wayward_attributes.WaywardTags;
 import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
+import team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes;
+
+import static com.sammy.malum.registry.common.MalumBaseItemAttributes.*;
+import static team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes.*;
 
 
 public abstract class AbstractStaffItem extends LodestoneCombatItem implements IMalumEventResponderBody {
 
-    public AbstractStaffItem(Tier tier, float magicDamage, float chargeRate, int chargeCapacity, LodestoneItemProperties properties) {
-        this(tier, 1f, -3f, magicDamage, chargeRate, chargeCapacity, properties);
+    public AbstractStaffItem(Tier tier, LodestoneItemProperties properties, float magicDamage, float chargeRate, int chargeCapacity) {
+        this(tier, properties, 1f, -3f, magicDamage, chargeRate, chargeCapacity);
     }
-    public AbstractStaffItem(Tier tier, float attackDamage, float attackSpeed, float magicDamage, float chargeRate, int chargeCapacity, LodestoneItemProperties properties) {
-        super(tier, attackDamage, attackSpeed, properties.mergeAttributes(
-                ItemAttributeModifiers.builder()
-                        .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID,  attackDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .add(WaywardAttributeTypes.MAGIC_DAMAGE, new AttributeModifier(WaywardAttributeTypes.BASE_MAGIC_DAMAGE, magicDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .add(MalumAttributes.CHARGE_CAPACITY, new AttributeModifier(MalumAttributes.BASE_CHARGE_CAPACITY, chargeCapacity, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .add(MalumAttributes.CHARGE_DURATION, new AttributeModifier(MalumAttributes.BASE_CHARGE_DURATION, chargeRate, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                        .build()));
+    public AbstractStaffItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage, float spellCapacity, int spellRecovery) {
+        super(tier, properties.attributes(b -> b.setValue(MAGIC_DAMAGE, magicDamage).setValue(WAND_SPELL_CAPACITY, spellCapacity).setValue(WAND_SPELL_RECOVERY_RATE, spellRecovery)), attackDamage, attackSpeed);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -70,7 +69,7 @@ public abstract class AbstractStaffItem extends LodestoneCombatItem implements I
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
         ItemStack itemstack = pPlayer.getItemInHand(pHand);
-        float duration = (float) pPlayer.getAttributes().getValue(MalumAttributes.CHARGE_DURATION) * 20;
+        float duration = (float) pPlayer.getAttributes().getValue(MalumAttributeTypes.CHARGE_DURATION) * 20;
         if (!pPlayer.getAbilities().instabuild) {
             var data = pPlayer.getData(MalumAttachmentTypes.STAFF_ABILITIES);
             if (!data.canUseStaff(pPlayer)) {
@@ -89,7 +88,7 @@ public abstract class AbstractStaffItem extends LodestoneCombatItem implements I
     @Override
     public void onUseTick(Level pLevel, LivingEntity pLivingEntity, ItemStack pStack, int pRemainingUseDuration) {
         int useDuration = getUseDuration(pStack, pLivingEntity);
-        float duration = (float) pLivingEntity.getAttributes().getValue(MalumAttributes.CHARGE_DURATION) * 20;
+        float duration = (float) pLivingEntity.getAttributes().getValue(MalumAttributeTypes.CHARGE_DURATION) * 20;
         if (duration <= 0) {
             pLivingEntity.releaseUsingItem();
             return;
@@ -127,7 +126,7 @@ public abstract class AbstractStaffItem extends LodestoneCombatItem implements I
 
     @Override
     public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity, int pTimeCharged) {
-        float duration = (float) pLivingEntity.getAttributes().getValue(MalumAttributes.CHARGE_DURATION) * 20;
+        float duration = (float) pLivingEntity.getAttributes().getValue(MalumAttributeTypes.CHARGE_DURATION) * 20;
         float delta = Math.min(duration, getUseDuration(pStack, pLivingEntity) - pTimeCharged) / duration;
         int projectileCount = getProjectileCount(pLevel, pLivingEntity, delta);
         if (projectileCount > 0) {

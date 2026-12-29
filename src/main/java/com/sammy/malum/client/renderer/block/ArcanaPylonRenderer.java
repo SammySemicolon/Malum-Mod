@@ -8,12 +8,11 @@ import com.sammy.malum.registry.client.*;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.*;
-import net.minecraft.util.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
 import org.joml.*;
-import team.lodestar.lodestone.registry.client.*;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.rendering.builder.data.CubeVertexData;
 
@@ -64,7 +63,7 @@ public class ArcanaPylonRenderer implements BlockEntityRenderer<ArcanaPylonBlock
         for (int i = 0; i < 5; i++) {
             float alpha = delta * 0.7f;
             var token = i == 4 ? MalumRenderTypeTokens.PYLON_GLOW_TOP : MalumRenderTypeTokens.PYLON_GLOW_SIDE;
-            var renderType = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(token);
+            var renderType = LodestoneMaterials.ADDITIVE_TEXTURE.apply(token);
             var vertices = getVertexPositions(i);
             poseStack.pushPose();
             if (i < 4) {

@@ -41,7 +41,8 @@ public class MalumHangingLeavesBlock extends Block implements SimpleWaterloggedB
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-
+        BlockPos pos = context.getClickedPos();
+        BlockState state = context.getLevel().getBlockState(pos);
         return super.getStateForPlacement(context);
     }
 

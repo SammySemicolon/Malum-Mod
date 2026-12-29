@@ -24,8 +24,8 @@ public class MalignantArmorItemExtensions extends LodestoneArmorClientItemExtens
         var model = super.getGenericArmorModel(entity, itemStack, armorSlot, playerModel);
         if (armorSlot.equals(EquipmentSlot.CHEST)) {
             var skin = itemStack.get(MalumDataComponents.APPLIED_ITEM_SKIN);
-            RenderTypeToken scarfToken = skin != null ?
-                    RenderTypeToken.createToken(skin.name().withPrefix("textures/vfx/scarf/").withSuffix(".png"))
+            TextureMaterialToken scarfToken = skin != null ?
+                    TextureMaterialToken.createToken(skin.name().withPrefix("textures/vfx/scarf/").withSuffix(".png"))
                     : MalumRenderTypeTokens.SCARF;
             ScarfRenderHandler.addScarfRenderer(entity, (consumer) -> {
                 boolean noSkin = skin == null;

@@ -10,7 +10,7 @@ import static com.sammy.malum.registry.common.MalumTags.Blocks.*;
 
 public class MalumStoneBlockProperties {
 
-    public static LodestoneBlockProperties STONE_BOOKSHELF() {
+    public static LodestoneBlockProperties STONE() {
         return new LodestoneBlockProperties()
                 .strength(1.5F, 6.0F)
                 .instrument(NoteBlockInstrument.BASEDRUM)

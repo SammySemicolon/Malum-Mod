@@ -20,6 +20,7 @@ import org.joml.Vector3f;
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.modules.rendering.LodestoneMaterials;
 import team.lodestar.lodestone.registry.client.*;
 import team.lodestar.lodestone.modules.toolkit.blockentity.*;
 import team.lodestar.lodestone.systems.rendering.builder.ScreenVFXBuilder;
@@ -34,7 +35,7 @@ import static com.sammy.malum.MalumMod.*;
 
 public abstract class AbstractValueConfigurationScreen extends Screen {
 
-    protected static final Function<GuiGraphics, LodestoneBufferWrapper> TEXT_WRAPPER_FUNCTION = Util.memoize(guiGraphics -> new LodestoneBufferWrapper(LodestoneRenderTypes.ADDITIVE_TEXT, guiGraphics.bufferSource));
+    protected static final Function<GuiGraphics, LodestoneBufferWrapper> TEXT_WRAPPER_FUNCTION = Util.memoize(guiGraphics -> new LodestoneBufferWrapper(LodestoneMaterials.ADDITIVE_TEXT, guiGraphics.bufferSource));
 
     protected static final DecimalFormat FORMAT = new DecimalFormat("0.##");
 

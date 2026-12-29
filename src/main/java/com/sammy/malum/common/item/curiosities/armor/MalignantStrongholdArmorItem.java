@@ -1,7 +1,7 @@
 package com.sammy.malum.common.item.curiosities.armor;
 
 import com.sammy.malum.MalumMod;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -24,7 +24,7 @@ public class MalignantStrongholdArmorItem extends MalumArmorItem {
         var resourcelocation = MalumMod.malumPath("malignant_stronghold_armor." + type.getName());
         ItemAttributeModifiers.Builder attributes = ItemAttributeModifiers.builder();
         attributes.add(WaywardAttributeTypes.MAGIC_RESISTANCE, new AttributeModifier(resourcelocation, 0.25f, AttributeModifier.Operation.ADD_VALUE), group);
-        attributes.add(MalumAttributes.MALIGNANT_CONVERSION, new AttributeModifier(resourcelocation, 0.25f, AttributeModifier.Operation.ADD_VALUE), group);
+        attributes.add(MalumAttributeTypes.MALIGNANT_CONVERSION, new AttributeModifier(resourcelocation, 0.25f, AttributeModifier.Operation.ADD_VALUE), group);
         return attributes.build().modifiers();
     }
 

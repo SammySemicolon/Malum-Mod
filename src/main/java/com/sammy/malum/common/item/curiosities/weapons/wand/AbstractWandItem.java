@@ -1,15 +1,13 @@
 package com.sammy.malum.common.item.curiosities.weapons.wand;
 
 import com.sammy.malum.core.handlers.GeasEffectHandler;
-import com.sammy.malum.core.systems.item.MalumItemAttributeBuilder;
 import com.sammy.malum.registry.common.MalumAttachmentTypes;
-import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumAttributeTypes;
 import com.sammy.malum.registry.common.magic.MalumGeasEffectTypes;
 import com.sammy.malum.registry.common.sound.MalumGearSoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
@@ -20,12 +18,10 @@ import team.lodestar.lodestone.modules.toolkit.item.LodestoneCombatItem;
 import team.lodestar.lodestone.modules.toolkit.item.LodestoneItemProperties;
 import team.lodestar.lodestone.modules.toolkit.sound.SoundPlayer;
 
-import java.util.function.Consumer;
-
 public abstract class AbstractWandItem extends LodestoneCombatItem {
 
-    public AbstractWandItem(Tier tier, float attackDamage, float attackSpeed, LodestoneItemProperties properties, Consumer<MalumItemAttributeBuilder> consumer) {
-        super(tier, attackDamage, attackSpeed, properties.mergeAttributes(MalumItemAttributeBuilder.create().act(consumer).build()));
+    public AbstractWandItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed) {
+        super(tier, properties, attackDamage, attackSpeed);
     }
 
     public abstract void castSpell(Level level, Player player, ItemStack wand, InteractionHand hand);
@@ -49,7 +45,7 @@ public abstract class AbstractWandItem extends LodestoneCombatItem {
         var wand = player.getItemInHand(hand);
         var attributes = player.getAttributes();
         if (canCastSpell(player)) {
-            double duration = attributes.getValue(MalumAttributes.WAND_CHARGE_TIME) * 20;
+            double duration = attributes.getValue(MalumAttributeTypes.WAND_CHARGE_TIME) * 20;
             if (duration <= 0) {
                 castSpell(level, player, wand, hand);
                 return InteractionResultHolder.success(wand);
@@ -67,7 +63,7 @@ public abstract class AbstractWandItem extends LodestoneCombatItem {
         }
         int useDuration = getUseDuration(wand, entity);
         var attributes = entity.getAttributes();
-        double duration = attributes.getValue(MalumAttributes.WAND_CHARGE_TIME) * 20;
+        double duration = attributes.getValue(MalumAttributeTypes.WAND_CHARGE_TIME) * 20;
         int useTime = useDuration - remainingUseDuration;
         var hand = entity.getUsedItemHand();
 
@@ -101,7 +97,7 @@ public abstract class AbstractWandItem extends LodestoneCombatItem {
         if (!canCastSpell(entity)) {
             return;
         }
-        double duration = attributes.getValue(MalumAttributes.WAND_CHARGE_TIME) * 20;
+        double duration = attributes.getValue(MalumAttributeTypes.WAND_CHARGE_TIME) * 20;
         int useTime = getUseDuration(wand, entity) - timeCharged;
         if (useTime >= duration) {
             var hand = entity.getUsedItemHand();

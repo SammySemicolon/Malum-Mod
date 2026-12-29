@@ -228,7 +228,6 @@ public class RuntimeEventHandler {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
         NitrateExplosion.processExplosion(event);
-        BlastweaverGeas.processExplosion(event);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

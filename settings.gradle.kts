@@ -29,3 +29,10 @@ if (file("Lodestone").exists()) {
         }
     }
 }
+if (file("WaywardAttributes").exists()) {
+    includeBuild("WaywardAttributes") {
+        dependencySubstitution {
+            substitute(module("team.lodestar.wayward_attributes:wayward_attributes")).using(project(":"))
+        }
+    }
+}

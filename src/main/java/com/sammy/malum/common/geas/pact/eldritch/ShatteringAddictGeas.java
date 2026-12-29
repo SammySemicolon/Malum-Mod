@@ -32,7 +32,7 @@ public class ShatteringAddictGeas extends GeasEffect {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers) {
-        addAttributeModifier(modifiers, MalumAttributes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
+        addAttributeModifier(modifiers, MalumAttributeTypes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
         return modifiers;
     }
 
