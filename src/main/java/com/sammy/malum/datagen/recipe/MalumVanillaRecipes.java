@@ -38,7 +38,7 @@ public class MalumVanillaRecipes implements IConditionBuilder {
 
         Pair<String, Criterion<?>> hasBlazingQuartz = Pair.of("has_blazing_quartz", has(BLAZING_QUARTZ));
 
-
+        //STONE
         shaped(RecipeCategory.MISC, STONE_BOOKSHELF)
                 .define('#', STONE_BRICKS)
                 .define('X', BOOK)
@@ -46,7 +46,12 @@ public class MalumVanillaRecipes implements IConditionBuilder {
                 .pattern("XXX")
                 .pattern("###")
                 .unlockedBy("has_book", has(BOOK)).save(output);
-
+        shaped(RecipeCategory.MISC, STONE_DOOR)
+                .define('#', STONE_BRICKS)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .unlockedBy("has_stone_bricks", has(STONE_BRICKS)).save(output);
 
         //KEY ITEMS
         shapeless(RecipeCategory.MISC, MalumContent.ENCYCLOPEDIA_ARCANA)
