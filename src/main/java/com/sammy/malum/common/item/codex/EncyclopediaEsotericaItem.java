@@ -22,7 +22,7 @@ public class EncyclopediaEsotericaItem extends EncyclopediaArcanaItem implements
         player.swing(hand);
         if (level.isClientSide) {
             ItemStack stack = player.getItemInHand(hand);
-            ProgressionScreenHolder.getAppropriateCodexScreen(ProgressionScreenHolder::isAccessibleFromEsoterica, VoidProgressionScreen.SCREEN).openCodexViaItem(true);
+            ProgressionScreenHolder.getAppropriateCodexScreen(ProgressionScreenHolder::isAccessibleFromEsoterica, VoidProgressionScreen.SCREEN).openCodexViaItem(true, stack);
             return InteractionResultHolder.success(stack);
         }
         return super.use(level, player, hand);

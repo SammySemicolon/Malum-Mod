@@ -168,6 +168,8 @@ import team.lodestar.lodestone.modules.toolkit.multiblock.MultiBlockItem;
 import team.lodestar.lodestone.modules.toolkit.multiblock.MultiBlockStructure;
 import team.lodestar.wayward_attributes.util.*;
 
+import com.sammy.malum.common.data.component.ResearchNotesComponent;
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -830,6 +832,7 @@ public class MalumContent {
 
         public static final DeferredItem<Item> SHAPED_SLAB = register("shaped_slab", MalumItemProperties::GEAR, (p) -> new ShapedSlabSwordItem(ARCHAIC_SLATE, p, 2.5f, -0.8f));
         public static final DeferredItem<Item> IRON_CROWN = register("iron_crown", MalumItemProperties::DEFAULT, Item::new);
+        public static final DeferredItem<Item> MYRIAD_GATEWAY_RESEARCH_NOTES = register("myriad_gateway_research_notes", MalumItemProperties::DEFAULT, p -> new Item(p.component(MalumDataComponents.RESEARCH_INFO, new ResearchNotesComponent(List.of(MalumResearchNotes.MYRIAD_GATEWAY)))));
 
         public static final BlockBlockItemHolder<Block, BlockItem> WEEPING_WELL = registerBlock("weeping_well", () -> new PrimordialSoupBlock(MalumEnscriptionBlockProperties.VOID_FLUID()));
         public static final BlockBlockItemHolder<Block, BlockItem> WEEPING_WELL_CENTERPIECE = registerBlock("weeping_well_centerpiece", () -> new VoidConduitBlock<>(MalumEnscriptionBlockProperties.VOID_FLUID()));

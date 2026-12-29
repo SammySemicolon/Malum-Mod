@@ -12,6 +12,7 @@ import com.sammy.malum.client.screen.codex.screens.*;
 import com.sammy.malum.core.systems.events.*;
 import com.sammy.malum.registry.client.MalumShaders;
 import com.sammy.malum.registry.common.sound.*;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.renderer.*;
@@ -69,6 +70,7 @@ public abstract class AbstractProgressionCodexScreen extends AbstractMalumCodexS
 
     public final ProgressionObjectHandler progressionObjects = new ProgressionObjectHandler();
     public final List<BookChapter> chapters;
+    protected ItemStack book = ProgressionScreenHolder.openedBook;
 
     protected final int backgroundImageWidth;
     protected final int backgroundImageHeight;
@@ -283,8 +285,21 @@ public abstract class AbstractProgressionCodexScreen extends AbstractMalumCodexS
         this.height = window.getGuiScaledHeight();
         progressionObjects.clear();
         for (BookChapter chapter : chapters) {
-            chapter.place(this, progressionObjects);
+            if (chapter.isUnlocked(book)) {
+                chapter.place(this, progressionObjects);
+            }
         }
+    }
+
+    public void setBook(ItemStack book) {
+        if (!ItemStack.isSameItemSameComponents(this.book, book)) {
+            this.book = book;
+            setupObjects();
+        }
+    }
+
+    public ItemStack getBook() {
+        return book;
     }
 
     public void faceOrigin() {

@@ -4,13 +4,19 @@ import com.sammy.malum.client.screen.codex.EntryStorage;
 import com.sammy.malum.client.screen.codex.EntryAcceptor;
 import com.sammy.malum.client.screen.codex.handlers.ProgressionObjectHandler;
 import com.sammy.malum.client.screen.codex.screens.progression.AbstractProgressionCodexScreen;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+
+import static com.sammy.malum.registry.common.item.MalumDataComponents.UNLOCKED_RESEARCH;
 
 public abstract class BookChapter implements EntryAcceptor {
 
     private final EntryStorage entries = new EntryStorage();
     private boolean initialized;
+    private Predicate<ItemStack> unlockCondition = book -> true;
 
     public BookChapter() {
     }
@@ -33,6 +39,22 @@ public abstract class BookChapter implements EntryAcceptor {
             init();
         }
         return entries;
+    }
+
+    public BookChapter setUnlockCondition(Predicate<ItemStack> unlockCondition) {
+        this.unlockCondition = unlockCondition;
+        return this;
+    }
+
+    public BookChapter requiresResearch(ResourceLocation note) {
+        return setUnlockCondition(book -> {
+            var research = book.get(UNLOCKED_RESEARCH);
+            return research != null && research.contains(note);
+        });
+    }
+
+    public boolean isUnlocked(ItemStack book) {
+        return unlockCondition.test(book);
     }
 
     public void place(AbstractProgressionCodexScreen screen, ProgressionObjectHandler handler) {

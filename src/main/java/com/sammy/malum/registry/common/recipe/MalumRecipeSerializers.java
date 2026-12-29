@@ -11,6 +11,7 @@ import com.sammy.malum.common.recipe.node_cooking.NodeCookingSerializer;
 import com.sammy.malum.common.recipe.spirit_repair.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.lodestone.modules.toolkit.recipe.LodestoneRecipeSerializer;
@@ -35,4 +36,5 @@ public class MalumRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AlchemicalFurnaceRecipe>> ALCHEMICAL_FURNACE_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register(AlchemicalFurnaceRecipe.NAME, () -> new LodestoneRecipeSerializer<>(AlchemicalFurnaceRecipe.CODEC));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ConjunctureCrystallariumRecipe>> CONJUNCTURE_CRYSTALLARIUM_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register(ConjunctureCrystallariumRecipe.NAME, () -> new LodestoneRecipeSerializer<>(ConjunctureCrystallariumRecipe.CODEC));
 
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CodexResearchRecipe>> CODEX_RESEARCH_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register(CodexResearchRecipe.NAME, () -> new SimpleCraftingRecipeSerializer<>(CodexResearchRecipe::new));
 }
