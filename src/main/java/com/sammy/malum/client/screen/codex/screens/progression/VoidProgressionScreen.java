@@ -30,6 +30,6 @@ public class VoidProgressionScreen extends AbstractProgressionCodexScreen {
 
     @Override
     public List<BookChapter> getChapters() {
-        return List.of(CodexCommons.VOID);
+        return List.of(CodexCommons.VOID, CodexCommons.MYRIAD_GATEWAY);
     }
 }

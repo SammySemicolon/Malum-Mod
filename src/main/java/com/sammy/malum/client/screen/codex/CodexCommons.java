@@ -6,8 +6,12 @@ import com.sammy.malum.client.screen.codex.display.CodexIconRenderer;
 import com.sammy.malum.client.screen.codex.old.VoidCodexEntries;
 import com.sammy.malum.client.screen.codex.screens.AbstractMalumCodexScreen;
 import com.sammy.malum.client.screen.codex.screens.progression.VoidProgressionScreen;
+import com.sammy.malum.registry.common.MalumContent.Enscription;
+import com.sammy.malum.registry.common.MalumResearchNotes;
 
+import static com.sammy.malum.client.screen.codex.display.gizmo.DisplayedItem.item;
 import static com.sammy.malum.client.screen.codex.display.gizmo.DisplayedTexture.texture;
+import static com.sammy.malum.client.screen.codex.pages.text.HeadlineTextGizmoPage.headlineTextGizmo;
 
 public class CodexCommons {
 
@@ -19,4 +23,10 @@ public class CodexCommons {
              .setDesign(EntryWidgetDesign.LARGE));
 
     public static final VoidCodexEntries VOID = new VoidCodexEntries();
+
+    public static final BookChapter MYRIAD_GATEWAY = BookChapter.create(c -> c
+            .addEntry("void.myriad_gateway", 2, 2)
+            .setIcon(item(Enscription.MYRIAD_GATEWAY))
+            .addPage(headlineTextGizmo("void.myriad_gateway", item(Enscription.MYRIAD_GATEWAY))))
+            .requiresResearch(MalumResearchNotes.MYRIAD_GATEWAY);
 }

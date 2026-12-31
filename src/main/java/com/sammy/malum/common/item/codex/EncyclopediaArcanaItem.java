@@ -17,7 +17,7 @@ public class EncyclopediaArcanaItem extends Item {
         player.swing(hand);
         if (level.isClientSide) {
             ItemStack stack = player.getItemInHand(hand);
-            ArcanaProgressionScreen.SCREEN.openCodexViaItem(false);
+            ArcanaProgressionScreen.SCREEN.openCodexViaItem(false, stack);
             return InteractionResultHolder.success(stack);
         }
         return super.use(level, player, hand);

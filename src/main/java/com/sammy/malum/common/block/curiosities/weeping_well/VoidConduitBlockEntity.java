@@ -1,5 +1,6 @@
 package com.sammy.malum.common.block.curiosities.weeping_well;
 
+import com.sammy.malum.common.data.component.ResearchNotesComponent;
 import com.sammy.malum.registry.common.*;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.block.*;
@@ -123,6 +124,7 @@ public class VoidConduitBlockEntity extends LodestoneBlockEntity {
         var outputStack = stack.copy();
         if (recipe != null) {
             outputStack = recipe.result.copyWithCount(stack.getCount());
+            ResearchNotesComponent.carryOver(stack, outputStack);
             sound = MalumSoundEvents.VOID_TRANSMUTATION.get();
         }
         ItemEntity entity = new ItemEntity(level, outputPosition.x, outputPosition.y, outputPosition.z, outputStack);

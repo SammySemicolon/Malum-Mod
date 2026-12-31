@@ -5,12 +5,14 @@ import com.sammy.malum.registry.common.sound.*;
 import net.minecraft.client.*;
 import net.minecraft.core.*;
 import net.minecraft.sounds.*;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.function.*;
 
 public class ProgressionScreenHolder<T extends AbstractProgressionCodexScreen> extends MalumScreenHolder<T> {
 
     public static ProgressionScreenHolder<?> mostRecentScreen;
+    public static ItemStack openedBook = ItemStack.EMPTY;
 
     protected final Holder<SoundEvent> transitionSound;
 
@@ -42,7 +44,8 @@ public class ProgressionScreenHolder<T extends AbstractProgressionCodexScreen> e
         openCodex(isVoidTouched, ignoreNextMouseInput);
     }
 
-    public void openCodexViaItem(boolean isVoidTouched) {
+    public void openCodexViaItem(boolean isVoidTouched, ItemStack book) {
+        openedBook = book.copy();
         openCodex(isVoidTouched, true);
     }
 
@@ -65,6 +68,7 @@ public class ProgressionScreenHolder<T extends AbstractProgressionCodexScreen> e
         var screen = getScreen();
         Minecraft.getInstance().setScreen(screen);
         screen.setVoidTouched(isVoidTouched);
+        screen.setBook(openedBook);
         screen.ignoreNextMouseInput = false;
         screen.voidFadeoutCounter++;
         screen.voidFadeoutTimer = screen.getVoidFadeoutDuration();
@@ -78,6 +82,7 @@ public class ProgressionScreenHolder<T extends AbstractProgressionCodexScreen> e
         minecraft.setScreen(screen);
         screen.setVoidTouched(isVoidTouched);
         if (screen instanceof AbstractProgressionCodexScreen progressionScreen) {
+            progressionScreen.setBook(openedBook);
             progressionScreen.ignoreNextMouseInput = ignoreNextMouseInput;
             progressionScreen.correctOOBB();
         }

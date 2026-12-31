@@ -58,6 +58,9 @@ public class MalumDataComponents {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<DyedItemColor>> SECONDARY_DYED_COLOR = register("secondary_dye_color", DyedItemColor.CODEC, DyedItemColor.STREAM_CODEC);
     
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResearchNotesComponent>> RESEARCH_INFO = register("research_info", ResearchNotesComponent.CODEC, ResearchNotesComponent.STREAM_CODEC);
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResearchNotesComponent>> UNLOCKED_RESEARCH = register("unlocked_research", ResearchNotesComponent.CODEC, ResearchNotesComponent.STREAM_CODEC);
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Disabled>> DISABLED = register("disabled_item_storage", Disabled.CODEC, Disabled.STREAM_CODEC);
 
     static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, Codec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {

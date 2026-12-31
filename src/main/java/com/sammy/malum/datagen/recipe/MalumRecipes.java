@@ -1,10 +1,13 @@
 package com.sammy.malum.datagen.recipe;
 
+import com.sammy.malum.MalumMod;
+import com.sammy.malum.common.recipe.CodexResearchRecipe;
 import com.sammy.malum.datagen.set.MalumCrystalSetDatagen;
 import com.sammy.malum.datagen.recipe.crafting.*;
 import com.sammy.malum.datagen.recipe.infusion.*;
 import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import com.sammy.malum.registry.common.util.building.*;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderLookup;
@@ -37,6 +40,7 @@ public class MalumRecipes extends VanillaRecipeProvider {
     protected void buildRecipes(RecipeOutput recipeOutput, Provider holderlookup) {
         vanillaRecipeReplacements.buildRecipes(recipeOutput);
         MalumVanillaRecipes.buildRecipes(recipeOutput);
+        SpecialRecipeBuilder.special(CodexResearchRecipe::new).save(recipeOutput, MalumMod.malumPath(CodexResearchRecipe.NAME));
         MalumWoodSetDatagen.buildRecipes(recipeOutput);
         MalumRockSetDatagen.buildRecipes(recipeOutput);
 

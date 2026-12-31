@@ -7,9 +7,11 @@ import com.sammy.malum.common.item.spirit.*;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.util.MetallicsRegistrySet;
 import net.minecraft.data.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.common.data.*;
 import team.lodestar.lodestone.modules.datagen.providers.item.LodestoneItemModelSystem;
+import team.lodestar.lodestone.modules.datagen.smith.itemmodel.ItemModelSmith;
 import team.lodestar.lodestone.modules.datagen.smith.itemmodel.data.ItemModelSystemData;
 
 import static com.sammy.malum.registry.common.MalumContent.Vanity.*;
@@ -71,6 +73,8 @@ public class MalumItemModelDatagen extends LodestoneItemModelSystem {
                 MalumContent.Gear.MALIGNANT_STRONGHOLD_HELMET, MalumContent.Gear.MALIGNANT_STRONGHOLD_CHESTPLATE, MalumContent.Gear.MALIGNANT_STRONGHOLD_LEGGINGS, MalumContent.Gear.MALIGNANT_STRONGHOLD_BOOTS);
 
         WeaponItemModelSmithTypes.LARGE_GENERATED_ITEM.act(data, MalumContent.Enscription.IRON_CROWN);
+        new ItemModelSmith((item, provider) -> provider.createGenericModel(item, ResourceLocation.withDefaultNamespace("item/generated"), ResourceLocation.withDefaultNamespace("item/paper")))
+                .act(data, MalumContent.Enscription.MYRIAD_GATEWAY_RESEARCH_NOTES);
 
         MalumItemModelSmithTypes.GENERATED_ITEM.act(data, data.allRemaining());
     }

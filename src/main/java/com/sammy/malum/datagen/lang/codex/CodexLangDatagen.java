@@ -136,6 +136,10 @@ public class CodexLangDatagen {
 
 
 
+        addEntryLang("void.myriad_gateway", "The Myriad Gateway", "A door left ajar");
+        addPages("void.myriad_gateway",
+                "Test entry\n If you can read this, the Myriad Gateway research notes were bound to this book.");
+
         addEntryLang("void.the_weeping_well", "The Weeping Well", "Gate to the unknown");
         addPages("void.the_weeping_well",
                 "I have discovered a... structure. One with implications beyond nearly anything I've found before, because the existence of this Weeping Well implies I am not the first to touch the arcana.",
