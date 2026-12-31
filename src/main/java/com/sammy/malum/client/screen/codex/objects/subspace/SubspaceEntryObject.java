@@ -69,7 +69,7 @@ public class SubspaceEntryObject extends ProgressionEntryObject {
 
     @Override
     public void additionalSetup(AbstractProgressionCodexScreen screen) {
-        storedObjects.setupEntryObjects(screen, entryStorage);
+        storedObjects.setupEntryObjects(screen, entryStorage, chapter);
     }
 
     @Override

@@ -17,6 +17,7 @@ public abstract class BookChapter implements EntryAcceptor {
     private final EntryStorage entries = new EntryStorage();
     private boolean initialized;
     private Predicate<ItemStack> unlockCondition = book -> true;
+    private int number;
 
     public BookChapter() {
     }
@@ -53,11 +54,20 @@ public abstract class BookChapter implements EntryAcceptor {
         });
     }
 
+    public BookChapter setNumber(int number) {
+        this.number = number;
+        return this;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
     public boolean isUnlocked(ItemStack book) {
         return unlockCondition.test(book);
     }
 
     public void place(AbstractProgressionCodexScreen screen, ProgressionObjectHandler handler) {
-        handler.setupEntryObjects(screen, getEntryStorage());
+        handler.setupEntryObjects(screen, getEntryStorage(), this);
     }
 }

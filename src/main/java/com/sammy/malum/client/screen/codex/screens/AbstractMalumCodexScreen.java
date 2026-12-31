@@ -1,5 +1,8 @@
 package com.sammy.malum.client.screen.codex.screens;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import com.mojang.datafixers.util.Either;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.*;
@@ -16,7 +19,7 @@ public abstract class AbstractMalumCodexScreen extends Screen {
     protected final Holder<SoundEvent> sweetenerSound;
 
     protected List<Runnable> lateRendering = new ArrayList<>();
-    protected List<Component> tooltip = new ArrayList<>();
+    protected List<Either<FormattedText, TooltipComponent>> tooltip = new ArrayList<>();
 
     protected boolean isVoidTouched;
 
@@ -64,7 +67,13 @@ public abstract class AbstractMalumCodexScreen extends Screen {
     }
 
     public void renderTooltip(List<Component> tooltip) {
-        this.tooltip = new ArrayList<>(tooltip);
+        renderTooltip(List.of(), tooltip);
+    }
+
+    public void renderTooltip(List<TooltipComponent> components, List<Component> tooltip) {
+        this.tooltip = new ArrayList<>();
+        components.forEach(c -> this.tooltip.add(Either.right(c)));
+        tooltip.forEach(c -> this.tooltip.add(Either.left(c)));
     }
 
     public void doLateRendering(GuiGraphics guiGraphics, int mouseX, int mouseY) {
@@ -72,7 +81,7 @@ public abstract class AbstractMalumCodexScreen extends Screen {
         lateRendering.clear();
 
 
-        guiGraphics.renderComponentTooltip(Minecraft.getInstance().font, tooltip, mouseX, mouseY);
+        guiGraphics.renderComponentTooltipFromElements(Minecraft.getInstance().font, tooltip, mouseX, mouseY, ItemStack.EMPTY);
         tooltip.clear();
     }
 
