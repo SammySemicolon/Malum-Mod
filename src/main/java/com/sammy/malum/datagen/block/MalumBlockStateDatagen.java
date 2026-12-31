@@ -1,5 +1,5 @@
-
 package com.sammy.malum.datagen.block;
+
 import com.sammy.malum.datagen.set.MalumCrystalSetDatagen;
 import com.sammy.malum.datagen.item.*;
 import com.sammy.malum.datagen.set.MalumPoppetrySetDatagen;
@@ -65,8 +65,10 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
                 BuildingBlocks.AERIAL_VARNISHED_TERRACOTTA, BuildingBlocks.AQUEOUS_VARNISHED_TERRACOTTA, BuildingBlocks.EARTHEN_VARNISHED_TERRACOTTA, BuildingBlocks.INFERNAL_VARNISHED_TERRACOTTA,
                 BuildingBlocks.NULL_VARNISHED_TERRACOTTA);
 
-        setTexturePath("building/stone");
-        BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::simpleBlock, this::stoneBookshelfModel, BuildingBlocks.STONE_BOOKSHELF);
+        setTexturePath("building/stoneworks/stone");
+        VariedBlockStateSmithTypes.BOOKSHELF_BLOCK.act(data, BuildingBlocks.STONE_BOOKSHELF);
+        BlockStateSmithTypes.DOOR_BLOCK.act(data, BuildingBlocks.STONE_DOOR);
+
         MalumBlockStateSmithTypes.STONE_BRIDGE_BLOCK.act(data, BuildingBlocks.STONE_BRIDGE);
 
         for (CommonStoneBuildingSet malumSet : CommonStoneBuildingSet.getMalumSets()) {
@@ -255,12 +257,6 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         if (bundle instanceof BlockBundleWithWall wall) {
             BlockStateSmithTypes.WALL_BLOCK.act(data, wall.wall);
         }
-    }
-
-    public ModelFile stoneBookshelfModel(Block block) {
-        var texture = getBlockTexture(block);
-        var stoneBricks = ResourceLocation.parse("minecraft:block/stone_bricks");
-        return models().cubeBottomTop(getBlockName(block), texture, stoneBricks, stoneBricks);
     }
 
     public ModelFile rockItemPedestalModel(Block block) {

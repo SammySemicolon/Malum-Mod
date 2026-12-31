@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_wall_side_tall",
   "textures": {
-    "wall": "malum:block/building/stone/composite_stone/composite_stone_bricks"
+    "wall": "malum:block/building/stoneworks/composite_stone/composite_stone_bricks"
   }
 }

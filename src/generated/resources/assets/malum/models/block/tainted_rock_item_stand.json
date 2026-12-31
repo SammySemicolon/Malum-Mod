@@ -1,6 +1,6 @@
 {
   "parent": "malum:block/templates/template_item_stand",
   "textures": {
-    "stand": "malum:block/building/stone/tainted_rock/tainted_rock_item_stand"
+    "stand": "malum:block/building/stoneworks/tainted_rock/tainted_rock_item_stand"
   }
 }

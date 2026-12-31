@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "malum:block/building/runewood/heavy_runewood_door_bottom",
+    "top": "malum:block/building/runewood/heavy_runewood_door_top"
+  }
+}

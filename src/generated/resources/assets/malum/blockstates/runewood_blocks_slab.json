@@ -2,58 +2,58 @@
   "variants": {
     "type=bottom,waterlogged=false": [
       {
-        "model": "malum:block/runewood_blocks_slab0"
+        "model": "malum:block/runewood_blocks_slab0_bottom"
       },
       {
-        "model": "malum:block/runewood_blocks_slab1"
+        "model": "malum:block/runewood_blocks_slab1_bottom"
       },
       {
-        "model": "malum:block/runewood_blocks_slab2"
+        "model": "malum:block/runewood_blocks_slab2_bottom"
       },
       {
-        "model": "malum:block/runewood_blocks_slab3"
+        "model": "malum:block/runewood_blocks_slab3_bottom"
       }
     ],
     "type=bottom,waterlogged=true": [
       {
-        "model": "malum:block/runewood_blocks_slab0"
+        "model": "malum:block/runewood_blocks_slab0_bottom"
       },
       {
-        "model": "malum:block/runewood_blocks_slab1"
+        "model": "malum:block/runewood_blocks_slab1_bottom"
       },
       {
-        "model": "malum:block/runewood_blocks_slab2"
+        "model": "malum:block/runewood_blocks_slab2_bottom"
       },
       {
-        "model": "malum:block/runewood_blocks_slab3"
+        "model": "malum:block/runewood_blocks_slab3_bottom"
       }
     ],
     "type=double,waterlogged=false": [
       {
-        "model": "malum:runewood_blocks0"
+        "model": "malum:block/runewood_blocks0"
       },
       {
-        "model": "malum:runewood_blocks1"
+        "model": "malum:block/runewood_blocks1"
       },
       {
-        "model": "malum:runewood_blocks2"
+        "model": "malum:block/runewood_blocks2"
       },
       {
-        "model": "malum:runewood_blocks3"
+        "model": "malum:block/runewood_blocks3"
       }
     ],
     "type=double,waterlogged=true": [
       {
-        "model": "malum:runewood_blocks0"
+        "model": "malum:block/runewood_blocks0"
       },
       {
-        "model": "malum:runewood_blocks1"
+        "model": "malum:block/runewood_blocks1"
       },
       {
-        "model": "malum:runewood_blocks2"
+        "model": "malum:block/runewood_blocks2"
       },
       {
-        "model": "malum:runewood_blocks3"
+        "model": "malum:block/runewood_blocks3"
       }
     ],
     "type=top,waterlogged=false": [

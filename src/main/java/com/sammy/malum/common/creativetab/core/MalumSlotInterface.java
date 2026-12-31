@@ -2,14 +2,12 @@ package com.sammy.malum.common.creativetab.core;
 
 import com.sammy.malum.MalumMod;
 import com.sammy.malum.common.creativetab.entry.ItemChoiceSlotStorage;
-import com.sammy.malum.common.creativetab.entry.dye.GroupedSlotIdentity;
-import com.sammy.malum.common.creativetab.entry.group.GroupSelectorButton;
+import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectorButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.inventory.Slot;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.*;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.slot.SlotIdentity;
 

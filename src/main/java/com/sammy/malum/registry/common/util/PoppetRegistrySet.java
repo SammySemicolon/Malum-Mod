@@ -1,7 +1,7 @@
 package com.sammy.malum.registry.common.util;
 
 import com.sammy.malum.common.block.curiosities.poppetry.PoppetPillowBlock;
-import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
+import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectionTracker;
 import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.block.properties.MalumBlockProperties;
 import com.sammy.malum.registry.common.util.dye.DyedVariantBundle;

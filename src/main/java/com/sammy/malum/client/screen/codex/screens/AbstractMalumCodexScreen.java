@@ -71,6 +71,7 @@ public abstract class AbstractMalumCodexScreen extends Screen {
         lateRendering.forEach(Runnable::run);
         lateRendering.clear();
 
+
         guiGraphics.renderComponentTooltip(Minecraft.getInstance().font, tooltip, mouseX, mouseY);
         tooltip.clear();
     }

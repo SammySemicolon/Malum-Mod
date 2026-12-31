@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/pressure_plate_up",
   "textures": {
-    "texture": "malum:block/building/stone/tainted_rock/tainted_rock"
+    "texture": "malum:block/building/stoneworks/tainted_rock/tainted_rock"
   }
 }

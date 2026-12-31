@@ -1,8 +1,8 @@
 package com.sammy.malum.registry.common.util.dye;
 
 import com.google.common.collect.ImmutableMap;
-import com.sammy.malum.common.creativetab.entry.dye.GroupedEntry;
-import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
+import com.sammy.malum.common.creativetab.entry.group.GroupedEntry;
+import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectionTracker;
 import com.sammy.malum.registry.common.util.MalumRegistrySet;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;

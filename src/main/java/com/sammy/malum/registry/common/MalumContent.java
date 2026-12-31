@@ -118,6 +118,7 @@ import com.sammy.malum.common.item.curiosities.weapons.scythe.SoulStainedSteelSc
 import com.sammy.malum.common.item.curiosities.weapons.staff.ErosionScepterItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.HexStaffItem;
 import com.sammy.malum.common.item.curiosities.weapons.staff.UnwindingChaosStaffItem;
+import com.sammy.malum.common.item.curiosities.weapons.wand.SoulStainedSteelWandItem;
 import com.sammy.malum.common.item.curiosities.weapons.wand.SouledIronWandItem;
 import com.sammy.malum.common.item.disc.AestheticaMusicDiscItem;
 import com.sammy.malum.common.item.disc.ArcaneElegyMusicDiscItem;
@@ -433,7 +434,7 @@ public class MalumContent {
 
         public static final BlockBlockItemHolder<Block, BlockItem> STONE_BRIDGE = registerBlock("stone_bridge", () -> new BridgeBlock(MalumStoneBlockProperties.STONE()), BridgeBlockItem::new);
         public static final BlockBlockItemHolder<Block, BlockItem> STONE_BOOKSHELF = registerBlock("stone_bookshelf", () -> new BookshelfBlock(MalumStoneBlockProperties.STONE()));
-        public static final BlockBlockItemHolder<Block, BlockItem> STONE_DOOR = registerBlock("stone_door", () -> new DoorBlock(BlockSetType.STONE, MalumStoneBlockProperties.STONE()));
+        public static final BlockBlockItemHolder<Block, BlockItem> STONE_DOOR = registerBlock("stone_door", () -> new DoorBlock(BlockSetType.STONE, MalumStoneBlockProperties.STONE().setCutout()));
 
         public static final BlockBlockItemHolder<Block, BlockItem> SACRED_SPIRITED_GLASS = registerBlock("sacred_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));
         public static final BlockBlockItemHolder<Block, BlockItem> WICKED_SPIRITED_GLASS = registerBlock("wicked_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));
@@ -713,6 +714,7 @@ public class MalumContent {
         public static final DeferredItem<Item> SOULED_IRON_HOE = register("souled_iron_hoe", MalumItemProperties::GEAR, (p) -> new MagicHoeItem(SOULED_IRON, p, 1, 4f, 1));
 
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_SCYTHE = register("soul_stained_steel_scythe", MalumItemProperties::GEAR, (p) -> new SoulStainedSteelScytheItem(SOUL_STAINED_STEEL, p, 3, 1.2f, 4, 0.5f, 1.5f));
+        public static final DeferredItem<Item> SOUL_STAINED_STEEL_WAND = register("soul_stained_steel_wand", MalumItemProperties::GEAR, (p) -> new SoulStainedSteelWandItem(SOUL_STAINED_STEEL, p, 1f, 1f, 3f, 9f, 1.5f));
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_KNIFE = register("soul_stained_steel_knife", MalumItemProperties::GEAR, FarmersDelightCompat::createSoulStainedSteelKnife);
         public static final DeferredItem<Item> SOUL_STAINED_STEEL_SWORD = register("soul_stained_steel_sword", MalumItemProperties::GEAR, (p) -> new MagicSwordItem(SOUL_STAINED_STEEL, p, 2, 1.6f, 5, 0.5f, 1f));
 

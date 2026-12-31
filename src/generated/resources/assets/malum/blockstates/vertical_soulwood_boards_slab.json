@@ -2,58 +2,58 @@
   "variants": {
     "type=bottom,waterlogged=false": [
       {
-        "model": "malum:block/vertical_soulwood_boards_slab0"
+        "model": "malum:block/vertical_soulwood_boards_slab0_bottom"
       },
       {
-        "model": "malum:block/vertical_soulwood_boards_slab1"
+        "model": "malum:block/vertical_soulwood_boards_slab1_bottom"
       },
       {
-        "model": "malum:block/vertical_soulwood_boards_slab2"
+        "model": "malum:block/vertical_soulwood_boards_slab2_bottom"
       },
       {
-        "model": "malum:block/vertical_soulwood_boards_slab3"
+        "model": "malum:block/vertical_soulwood_boards_slab3_bottom"
       }
     ],
     "type=bottom,waterlogged=true": [
       {
-        "model": "malum:block/vertical_soulwood_boards_slab0"
+        "model": "malum:block/vertical_soulwood_boards_slab0_bottom"
       },
       {
-        "model": "malum:block/vertical_soulwood_boards_slab1"
+        "model": "malum:block/vertical_soulwood_boards_slab1_bottom"
       },
       {
-        "model": "malum:block/vertical_soulwood_boards_slab2"
+        "model": "malum:block/vertical_soulwood_boards_slab2_bottom"
       },
       {
-        "model": "malum:block/vertical_soulwood_boards_slab3"
+        "model": "malum:block/vertical_soulwood_boards_slab3_bottom"
       }
     ],
     "type=double,waterlogged=false": [
       {
-        "model": "malum:vertical_soulwood_boards0"
+        "model": "malum:block/vertical_soulwood_boards0"
       },
       {
-        "model": "malum:vertical_soulwood_boards1"
+        "model": "malum:block/vertical_soulwood_boards1"
       },
       {
-        "model": "malum:vertical_soulwood_boards2"
+        "model": "malum:block/vertical_soulwood_boards2"
       },
       {
-        "model": "malum:vertical_soulwood_boards3"
+        "model": "malum:block/vertical_soulwood_boards3"
       }
     ],
     "type=double,waterlogged=true": [
       {
-        "model": "malum:vertical_soulwood_boards0"
+        "model": "malum:block/vertical_soulwood_boards0"
       },
       {
-        "model": "malum:vertical_soulwood_boards1"
+        "model": "malum:block/vertical_soulwood_boards1"
       },
       {
-        "model": "malum:vertical_soulwood_boards2"
+        "model": "malum:block/vertical_soulwood_boards2"
       },
       {
-        "model": "malum:vertical_soulwood_boards3"
+        "model": "malum:block/vertical_soulwood_boards3"
       }
     ],
     "type=top,waterlogged=false": [

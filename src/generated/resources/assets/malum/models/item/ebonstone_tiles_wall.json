@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "malum:block/building/stone/ebonstone/ebonstone_tiles"
+    "wall": "malum:block/building/stoneworks/ebonstone/ebonstone_tiles"
   }
 }

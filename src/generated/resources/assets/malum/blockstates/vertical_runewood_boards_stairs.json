@@ -1,26 +1,6 @@
 {
   "variants": {
-    "facing=east,half=bottom,shape=inner_left": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "y": 270
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "y": 270
-      }
-    ],
-    "facing=east,half=bottom,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner"
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner"
-      }
-    ],
-    "facing=east,half=bottom,shape=outer_left": [
+    "facing=east,half=bottom,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -32,7 +12,19 @@
         "y": 270
       }
     ],
-    "facing=east,half=bottom,shape=outer_right": [
+    "facing=east,half=bottom,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=east,half=bottom,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer"
       },
@@ -40,7 +32,55 @@
         "model": "malum:block/vertical_runewood_boards_stairs1_outer"
       }
     ],
-    "facing=east,half=bottom,shape=straight": [
+    "facing=east,half=bottom,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer"
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer"
+      }
+    ],
+    "facing=east,half=bottom,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=east,half=bottom,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=east,half=bottom,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner"
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner"
+      }
+    ],
+    "facing=east,half=bottom,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner"
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner"
+      }
+    ],
+    "facing=east,half=bottom,shape=straight,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0"
       },
@@ -48,33 +88,15 @@
         "model": "malum:block/vertical_runewood_boards_stairs1"
       }
     ],
-    "facing=east,half=top,shape=inner_left": [
+    "facing=east,half=bottom,shape=straight,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "x": 180
+        "model": "malum:block/vertical_runewood_boards_stairs0"
       },
       {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "x": 180
+        "model": "malum:block/vertical_runewood_boards_stairs1"
       }
     ],
-    "facing=east,half=top,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 90
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 90
-      }
-    ],
-    "facing=east,half=top,shape=outer_left": [
+    "facing=east,half=top,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -86,7 +108,19 @@
         "x": 180
       }
     ],
-    "facing=east,half=top,shape=outer_right": [
+    "facing=east,half=top,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=east,half=top,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -100,7 +134,73 @@
         "y": 90
       }
     ],
-    "facing=east,half=top,shape=straight": [
+    "facing=east,half=top,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      }
+    ],
+    "facing=east,half=top,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=east,half=top,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=east,half=top,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      }
+    ],
+    "facing=east,half=top,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      }
+    ],
+    "facing=east,half=top,shape=straight,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
@@ -112,31 +212,19 @@
         "x": 180
       }
     ],
-    "facing=north,half=bottom,shape=inner_left": [
+    "facing=east,half=top,shape=straight,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
-        "y": 180
+        "x": 180
       },
       {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs1",
         "uvlock": true,
-        "y": 180
+        "x": 180
       }
     ],
-    "facing=north,half=bottom,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "y": 270
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "y": 270
-      }
-    ],
-    "facing=north,half=bottom,shape=outer_left": [
+    "facing=north,half=bottom,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -148,7 +236,19 @@
         "y": 180
       }
     ],
-    "facing=north,half=bottom,shape=outer_right": [
+    "facing=north,half=bottom,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=north,half=bottom,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -160,7 +260,67 @@
         "y": 270
       }
     ],
-    "facing=north,half=bottom,shape=straight": [
+    "facing=north,half=bottom,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=north,half=bottom,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=north,half=bottom,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=north,half=bottom,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=north,half=bottom,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=north,half=bottom,shape=straight,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
@@ -172,33 +332,19 @@
         "y": 270
       }
     ],
-    "facing=north,half=top,shape=inner_left": [
+    "facing=north,half=bottom,shape=straight,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
-        "x": 180,
         "y": 270
       },
       {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs1",
         "uvlock": true,
-        "x": 180,
         "y": 270
       }
     ],
-    "facing=north,half=top,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "x": 180
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "x": 180
-      }
-    ],
-    "facing=north,half=top,shape=outer_left": [
+    "facing=north,half=top,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -212,7 +358,21 @@
         "y": 270
       }
     ],
-    "facing=north,half=top,shape=outer_right": [
+    "facing=north,half=top,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=north,half=top,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -224,7 +384,71 @@
         "x": 180
       }
     ],
-    "facing=north,half=top,shape=straight": [
+    "facing=north,half=top,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=north,half=top,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=north,half=top,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=north,half=top,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=north,half=top,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=north,half=top,shape=straight,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
@@ -238,27 +462,21 @@
         "y": 270
       }
     ],
-    "facing=south,half=bottom,shape=inner_left": [
+    "facing=north,half=top,shape=straight,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner"
+        "model": "malum:block/vertical_runewood_boards_stairs0",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
       },
       {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner"
+        "model": "malum:block/vertical_runewood_boards_stairs1",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
       }
     ],
-    "facing=south,half=bottom,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "y": 90
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "y": 90
-      }
-    ],
-    "facing=south,half=bottom,shape=outer_left": [
+    "facing=south,half=bottom,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer"
       },
@@ -266,7 +484,15 @@
         "model": "malum:block/vertical_runewood_boards_stairs1_outer"
       }
     ],
-    "facing=south,half=bottom,shape=outer_right": [
+    "facing=south,half=bottom,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer"
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer"
+      }
+    ],
+    "facing=south,half=bottom,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -278,7 +504,59 @@
         "y": 90
       }
     ],
-    "facing=south,half=bottom,shape=straight": [
+    "facing=south,half=bottom,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=south,half=bottom,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner"
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner"
+      }
+    ],
+    "facing=south,half=bottom,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner"
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner"
+      }
+    ],
+    "facing=south,half=bottom,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=south,half=bottom,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=south,half=bottom,shape=straight,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
@@ -290,35 +568,19 @@
         "y": 90
       }
     ],
-    "facing=south,half=top,shape=inner_left": [
+    "facing=south,half=bottom,shape=straight,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
-        "x": 180,
         "y": 90
       },
       {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs1",
         "uvlock": true,
-        "x": 180,
         "y": 90
       }
     ],
-    "facing=south,half=top,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 180
-      }
-    ],
-    "facing=south,half=top,shape=outer_left": [
+    "facing=south,half=top,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -332,7 +594,21 @@
         "y": 90
       }
     ],
-    "facing=south,half=top,shape=outer_right": [
+    "facing=south,half=top,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      }
+    ],
+    "facing=south,half=top,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -346,7 +622,77 @@
         "y": 180
       }
     ],
-    "facing=south,half=top,shape=straight": [
+    "facing=south,half=top,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "facing=south,half=top,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      }
+    ],
+    "facing=south,half=top,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 90
+      }
+    ],
+    "facing=south,half=top,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "facing=south,half=top,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "facing=south,half=top,shape=straight,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
@@ -360,31 +706,21 @@
         "y": 90
       }
     ],
-    "facing=west,half=bottom,shape=inner_left": [
+    "facing=south,half=top,shape=straight,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
+        "x": 180,
         "y": 90
       },
       {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs1",
         "uvlock": true,
+        "x": 180,
         "y": 90
       }
     ],
-    "facing=west,half=bottom,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "y": 180
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "y": 180
-      }
-    ],
-    "facing=west,half=bottom,shape=outer_left": [
+    "facing=west,half=bottom,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -396,7 +732,19 @@
         "y": 90
       }
     ],
-    "facing=west,half=bottom,shape=outer_right": [
+    "facing=west,half=bottom,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=west,half=bottom,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -408,7 +756,67 @@
         "y": 180
       }
     ],
-    "facing=west,half=bottom,shape=straight": [
+    "facing=west,half=bottom,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=west,half=bottom,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=west,half=bottom,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=west,half=bottom,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=west,half=bottom,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=west,half=bottom,shape=straight,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
@@ -420,35 +828,19 @@
         "y": 180
       }
     ],
-    "facing=west,half=top,shape=inner_left": [
+    "facing=west,half=bottom,shape=straight,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,
-        "x": 180,
         "y": 180
       },
       {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "model": "malum:block/vertical_runewood_boards_stairs1",
         "uvlock": true,
-        "x": 180,
         "y": 180
       }
     ],
-    "facing=west,half=top,shape=inner_right": [
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 270
-      },
-      {
-        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
-        "uvlock": true,
-        "x": 180,
-        "y": 270
-      }
-    ],
-    "facing=west,half=top,shape=outer_left": [
+    "facing=west,half=top,shape=inner_left,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -462,7 +854,21 @@
         "y": 180
       }
     ],
-    "facing=west,half=top,shape=outer_right": [
+    "facing=west,half=top,shape=inner_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "facing=west,half=top,shape=inner_right,waterlogged=false": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0_outer",
         "uvlock": true,
@@ -476,7 +882,91 @@
         "y": 270
       }
     ],
-    "facing=west,half=top,shape=straight": [
+    "facing=west,half=top,shape=inner_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_outer",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=west,half=top,shape=outer_left,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "facing=west,half=top,shape=outer_left,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "facing=west,half=top,shape=outer_right,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=west,half=top,shape=outer_right,waterlogged=true": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1_inner",
+        "uvlock": true,
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=west,half=top,shape=straight,waterlogged=false": [
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs0",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "malum:block/vertical_runewood_boards_stairs1",
+        "uvlock": true,
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "facing=west,half=top,shape=straight,waterlogged=true": [
       {
         "model": "malum:block/vertical_runewood_boards_stairs0",
         "uvlock": true,

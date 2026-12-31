@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_wall_side",
   "textures": {
-    "wall": "malum:block/building/stone/twisted_rock/polished_twisted_rock"
+    "wall": "malum:block/building/stoneworks/twisted_rock/polished_twisted_rock"
   }
 }

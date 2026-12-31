@@ -2,7 +2,7 @@ package com.sammy.malum.registry.common.util;
 
 import com.sammy.malum.common.block.storage.coffer.CofferBlock;
 import com.sammy.malum.common.block.storage.coffer.DyedCofferBlock;
-import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
+import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectionTracker;
 import com.sammy.malum.datagen.block.MalumBlockStateDatagen;
 import com.sammy.malum.datagen.block.MalumBlockStateSmithTypes;
 import com.sammy.malum.registry.common.MalumContent;

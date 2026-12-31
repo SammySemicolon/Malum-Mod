@@ -1,7 +1,102 @@
 {
   "variants": {
-    "": {
-      "model": "malum:block/stone_bookshelf"
-    }
+    "": [
+      {
+        "model": "malum:block/stone_bookshelf0"
+      },
+      {
+        "model": "malum:block/stone_bookshelf1"
+      },
+      {
+        "model": "malum:block/stone_bookshelf2"
+      },
+      {
+        "model": "malum:block/stone_bookshelf3"
+      },
+      {
+        "model": "malum:block/stone_bookshelf4"
+      },
+      {
+        "model": "malum:block/stone_bookshelf5"
+      },
+      {
+        "model": "malum:block/stone_bookshelf6"
+      },
+      {
+        "model": "malum:block/stone_bookshelf7"
+      },
+      {
+        "model": "malum:block/stone_bookshelf8"
+      },
+      {
+        "model": "malum:block/stone_bookshelf9"
+      },
+      {
+        "model": "malum:block/stone_bookshelf10"
+      },
+      {
+        "model": "malum:block/stone_bookshelf11"
+      },
+      {
+        "model": "malum:block/stone_bookshelf12"
+      },
+      {
+        "model": "malum:block/stone_bookshelf13"
+      },
+      {
+        "model": "malum:block/stone_bookshelf14"
+      },
+      {
+        "model": "malum:block/stone_bookshelf15"
+      },
+      {
+        "model": "malum:block/stone_bookshelf16"
+      },
+      {
+        "model": "malum:block/stone_bookshelf17"
+      },
+      {
+        "model": "malum:block/stone_bookshelf18"
+      },
+      {
+        "model": "malum:block/stone_bookshelf19"
+      },
+      {
+        "model": "malum:block/stone_bookshelf20"
+      },
+      {
+        "model": "malum:block/stone_bookshelf21"
+      },
+      {
+        "model": "malum:block/stone_bookshelf22"
+      },
+      {
+        "model": "malum:block/stone_bookshelf23"
+      },
+      {
+        "model": "malum:block/stone_bookshelf24"
+      },
+      {
+        "model": "malum:block/stone_bookshelf25"
+      },
+      {
+        "model": "malum:block/stone_bookshelf26"
+      },
+      {
+        "model": "malum:block/stone_bookshelf27"
+      },
+      {
+        "model": "malum:block/stone_bookshelf28"
+      },
+      {
+        "model": "malum:block/stone_bookshelf29"
+      },
+      {
+        "model": "malum:block/stone_bookshelf30"
+      },
+      {
+        "model": "malum:block/stone_bookshelf31"
+      }
+    ]
   }
 }

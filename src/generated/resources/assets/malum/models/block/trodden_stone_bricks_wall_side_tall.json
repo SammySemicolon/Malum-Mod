@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_wall_side_tall",
   "textures": {
-    "wall": "malum:block/building/stone/trodden_stone/trodden_stone_bricks"
+    "wall": "malum:block/building/stoneworks/trodden_stone/trodden_stone_bricks"
   }
 }

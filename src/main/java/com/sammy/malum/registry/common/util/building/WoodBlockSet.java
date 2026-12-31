@@ -203,6 +203,10 @@ public class WoodBlockSet extends MalumRegistrySet {
         BlockStateSmithTypes.BUTTON_BLOCK.act(data, button);
         BlockStateSmithTypes.PRESSURE_PLATE_BLOCK.act(data, pressurePlate);
 
+        BlockStateSmithTypes.DOOR_BLOCK.act(data, door, heavyDoor);
+        BlockStateSmithTypes.TRAPDOOR_BLOCK.act(data, trapdoor, heavyTrapdoor);
+
+
 //        MalumBlockStateSmithTypes.COLUMN.act(data, beam);
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, provider::simpleBlock, provider.models()::cubeBottomTop, steps);
 

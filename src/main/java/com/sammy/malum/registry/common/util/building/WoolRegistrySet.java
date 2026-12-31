@@ -2,7 +2,7 @@ package com.sammy.malum.registry.common.util.building;
 
 import com.google.common.base.*;
 import com.sammy.malum.common.block.building.banner.alchemized.AlchemizedBannerBlock;
-import com.sammy.malum.common.creativetab.entry.group.GroupSelectionTracker;
+import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectionTracker;
 import com.sammy.malum.datagen.block.MalumBlockStateDatagen;
 import com.sammy.malum.datagen.block.MalumBlockStateSmithTypes;
 import com.sammy.malum.registry.common.MalumContent;

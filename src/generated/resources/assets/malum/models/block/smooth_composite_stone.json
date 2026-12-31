@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "malum:block/building/stone/composite_stone/smooth_composite_stone"
+    "all": "malum:block/building/stoneworks/composite_stone/smooth_composite_stone"
   }
 }

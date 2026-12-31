@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "bottom": "malum:block/building/stone/trodden_stone/trodden_stone_mosaic",
-    "side": "malum:block/building/stone/trodden_stone/cut_trodden_stone",
-    "top": "malum:block/building/stone/trodden_stone/polished_trodden_stone"
+    "bottom": "malum:block/building/stoneworks/trodden_stone/trodden_stone_mosaic",
+    "side": "malum:block/building/stoneworks/trodden_stone/cut_trodden_stone",
+    "top": "malum:block/building/stoneworks/trodden_stone/polished_trodden_stone"
   }
 }

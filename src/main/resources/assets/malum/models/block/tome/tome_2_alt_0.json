@@ -1,0 +1,52 @@
+{
+	"textures": {
+		"particle": "malum:block/enscription/tome/tome_back_0",
+		"back_0": "malum:block/enscription/tome/tome_back_0",
+		"front_0": "malum:block/enscription/tome/tome_front_0",
+		"side_0": "malum:block/enscription/tome/tome_side_0",
+		"top_0": "malum:block/enscription/tome/tome_top_0",
+		"back_1": "malum:block/enscription/tome/tome_back_1",
+		"front_1": "malum:block/enscription/tome/tome_front_1",
+		"side_1": "malum:block/enscription/tome/tome_side_1",
+		"back_2": "malum:block/enscription/tome/tome_back_2",
+		"front_2": "malum:block/enscription/tome/tome_front_2",
+		"side_2": "malum:block/enscription/tome/tome_side_2",
+		"top_2": "malum:block/enscription/tome/tome_top_2"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 4, 16],
+			"faces": {
+				"north": {"uv": [0, 12, 16, 16], "texture": "#front_0"},
+				"east": {"uv": [16, 12, 0, 16], "texture": "#side_0"},
+				"south": {"uv": [0, 12, 16, 16], "texture": "#back_0"},
+				"west": {"uv": [0, 12, 16, 16], "texture": "#side_0"},
+				"down": {"uv": [16, 0, 0, 16], "texture": "#top_0"}
+			}
+		},
+		{
+			"from": [0, 4, 0],
+			"to": [16, 8, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 4, 0]},
+			"faces": {
+				"north": {"uv": [16, 8, 0, 12], "texture": "#back_1"},
+				"east": {"uv": [0, 8, 16, 12], "texture": "#side_1"},
+				"south": {"uv": [0, 8, 16, 12], "texture": "#front_1"},
+				"west": {"uv": [16, 8, 0, 12], "texture": "#side_1"}
+			}
+		},
+		{
+			"from": [0, 8, 0],
+			"to": [16, 12, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 8, 0]},
+			"faces": {
+				"north": {"uv": [0, 4, 16, 8], "texture": "#side_2"},
+				"east": {"uv": [0, 4, 16, 8], "texture": "#front_2"},
+				"south": {"uv": [16, 4, 0, 8], "texture": "#side_2"},
+				"west": {"uv": [16, 4, 0, 8], "texture": "#back_2"},
+				"up": {"uv": [16, 0, 0, 16], "rotation": 270, "texture": "#top_2"}
+			}
+		}
+	]
+}

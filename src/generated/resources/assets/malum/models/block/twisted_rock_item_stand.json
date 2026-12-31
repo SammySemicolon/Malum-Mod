@@ -1,6 +1,6 @@
 {
   "parent": "malum:block/templates/template_item_stand",
   "textures": {
-    "stand": "malum:block/building/stone/twisted_rock/twisted_rock_item_stand"
+    "stand": "malum:block/building/stoneworks/twisted_rock/twisted_rock_item_stand"
   }
 }

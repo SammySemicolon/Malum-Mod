@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/slab",
   "textures": {
-    "bottom": "malum:block/building/stone/trodden_stone/polished_trodden_stone",
-    "side": "malum:block/building/stone/trodden_stone/polished_trodden_stone",
-    "top": "malum:block/building/stone/trodden_stone/polished_trodden_stone"
+    "bottom": "malum:block/building/stoneworks/trodden_stone/polished_trodden_stone",
+    "side": "malum:block/building/stoneworks/trodden_stone/polished_trodden_stone",
+    "top": "malum:block/building/stoneworks/trodden_stone/polished_trodden_stone"
   }
 }

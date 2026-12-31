@@ -2,46 +2,46 @@
   "variants": {
     "type=bottom,waterlogged=false": [
       {
-        "model": "malum:block/soulwood_planks_slab0"
+        "model": "malum:block/soulwood_planks_slab0_bottom"
       },
       {
-        "model": "malum:block/soulwood_planks_slab1"
+        "model": "malum:block/soulwood_planks_slab1_bottom"
       },
       {
-        "model": "malum:block/soulwood_planks_slab2"
+        "model": "malum:block/soulwood_planks_slab2_bottom"
       }
     ],
     "type=bottom,waterlogged=true": [
       {
-        "model": "malum:block/soulwood_planks_slab0"
+        "model": "malum:block/soulwood_planks_slab0_bottom"
       },
       {
-        "model": "malum:block/soulwood_planks_slab1"
+        "model": "malum:block/soulwood_planks_slab1_bottom"
       },
       {
-        "model": "malum:block/soulwood_planks_slab2"
+        "model": "malum:block/soulwood_planks_slab2_bottom"
       }
     ],
     "type=double,waterlogged=false": [
       {
-        "model": "malum:soulwood_planks0"
+        "model": "malum:block/soulwood_planks0"
       },
       {
-        "model": "malum:soulwood_planks1"
+        "model": "malum:block/soulwood_planks1"
       },
       {
-        "model": "malum:soulwood_planks2"
+        "model": "malum:block/soulwood_planks2"
       }
     ],
     "type=double,waterlogged=true": [
       {
-        "model": "malum:soulwood_planks0"
+        "model": "malum:block/soulwood_planks0"
       },
       {
-        "model": "malum:soulwood_planks1"
+        "model": "malum:block/soulwood_planks1"
       },
       {
-        "model": "malum:soulwood_planks2"
+        "model": "malum:block/soulwood_planks2"
       }
     ],
     "type=top,waterlogged=false": [

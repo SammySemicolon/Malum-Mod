@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "malum:block/building/stone/composite_stone/composite_stone_bricks"
+    "wall": "malum:block/building/stoneworks/composite_stone/composite_stone_bricks"
   }
 }

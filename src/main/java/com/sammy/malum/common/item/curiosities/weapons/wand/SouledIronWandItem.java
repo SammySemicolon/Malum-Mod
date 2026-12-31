@@ -20,7 +20,7 @@ import team.lodestar.wayward_attributes.core.registry.WaywardAttributeTypes;
 import static com.sammy.malum.registry.common.MalumBaseItemAttributes.*;
 import static team.lodestar.wayward_attributes.core.registry.WaywardBaseItemAttributes.*;
 
-public class SouledIronWandItem extends AbstractWandItem{
+public class SouledIronWandItem extends AbstractWandItem {
 
     public SouledIronWandItem(Tier tier, LodestoneItemProperties properties, float attackDamage, float attackSpeed, float magicDamage, float spellCapacity, float spellRecoveryRate) {
         super(tier, properties.attributes(b -> b.setValue(MAGIC_DAMAGE, magicDamage).setValue(WAND_SPELL_CAPACITY, spellCapacity).setValue(WAND_SPELL_RECOVERY_RATE, spellRecoveryRate)), attackDamage, attackSpeed);

@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "malum:block/building/stone/igneous_rock/igneous_rock_pillar_top",
-    "side": "malum:block/building/stone/igneous_rock/igneous_rock_pillar"
+    "end": "malum:block/building/stoneworks/igneous_rock/igneous_rock_pillar_top",
+    "side": "malum:block/building/stoneworks/igneous_rock/igneous_rock_pillar"
   }
 }

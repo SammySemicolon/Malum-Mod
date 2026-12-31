@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "malum:block/building/stone/twisted_rock/polished_twisted_rock"
+    "all": "malum:block/building/stoneworks/twisted_rock/polished_twisted_rock"
   }
 }

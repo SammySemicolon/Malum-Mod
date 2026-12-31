@@ -2,7 +2,12 @@ package com.sammy.malum.common.creativetab;
 
 import com.sammy.malum.common.creativetab.entry.ItemChoiceEntry;
 import com.sammy.malum.common.creativetab.core.AbstractMalumCreativeTab;
+import com.sammy.malum.common.creativetab.entry.group.GroupedEntry;
+import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectionTracker;
 import com.sammy.malum.registry.common.*;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CategorizedBuilder;
 
 import static com.sammy.malum.registry.common.MalumContent.*;
@@ -68,6 +73,10 @@ public class MalumAncientSorceryTab extends AbstractMalumCreativeTab {
 //                                Gear.SOUL_STAINED_STEEL_CHESTPLATE,
 //                                Gear.SOUL_STAINED_STEEL_LEGGINGS,
 //                                Gear.SOUL_STAINED_STEEL_BOOTS,
+
+                GroupSelectionTracker<ItemLike> gearMaterialTracker = GroupSelectionTracker.itemCategories(
+                        Materials.SOULED_IRON_INGOT, Materials.SOUL_STAINED_STEEL_INGOT
+                );
 
                 createCategory("gear_and_trinkets")
                         .addItems(

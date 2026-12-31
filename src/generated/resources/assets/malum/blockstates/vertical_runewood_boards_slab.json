@@ -2,34 +2,34 @@
   "variants": {
     "type=bottom,waterlogged=false": [
       {
-        "model": "malum:block/vertical_runewood_boards_slab0"
+        "model": "malum:block/vertical_runewood_boards_slab0_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_boards_slab1"
+        "model": "malum:block/vertical_runewood_boards_slab1_bottom"
       }
     ],
     "type=bottom,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_boards_slab0"
+        "model": "malum:block/vertical_runewood_boards_slab0_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_boards_slab1"
+        "model": "malum:block/vertical_runewood_boards_slab1_bottom"
       }
     ],
     "type=double,waterlogged=false": [
       {
-        "model": "malum:vertical_runewood_boards0"
+        "model": "malum:block/vertical_runewood_boards0"
       },
       {
-        "model": "malum:vertical_runewood_boards1"
+        "model": "malum:block/vertical_runewood_boards1"
       }
     ],
     "type=double,waterlogged=true": [
       {
-        "model": "malum:vertical_runewood_boards0"
+        "model": "malum:block/vertical_runewood_boards0"
       },
       {
-        "model": "malum:vertical_runewood_boards1"
+        "model": "malum:block/vertical_runewood_boards1"
       }
     ],
     "type=top,waterlogged=false": [

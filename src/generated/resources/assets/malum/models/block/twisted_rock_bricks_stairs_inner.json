@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/inner_stairs",
   "textures": {
-    "bottom": "malum:block/building/stone/twisted_rock/twisted_rock_bricks",
-    "side": "malum:block/building/stone/twisted_rock/twisted_rock_bricks",
-    "top": "malum:block/building/stone/twisted_rock/twisted_rock_bricks"
+    "bottom": "malum:block/building/stoneworks/twisted_rock/twisted_rock_bricks",
+    "side": "malum:block/building/stoneworks/twisted_rock/twisted_rock_bricks",
+    "top": "malum:block/building/stoneworks/twisted_rock/twisted_rock_bricks"
   }
 }

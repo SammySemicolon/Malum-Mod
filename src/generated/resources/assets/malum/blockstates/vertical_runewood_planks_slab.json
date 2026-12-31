@@ -2,58 +2,58 @@
   "variants": {
     "type=bottom,waterlogged=false": [
       {
-        "model": "malum:block/vertical_runewood_planks_slab0"
+        "model": "malum:block/vertical_runewood_planks_slab0_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_planks_slab1"
+        "model": "malum:block/vertical_runewood_planks_slab1_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_planks_slab2"
+        "model": "malum:block/vertical_runewood_planks_slab2_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_planks_slab3"
+        "model": "malum:block/vertical_runewood_planks_slab3_bottom"
       }
     ],
     "type=bottom,waterlogged=true": [
       {
-        "model": "malum:block/vertical_runewood_planks_slab0"
+        "model": "malum:block/vertical_runewood_planks_slab0_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_planks_slab1"
+        "model": "malum:block/vertical_runewood_planks_slab1_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_planks_slab2"
+        "model": "malum:block/vertical_runewood_planks_slab2_bottom"
       },
       {
-        "model": "malum:block/vertical_runewood_planks_slab3"
+        "model": "malum:block/vertical_runewood_planks_slab3_bottom"
       }
     ],
     "type=double,waterlogged=false": [
       {
-        "model": "malum:vertical_runewood_planks0"
+        "model": "malum:block/vertical_runewood_planks0"
       },
       {
-        "model": "malum:vertical_runewood_planks1"
+        "model": "malum:block/vertical_runewood_planks1"
       },
       {
-        "model": "malum:vertical_runewood_planks2"
+        "model": "malum:block/vertical_runewood_planks2"
       },
       {
-        "model": "malum:vertical_runewood_planks3"
+        "model": "malum:block/vertical_runewood_planks3"
       }
     ],
     "type=double,waterlogged=true": [
       {
-        "model": "malum:vertical_runewood_planks0"
+        "model": "malum:block/vertical_runewood_planks0"
       },
       {
-        "model": "malum:vertical_runewood_planks1"
+        "model": "malum:block/vertical_runewood_planks1"
       },
       {
-        "model": "malum:vertical_runewood_planks2"
+        "model": "malum:block/vertical_runewood_planks2"
       },
       {
-        "model": "malum:vertical_runewood_planks3"
+        "model": "malum:block/vertical_runewood_planks3"
       }
     ],
     "type=top,waterlogged=false": [

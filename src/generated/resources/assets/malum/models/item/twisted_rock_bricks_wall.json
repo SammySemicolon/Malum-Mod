@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "malum:block/building/stone/twisted_rock/twisted_rock_bricks"
+    "wall": "malum:block/building/stoneworks/twisted_rock/twisted_rock_bricks"
   }
 }
