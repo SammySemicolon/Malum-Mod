@@ -17,6 +17,12 @@ public class PlacedBookEntryBuilder extends BookEntryBuilder {
         this.y = y;
     }
 
+    @Override
+    public PlacedBookEntryBuilder setNumber(int number) {
+        super.setNumber(number);
+        return this;
+    }
+
     public PlacedBookEntryBuilder setIcon(DisplayedGizmo icon) {
         this.icon = icon;
         return this;

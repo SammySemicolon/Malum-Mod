@@ -32,13 +32,12 @@ public abstract class DisplayedGizmo {
         }
         renderDecals(screen, holder, guiGraphics, x, y, mouseX, mouseY, partialTicks);
         if (holder.showTooltip() && isHoveredOver) {
-            var tooltip = new ArrayList<Component>();
-            var builder = new GizmoTooltipBuilder(tooltip);
+            var builder = new GizmoTooltipBuilder();
             holder.addGizmoTooltip(builder);
-            if (tooltip.isEmpty()) {
+            if (builder.isEmpty()) {
                 gatherTooltip(holder, builder);
             }
-            screen.renderTooltip(tooltip);
+            screen.renderTooltip(builder.components(), builder.tooltip());
         }
         resetValues();
     }

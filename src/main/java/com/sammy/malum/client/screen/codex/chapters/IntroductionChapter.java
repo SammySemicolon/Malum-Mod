@@ -33,11 +33,14 @@ public class IntroductionChapter extends BookChapter {
 
     @Override
     public void init() {
+        setNumber(1);
+
         var soulShard = DisplayedTexture.texture(CodexIconRenderer.create("soul_shard", 16, 16));
         var overworld = DisplayedTexture.texture(CodexIconRenderer.create("overworld", 16, 16));
         var creatureCores = DisplayedTexture.texture(CodexIconRenderer.create("core_keeping", 16, 16));
 
         var introduction = addEntry("introduction", 0, 0)
+                .setNumber(1)
                 .setIcon(item(ENCYCLOPEDIA_ARCANA))
                 .setDesign(EntryWidgetDesign.LARGE)
                 .addPage(headlineTextGizmo("introduction", item(ENCYCLOPEDIA_ARCANA)))
@@ -47,6 +50,7 @@ public class IntroductionChapter extends BookChapter {
                 .addPage(text("introduction.5"));
 
         var spiritCrystals = addEntry("spirit_crystals", 1, 1)
+                .setNumber(2)
                 .setIcon(soulShard)
                 .setDesign(EntryWidgetDesign.SMALL)
                 .addPage(headlineTextGizmo("spirit_crystals", soulShard))
