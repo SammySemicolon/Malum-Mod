@@ -1,0 +1,392 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_0_0"
+        },
+        {
+          "model": "malum:block/tome_0_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_0_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_0_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_0_1"
+        },
+        {
+          "model": "malum:block/tome_0_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_0_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_0_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_0_2"
+        },
+        {
+          "model": "malum:block/tome_0_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_0_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_0_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_0_3"
+        },
+        {
+          "model": "malum:block/tome_0_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_0_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_0_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_0_4"
+        },
+        {
+          "model": "malum:block/tome_0_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_0_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_0_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_0_5"
+        },
+        {
+          "model": "malum:block/tome_0_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_0_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_0_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "0|1|2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_1_0"
+        },
+        {
+          "model": "malum:block/tome_1_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_1_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_1_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_1_1"
+        },
+        {
+          "model": "malum:block/tome_1_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_1_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_1_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_1_2"
+        },
+        {
+          "model": "malum:block/tome_1_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_1_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_1_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_1_3"
+        },
+        {
+          "model": "malum:block/tome_1_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_1_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_1_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_1_4"
+        },
+        {
+          "model": "malum:block/tome_1_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_1_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_1_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_1_5"
+        },
+        {
+          "model": "malum:block/tome_1_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_1_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_1_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "1|2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_2_0"
+        },
+        {
+          "model": "malum:block/tome_2_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_2_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_2_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_2_1"
+        },
+        {
+          "model": "malum:block/tome_2_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_2_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_2_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_2_2"
+        },
+        {
+          "model": "malum:block/tome_2_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_2_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_2_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_2_3"
+        },
+        {
+          "model": "malum:block/tome_2_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_2_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_2_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_2_4"
+        },
+        {
+          "model": "malum:block/tome_2_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_2_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_2_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_2_5"
+        },
+        {
+          "model": "malum:block/tome_2_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_2_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_2_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_3_0"
+        },
+        {
+          "model": "malum:block/tome_3_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_3_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_3_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_3_1"
+        },
+        {
+          "model": "malum:block/tome_3_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_3_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_3_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_3_2"
+        },
+        {
+          "model": "malum:block/tome_3_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_3_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_3_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_3_3"
+        },
+        {
+          "model": "malum:block/tome_3_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_3_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_3_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_3_4"
+        },
+        {
+          "model": "malum:block/tome_3_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_3_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_3_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_3_5"
+        },
+        {
+          "model": "malum:block/tome_3_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_3_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_3_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "3"
+      }
+    }
+  ]
+}

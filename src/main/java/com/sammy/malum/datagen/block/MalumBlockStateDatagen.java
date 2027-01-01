@@ -66,10 +66,14 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
                 BuildingBlocks.NULL_VARNISHED_TERRACOTTA);
 
         setTexturePath("building/stoneworks/stone");
-        VariedBlockStateSmithTypes.BOOKSHELF_BLOCK.act(data, BuildingBlocks.STONE_BOOKSHELF);
-        BlockStateSmithTypes.DOOR_BLOCK.act(data, BuildingBlocks.STONE_DOOR);
-
         MalumBlockStateSmithTypes.STONE_BRIDGE_BLOCK.act(data, BuildingBlocks.STONE_BRIDGE);
+        BlockStateSmithTypes.DOOR_BLOCK.act(data, BuildingBlocks.STONE_DOOR);
+        setTexturePath("building/stoneworks/stone/bookshelf");
+        VariedBlockStateSmithTypes.BOOKSHELF_BLOCK.act(data, BuildingBlocks.STONE_BOOKSHELF);
+
+        setTexturePath("building/tome");
+        MalumBlockStateSmithTypes.TOME.act(data, BuildingBlocks.TOME);
+
 
         for (CommonStoneBuildingSet malumSet : CommonStoneBuildingSet.getMalumSets()) {
             malumSet.addBlockStates(this, data);
@@ -206,7 +210,7 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, this::directionalBlock, models()::cubeBottomTop, Enscription.FLESHBULB);
         MalumBlockStateSmithTypes.WRITHING_FLESH.act(data, Enscription.WRITHING_FLESH);
 
-        setTexturePath("enscription/dungeon");
+        setTexturePath("enscription");
         BlockStateSmithTypes.CUSTOM_MODEL.act(data, BLOCK_MODEL_ITEM, this::horizontalBlock, models()::predefinedModel, Enscription.MYRIAD_GATEWAY, Enscription.MEDITATING_EFFIGY);
 
         setTexturePath("");

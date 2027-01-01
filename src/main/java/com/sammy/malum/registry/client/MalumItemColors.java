@@ -18,7 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import team.lodestar.lodestone.modules.toolkit.item.LodestoneArmorItem;
 
 public class MalumItemColors {
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+
     public static void addItemProperties(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             MalumContent.ITEMS.getEntries().stream().filter(r -> r.get() instanceof LodestoneArmorItem).forEach(armor ->
@@ -51,7 +51,6 @@ public class MalumItemColors {
         });
     }
 
-    @SubscribeEvent
     public static void setItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((s, c) -> switch (c) {
                     case 2 -> EtherItem.getSecondaryColor(s);

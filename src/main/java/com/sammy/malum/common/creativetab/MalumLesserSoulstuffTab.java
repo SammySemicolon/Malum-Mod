@@ -4,6 +4,7 @@ import com.sammy.malum.common.block.building.banner.soulwoven.SoulwovenBannerBlo
 import com.sammy.malum.common.creativetab.core.AbstractMalumCreativeTab;
 import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectionTracker;
 import com.sammy.malum.common.creativetab.entry.group.selector.GroupSelectorEntry;
+import com.sammy.malum.registry.common.MalumContent;
 import com.sammy.malum.registry.common.util.building.CommonStoneBuildingSet;
 import com.sammy.malum.registry.common.util.building.WoolRegistrySet;
 import team.lodestar.lodestone.modules.toolkit.creative_tab.CategorizedBuilder;
@@ -19,9 +20,15 @@ public class MalumLesserSoulstuffTab extends AbstractMalumCreativeTab {
         public void buildCategories() {
                 var dyeHandler = GroupSelectionTracker.dyeHandler();
 
+
                 createCategory("souled_silks")
                         .addEntries(GroupSelectorEntry.createSelector(dyeHandler))
                         .addItems(b -> WoolRegistrySet.addWools(dyeHandler, b))
+                        .bake();
+
+                createCategory("stoneworks")
+                        .addEntries(GroupSelectorEntry.createSelector(dyeHandler))
+                        .addItems(CommonStoneBuildingSet::addCommonRock)
                         .bake();
 
                 createCategory("soulstuff")
@@ -48,9 +55,6 @@ public class MalumLesserSoulstuffTab extends AbstractMalumCreativeTab {
                                 BuildingBlocks.NULL_VARNISHED_TERRACOTTA
                         ).nextLine()
                         .addItems(SoulwovenBannerBlockItem::addBannerPatterns)
-                        .bake();
-                createCategory("common_rock")
-                        .addItems(CommonStoneBuildingSet::addCommonRock)
                         .bake();
 
                 createCategory("ether")

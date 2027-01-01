@@ -1,0 +1,9 @@
+{
+  "parent": "malum:block/tome/tome_1",
+  "textures": {
+    "back": "malum:block/building/tome/tome_back_2",
+    "front": "malum:block/building/tome/tome_front_2",
+    "side": "malum:block/building/tome/tome_side_2",
+    "top": "malum:block/building/tome/tome_top_2"
+  }
+}

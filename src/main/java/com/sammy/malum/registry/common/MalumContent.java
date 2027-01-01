@@ -438,6 +438,8 @@ public class MalumContent {
         public static final BlockBlockItemHolder<Block, BlockItem> STONE_BOOKSHELF = registerBlock("stone_bookshelf", () -> new BookshelfBlock(MalumStoneBlockProperties.STONE()));
         public static final BlockBlockItemHolder<Block, BlockItem> STONE_DOOR = registerBlock("stone_door", () -> new DoorBlock(BlockSetType.STONE, MalumStoneBlockProperties.STONE().setCutout()));
 
+        public static final BlockBlockItemHolder<Block, BlockItem> TOME = registerBlock("tome", () -> new TomeBlock(MalumBlockProperties.TOME()));
+
         public static final BlockBlockItemHolder<Block, BlockItem> SACRED_SPIRITED_GLASS = registerBlock("sacred_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));
         public static final BlockBlockItemHolder<Block, BlockItem> WICKED_SPIRITED_GLASS = registerBlock("wicked_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));
         public static final BlockBlockItemHolder<Block, BlockItem> ARCANE_SPIRITED_GLASS = registerBlock("arcane_spirited_glass", () -> new SpiritedGlassBlock(SPIRITED_GLASS()));

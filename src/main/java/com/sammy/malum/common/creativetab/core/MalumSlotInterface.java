@@ -66,7 +66,7 @@ public class MalumSlotInterface extends CreativeTabSlotInterface {
 
     @Override
     public boolean renderSlotHighlight(CreativeModeInventoryScreen screen, GuiGraphics guiGraphics, CategorizedCreativeTab tab, SlotIdentity identity, int x, int y) {
-        if (identity != null && identity.getDisplayedItem().isEmpty()) {
+        if (identity == null || identity.getDisplayedItem().isEmpty()) {
             return true;
         }
         return super.renderSlotHighlight(screen, guiGraphics, tab, identity, x, y);

@@ -1,6 +1,7 @@
 package com.sammy.malum.client.events;
 
 import com.sammy.malum.MalumMod;
+import com.sammy.malum.client.model.block.TomeMultiPartModel;
 import com.sammy.malum.client.renderer.*;
 import com.sammy.malum.client.renderer.renderpass.ParallelWorldRenderer;
 import com.sammy.malum.client.screen.overlay.ScryglassGuiOverlay;
@@ -24,7 +25,6 @@ import team.lodestar.lodestone.systems.rendering.renderpass.RenderPassHandler;
 @EventBusSubscriber(value = Dist.CLIENT, modid = MalumMod.MALUM)
 public class ClientSetupHandler {
 
-
     @SubscribeEvent
     public static void registerExtras(FMLClientSetupEvent event) {
         MalumHiddenTags.registerHiddenTags();
@@ -34,6 +34,7 @@ public class ClientSetupHandler {
     public static void addItemProperties(FMLClientSetupEvent event) {
         MalumItemColors.addItemProperties(event);
     }
+
 
     @SubscribeEvent
     public static void setItemColors(RegisterColorHandlersEvent.Item event) {
@@ -97,7 +98,7 @@ public class ClientSetupHandler {
 
     @SubscribeEvent
     public static void registerParticleFactory(RegisterParticleProvidersEvent event) {
-        MalumParticles.registerParticleFactory(event);
+        MalumParticles.ClientOnly.registerParticleFactory(event);
         MalumScreenParticles.registerParticleFactory(event);
     }
 

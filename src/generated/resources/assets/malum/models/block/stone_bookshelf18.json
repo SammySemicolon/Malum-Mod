@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "malum:block/building/stoneworks/stone/stone_bookshelf_end",
-    "side": "malum:block/building/stoneworks/stone/stone_bookshelf18"
+    "end": "malum:block/building/stoneworks/stone/bookshelf/stone_bookshelf_end",
+    "side": "malum:block/building/stoneworks/stone/bookshelf/stone_bookshelf18"
   }
 }

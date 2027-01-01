@@ -29,7 +29,8 @@
     "client.ItemInHandLayerMixin",
     "client.ItemInHandRendererMixin",
     "client.LocalPlayerMixin",
-    "client.MinecraftMixin"
+    "client.MinecraftMixin",
+    "client.MultiPartMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,5 +1,6 @@
 package com.sammy.malum.common.creativetab.entry.group.selector;
 
+import com.sammy.malum.registry.common.util.building.CommonStoneBuildingSet;
 import com.sammy.malum.registry.common.util.dye.OrderedDyeLookup;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;

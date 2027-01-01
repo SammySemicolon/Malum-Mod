@@ -102,7 +102,7 @@ public class VariedBlockStateSmithTypes {
         void writeModel(LodestoneBlockStateSystem provider, ConfiguredModel.Builder<?> builder, BlockState state, ResourceLocation texture, String modelName);
     }
 
-    //TODO: make walls work with this whole system
+    //TODO: make walls work with this whole system we now have here
     public static void variedWallBlock(WallBlock block, LodestoneBlockStateSystem provider) {
         var name = provider.getBlockName(block);
         var baseTextureName = name.replace("_wall", "");

@@ -126,4 +126,13 @@ public class MalumBlockProperties {
                 .sound(SoundType.WOOL)
                 .ignitedByLava();
     }
+
+    public static LodestoneBlockProperties TOME() {
+        return new LodestoneBlockProperties()
+                .mapColor(DyeColor.BROWN)
+                .instrument(NoteBlockInstrument.GUITAR)
+                .strength(0.4F)
+                .sound(SoundType.WOOL)
+                .ignitedByLava();
+    }
 }

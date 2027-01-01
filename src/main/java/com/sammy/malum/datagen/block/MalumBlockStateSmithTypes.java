@@ -1,8 +1,10 @@
 package com.sammy.malum.datagen.block;
 
 import com.sammy.malum.*;
+import com.sammy.malum.client.model.block.TomeMultiPartModel;
 import com.sammy.malum.common.block.blight.*;
 import com.sammy.malum.common.block.blight.scarstone.*;
+import com.sammy.malum.common.block.building.TomeBlock;
 import com.sammy.malum.common.block.building.bridge.BridgeBlock;
 import com.sammy.malum.common.block.building.banner.MalumBannerBlock;
 import com.sammy.malum.common.block.curiosities.artifice.elemental.aerial.GustIgniterBlock;
@@ -27,7 +29,6 @@ import com.sammy.malum.common.block.storage.coffer.DyedCofferBlock;
 import com.sammy.malum.datagen.item.MalumItemModelSmithTypes;
 import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.neoforged.neoforge.client.model.generators.*;
@@ -38,6 +39,7 @@ import team.lodestar.lodestone.modules.datagen.smith.blockstate.BlockStateSmith;
 
 import java.util.HashMap;
 import java.util.function.Function;
+import java.util.stream.IntStream;
 
 import static com.sammy.malum.MalumMod.malumPath;
 
@@ -90,13 +92,52 @@ public class MalumBlockStateSmithTypes {
                 var id = name + "_" + index;
                 var side = provider.getBlockTexture(name + "_" + index);
 
-                usedModel = provider.models().withExistingParent(id, malumPath(modelPath.replace("%s", String.valueOf(index)))).texture("top", top).texture("side", side).texture("bottom", bottom);
+                var parent = malumPath(modelPath.replace("%s", String.valueOf(index)));
+                usedModel = provider.models().withExistingParent(id, parent).texture("top", top).texture("side", side).texture("bottom", bottom);
             }
 
             return ConfiguredModel.builder().modelFile(usedModel)
                     .rotationY(axis.equals(Direction.Axis.X) ? 90 : 0)
                     .build();
         });
+    });
+
+    public static BlockStateSmith<TomeBlock> TOME = new BlockStateSmith<>(TomeBlock.class, (block, provider) -> {
+        var name = provider.getBlockName(block);
+        var builder = provider.getMultipartBuilder(block);
+        var models = provider.models();
+
+        for (int i = 0; i < 4; i++) {
+            var part = builder.part();
+
+            var parent = malumPath("block/tome/tome_" + i);
+
+            var validValues = IntStream.rangeClosed(i, 3).boxed().toArray(Integer[]::new);
+            for (int j = 0; j < 6; j++) {
+                var model = models.withExistingParent(name + "_" + i + "_" + j, parent);
+
+                var front = provider.getBlockTexture(name + "_front_" + j);
+                var side = provider.getBlockTexture(name + "_side_" + j);
+                var back = provider.getBlockTexture(name + "_back_" + j);
+                var top = provider.getBlockTexture(name + "_top_" + j);
+                model.texture("front", front);
+                model.texture("side", side);
+                model.texture("back", back);
+                model.texture("top", top);
+                for (int k = 0; k < 4; k++) {
+                    int rotation = k * 90;
+
+                    part.modelFile(model).rotationY(rotation);
+                    if (k != 3) {
+                        part = part.nextModel();
+                    }
+                }
+                if (j != 5) {
+                    part = part.nextModel();
+                }
+            }
+            part.addModel().condition(TomeBlock.BOOKS, validValues).end();
+        }
     });
 
     public static BlockStateSmith<Block> SOULSTONE_BUD = new BlockStateSmith<>(Block.class, ItemModelSmithTypes.GENERATED_ITEM, (block, provider) -> {
