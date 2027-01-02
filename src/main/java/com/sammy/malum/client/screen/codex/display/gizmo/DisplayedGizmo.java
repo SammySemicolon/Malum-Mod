@@ -3,10 +3,8 @@ package com.sammy.malum.client.screen.codex.display.gizmo;
 import com.sammy.malum.client.screen.codex.display.IGizmoHolder;
 import com.sammy.malum.client.screen.codex.screens.AbstractMalumCodexScreen;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
 
 import java.awt.*;
-import java.util.*;
 
 public abstract class DisplayedGizmo {
 
@@ -37,7 +35,7 @@ public abstract class DisplayedGizmo {
             if (builder.isEmpty()) {
                 gatherTooltip(holder, builder);
             }
-            screen.renderTooltip(builder.components(), builder.tooltip());
+            screen.renderTooltip(builder.tooltip());
         }
         resetValues();
     }

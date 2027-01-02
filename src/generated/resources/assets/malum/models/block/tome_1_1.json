@@ -3,7 +3,6 @@
   "textures": {
     "back": "malum:block/building/tome/tome_back_1",
     "front": "malum:block/building/tome/tome_front_1",
-    "side": "malum:block/building/tome/tome_side_1",
-    "top": "malum:block/building/tome/tome_top_1"
+    "side": "malum:block/building/tome/tome_side_1"
   }
 }

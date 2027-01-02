@@ -1,9 +1,9 @@
 package com.sammy.malum.datagen.block;
 
 import com.sammy.malum.*;
-import com.sammy.malum.client.model.block.TomeMultiPartModel;
 import com.sammy.malum.common.block.blight.*;
 import com.sammy.malum.common.block.blight.scarstone.*;
+import com.sammy.malum.common.block.building.LampBlock;
 import com.sammy.malum.common.block.building.TomeBlock;
 import com.sammy.malum.common.block.building.bridge.BridgeBlock;
 import com.sammy.malum.common.block.building.banner.MalumBannerBlock;
@@ -72,7 +72,7 @@ public class MalumBlockStateSmithTypes {
         provider.simpleBlock(block, model);
     });
 
-    public static BlockStateSmith<BridgeBlock> STONE_BRIDGE_BLOCK = new BlockStateSmith<>(BridgeBlock.class, (block, provider) -> {
+    public static BlockStateSmith<BridgeBlock> BRIDGE_BLOCK = new BlockStateSmith<>(BridgeBlock.class, (block, provider) -> {
         var name = provider.getBlockName(block);
         var base = provider.getBlockTexture(name + "_base");
         var top = provider.getBlockTexture(name + "_top");
@@ -102,19 +102,43 @@ public class MalumBlockStateSmithTypes {
         });
     });
 
+    public static BlockStateSmith<LampBlock> STONE_LAMP_BLOCK = new BlockStateSmith<>(LampBlock.class, ItemModelSmithTypes.BLOCK_MODEL_ITEM.addModelParentAffix("_0"), (block, provider) -> {
+        var name = provider.getBlockName(block);
+
+        provider.getVariantBuilder(block).forAllStates(s -> {
+            var axis = s.getValue(LampBlock.AXIS);
+            var light = s.getValue(LampBlock.LIGHT);
+            var index = name + "_" + light;
+
+            var side = provider.getBlockTexture(index);
+            var end = provider.getBlockTexture(name + "_end_" + light);
+
+            var model = provider.models().cubeColumn(index, side, end);
+            return ConfiguredModel.builder().modelFile(model)
+                    .rotationX(axis.equals(Direction.Axis.Y) ? 0 : 90)
+                    .rotationY(axis.equals(Direction.Axis.X) ? 90 : 0)
+                    .build();
+        });
+    });
+
     public static BlockStateSmith<TomeBlock> TOME = new BlockStateSmith<>(TomeBlock.class, (block, provider) -> {
         var name = provider.getBlockName(block);
         var builder = provider.getMultipartBuilder(block);
         var models = provider.models();
 
         for (int i = 0; i < 4; i++) {
-            var part = builder.part();
+            var basePart = builder.part();
+            var topPart = builder.part();
+            var coverPart = builder.part();
 
-            var parent = malumPath("block/tome/tome_" + i);
+            var baseModelParent = malumPath("block/tome/tome_" + i);
+            var topModelParent = malumPath("block/tome/tome_top_" + i);
+            var coverModelParent = malumPath("block/tome/tome_cover_" + i);
 
             var validValues = IntStream.rangeClosed(i, 3).boxed().toArray(Integer[]::new);
             for (int j = 0; j < 6; j++) {
-                var model = models.withExistingParent(name + "_" + i + "_" + j, parent);
+                var model = models.withExistingParent(name + "_" + i + "_" + j, baseModelParent);
+                var topModel = models.withExistingParent(name + "_top_" + i + "_" + j, topModelParent);
 
                 var front = provider.getBlockTexture(name + "_front_" + j);
                 var side = provider.getBlockTexture(name + "_side_" + j);
@@ -123,20 +147,47 @@ public class MalumBlockStateSmithTypes {
                 model.texture("front", front);
                 model.texture("side", side);
                 model.texture("back", back);
-                model.texture("top", top);
+                if (i == 0) {
+                    model.texture("bottom", top);
+                }
+                topModel.texture("top", top);
                 for (int k = 0; k < 4; k++) {
                     int rotation = k * 90;
 
-                    part.modelFile(model).rotationY(rotation);
+                    basePart.modelFile(model).rotationY(rotation);
+                    topPart.modelFile(topModel).rotationY(rotation);
                     if (k != 3) {
-                        part = part.nextModel();
+                        basePart = basePart.nextModel();
+                        topPart = topPart.nextModel();
                     }
                 }
                 if (j != 5) {
-                    part = part.nextModel();
+                    basePart = basePart.nextModel();
+                    topPart = topPart.nextModel();
                 }
             }
-            part.addModel().condition(TomeBlock.BOOKS, validValues).end();
+
+            for (int j = 0; j < 12; j++) {
+                var coverModel = models.withExistingParent(name + "_cover_" + i + "_" + j, coverModelParent);
+                var cover = provider.getBlockTexture(name + "_cover_" + j);
+                coverModel.renderType("translucent");
+                coverModel.texture("cover", cover);
+                for (int k = 0; k < 4; k++) {
+                    int rotation = k * 90;
+
+                    coverPart.modelFile(coverModel).rotationY(rotation);
+                    if (k != 3) {
+                        coverPart = coverPart.nextModel();
+                    }
+                }
+                if (j != 11) {
+                    coverPart = coverPart.nextModel();
+                }
+            }
+
+            basePart.addModel().condition(TomeBlock.BOOKS, validValues).end();
+            topPart.addModel().condition(TomeBlock.BOOKS, i).end();
+            coverPart.addModel().condition(TomeBlock.BOOKS, i).end();
         }
     });
 

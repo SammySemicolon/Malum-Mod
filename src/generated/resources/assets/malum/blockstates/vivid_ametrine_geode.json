@@ -2,7 +2,8 @@
   "variants": {
     "": [
       {
-        "model": "malum:block/vivid_ametrine_geode0"
+        "model": "malum:block/vivid_ametrine_geode0",
+        "weight": 3
       },
       {
         "model": "malum:block/vivid_ametrine_geode1"

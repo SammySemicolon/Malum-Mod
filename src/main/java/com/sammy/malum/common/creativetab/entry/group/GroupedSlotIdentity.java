@@ -10,16 +10,14 @@ import java.util.ArrayList;
 public class GroupedSlotIdentity<T> extends SlotIdentity {
 
     protected final GroupSelectionTracker<T> tracker;
-    protected final ArrayList<ItemStack> itemSelection;
 
     public GroupedSlotIdentity(SlotLocation location, GroupSelectionTracker<T> tracker, ArrayList<ItemStack> itemSelection) {
-        super(location);
+        super(location, itemSelection.toArray(ItemStack[]::new));
         this.tracker = tracker;
-        this.itemSelection = itemSelection;
     }
 
     @Override
-    public ItemStack getDisplayedItem() {
-        return itemSelection.get(tracker.getSelectedValue());
+    public ItemStack getStoredItem() {
+        return storedItems.get(tracker.getSelectedValue());
     }
 }

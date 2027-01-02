@@ -2,7 +2,8 @@
   "variants": {
     "": [
       {
-        "model": "malum:block/marine_agate_geode0"
+        "model": "malum:block/marine_agate_geode0",
+        "weight": 3
       },
       {
         "model": "malum:block/marine_agate_geode1"

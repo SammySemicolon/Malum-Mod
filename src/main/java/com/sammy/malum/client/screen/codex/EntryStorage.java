@@ -1,6 +1,7 @@
 package com.sammy.malum.client.screen.codex;
 
 import com.sammy.malum.MalumMod;
+import com.sammy.malum.client.screen.codex.chapters.BookChapter;
 
 import java.util.*;
 import java.util.List;
@@ -12,13 +13,15 @@ public class EntryStorage {
 
     protected boolean isBaked;
 
-    public List<PlacedBookEntry> placeEntries() {
+    public List<PlacedBookEntry> placeEntries(BookChapter chapter) {
         if (isBaked) {
             return baked;
         }
         var baked = getBaked();
         for (PlacedBookEntryBuilder builder : unbaked) {
-            baked.add(builder.place());
+            PlacedBookEntry placed = builder.place(chapter);
+
+            baked.add(placed);
         }
         isBaked = true;
         return baked;
@@ -29,6 +32,7 @@ public class EntryStorage {
             MalumMod.LOGGER.warn("Codex entry '{}' was added after its chapter was already placed. Add entries during SetupMalumCodexEntriesEvent or earlier.", builder.identifier);
             return;
         }
+        builder.setEntryIndex(unbaked.size());
         unbaked.add(builder);
     }
 

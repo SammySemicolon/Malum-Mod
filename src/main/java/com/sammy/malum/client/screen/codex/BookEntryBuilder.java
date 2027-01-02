@@ -15,14 +15,14 @@ public class BookEntryBuilder {
     protected List<EntryBookmark> rightBookmarks = new ArrayList<>();
 
     protected List<String> predecessors = new ArrayList<>();
-    protected int number;
+    protected int entryIndex;
 
     protected BookEntryBuilder(String identifier) {
         this.identifier = identifier;
     }
 
-    public BookEntryBuilder setNumber(int number) {
-        this.number = number;
+    public BookEntryBuilder setEntryIndex(int entryIndex) {
+        this.entryIndex = entryIndex;
         return this;
     }
 
@@ -60,6 +60,6 @@ public class BookEntryBuilder {
         var pages = ImmutableList.copyOf(this.pages);
         var leftBookmarks = ImmutableList.copyOf(this.leftBookmarks);
         var rightBookmarks = ImmutableList.copyOf(this.rightBookmarks);
-        return new BookEntry(identifier, pages, leftBookmarks, rightBookmarks, predecessors, number);
+        return new BookEntry(identifier, entryIndex, pages, leftBookmarks, rightBookmarks, predecessors);
     }
 }

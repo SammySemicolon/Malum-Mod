@@ -1,6 +1,7 @@
 package com.sammy.malum.client.model.block;
 
 import com.google.common.collect.Lists;
+import com.sammy.malum.common.block.building.TomeBlock;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.*;
@@ -31,15 +32,28 @@ public class TomeMultiPartModel extends BakedModelWrapper<MultiPartBakedModel> {
         BitSet bitset = originalModel.getSelectors(state);
         List<List<BakedQuad>> list = Lists.newArrayList();
 
-        for (int j = 0; j < bitset.length(); j++) {
-            if (bitset.get(j)) {
-                long k = random.nextLong(); //This is the only change, a unique random number for each model pool rather than the blockstate as a whole
-                var model = originalModel.selectors.get(j).getRight();
-                if (renderType == null || model.getRenderTypes(state, random, modelData).contains(renderType)) {
-                    var data = MultipartModelData.resolve(modelData, model);
-                    var nestedRandom = RandomSource.create(k);
-                    list.add(model.getQuads(state, direction, nestedRandom, data, renderType));
+        int values = bitset.length();
+        long seed = -1;
+        for (int i = 0; i < values; i++) {
+            if (!bitset.get(i)) {
+                continue;
+            }
+            if (i % 3 == 0) { //Books
+                seed = random.nextLong();
+            }
+            else if (i % 3 == 2) { //Covers
+                if (random.nextFloat() > 0.25f) {
+                    continue;
                 }
+            }
+
+            var model = originalModel.selectors.get(i).getRight();
+
+            if (renderType == null || model.getRenderTypes(state, random, modelData).contains(renderType)) {
+                var data = MultipartModelData.resolve(modelData, model);
+
+                var nestedRandom = RandomSource.create(seed);
+                list.add(model.getQuads(state, direction, nestedRandom, data, renderType));
             }
         }
 

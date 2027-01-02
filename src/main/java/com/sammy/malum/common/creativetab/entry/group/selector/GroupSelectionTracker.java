@@ -55,7 +55,6 @@ public class GroupSelectionTracker<T> {
             offset--;
         }
         offset = Mth.clamp(offset, 0, maxOffset);
-
     }
 
     public int getSelectedValue() {

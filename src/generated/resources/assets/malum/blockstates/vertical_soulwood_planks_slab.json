@@ -2,7 +2,8 @@
   "variants": {
     "type=bottom,waterlogged=false": [
       {
-        "model": "malum:block/vertical_soulwood_planks_slab0_bottom"
+        "model": "malum:block/vertical_soulwood_planks_slab0_bottom",
+        "weight": 3
       },
       {
         "model": "malum:block/vertical_soulwood_planks_slab1_bottom"
@@ -13,7 +14,8 @@
     ],
     "type=bottom,waterlogged=true": [
       {
-        "model": "malum:block/vertical_soulwood_planks_slab0_bottom"
+        "model": "malum:block/vertical_soulwood_planks_slab0_bottom",
+        "weight": 3
       },
       {
         "model": "malum:block/vertical_soulwood_planks_slab1_bottom"
@@ -24,7 +26,8 @@
     ],
     "type=double,waterlogged=false": [
       {
-        "model": "malum:block/vertical_soulwood_planks0"
+        "model": "malum:block/vertical_soulwood_planks0",
+        "weight": 3
       },
       {
         "model": "malum:block/vertical_soulwood_planks1"
@@ -35,7 +38,8 @@
     ],
     "type=double,waterlogged=true": [
       {
-        "model": "malum:block/vertical_soulwood_planks0"
+        "model": "malum:block/vertical_soulwood_planks0",
+        "weight": 3
       },
       {
         "model": "malum:block/vertical_soulwood_planks1"
@@ -46,7 +50,8 @@
     ],
     "type=top,waterlogged=false": [
       {
-        "model": "malum:block/vertical_soulwood_planks_slab0_top"
+        "model": "malum:block/vertical_soulwood_planks_slab0_top",
+        "weight": 3
       },
       {
         "model": "malum:block/vertical_soulwood_planks_slab1_top"
@@ -57,7 +62,8 @@
     ],
     "type=top,waterlogged=true": [
       {
-        "model": "malum:block/vertical_soulwood_planks_slab0_top"
+        "model": "malum:block/vertical_soulwood_planks_slab0_top",
+        "weight": 3
       },
       {
         "model": "malum:block/vertical_soulwood_planks_slab1_top"

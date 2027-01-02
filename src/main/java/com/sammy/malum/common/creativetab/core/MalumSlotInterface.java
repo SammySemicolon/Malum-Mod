@@ -44,12 +44,12 @@ public class MalumSlotInterface extends CreativeTabSlotInterface {
         var minecraft = Minecraft.getInstance();
         var font = minecraft.font;
         if (identity instanceof ItemChoiceSlotStorage choice) {
-            var stack = choice.getDisplayedItem();
+            var stack = choice.getStoredItem();
             renderSlotContents(guiGraphics, font, stack, x, y);
             return true;
         }
         if (identity instanceof GroupSelectorButton button) {
-            var stack = button.getDisplayedItem();
+            var stack = button.getStoredItem();
             var sprite = CategorizedCreativeTabHandler.getSprite(SELECTION_SLOT);
             guiGraphics.blit(x - 1, y - 1, 0, 18, 20, sprite);
 
@@ -66,7 +66,7 @@ public class MalumSlotInterface extends CreativeTabSlotInterface {
 
     @Override
     public boolean renderSlotHighlight(CreativeModeInventoryScreen screen, GuiGraphics guiGraphics, CategorizedCreativeTab tab, SlotIdentity identity, int x, int y) {
-        if (identity == null || identity.getDisplayedItem().isEmpty()) {
+        if (identity == null || identity.getStoredItem().isEmpty()) {
             return true;
         }
         return super.renderSlotHighlight(screen, guiGraphics, tab, identity, x, y);

@@ -1,0 +1,6 @@
+{
+  "parent": "malum:block/tome/tome_top_3",
+  "textures": {
+    "top": "malum:block/building/tome/tome_top_4"
+  }
+}

@@ -66,7 +66,8 @@ public class MalumBlockStateDatagen extends LodestoneBlockStateSystem {
                 BuildingBlocks.NULL_VARNISHED_TERRACOTTA);
 
         setTexturePath("building/stoneworks/stone");
-        MalumBlockStateSmithTypes.STONE_BRIDGE_BLOCK.act(data, BuildingBlocks.STONE_BRIDGE);
+        MalumBlockStateSmithTypes.STONE_LAMP_BLOCK.act(data, BuildingBlocks.STONE_LAMP);
+        MalumBlockStateSmithTypes.BRIDGE_BLOCK.act(data, BuildingBlocks.STONE_BRIDGE);
         BlockStateSmithTypes.DOOR_BLOCK.act(data, BuildingBlocks.STONE_DOOR);
         setTexturePath("building/stoneworks/stone/bookshelf");
         VariedBlockStateSmithTypes.BOOKSHELF_BLOCK.act(data, BuildingBlocks.STONE_BOOKSHELF);

@@ -1,5 +1,6 @@
 package com.sammy.malum.client.screen.codex;
 
+import com.sammy.malum.client.screen.codex.chapters.BookChapter;
 import com.sammy.malum.client.screen.codex.display.gizmo.DisplayedGizmo;
 import com.sammy.malum.client.screen.codex.objects.ProgressionEntryObject;
 
@@ -17,12 +18,6 @@ public class PlacedBookEntryBuilder extends BookEntryBuilder {
         this.y = y;
     }
 
-    @Override
-    public PlacedBookEntryBuilder setNumber(int number) {
-        super.setNumber(number);
-        return this;
-    }
-
     public PlacedBookEntryBuilder setIcon(DisplayedGizmo icon) {
         this.icon = icon;
         return this;
@@ -38,7 +33,7 @@ public class PlacedBookEntryBuilder extends BookEntryBuilder {
         return this;
     }
 
-    public PlacedBookEntry place() {
-        return new PlacedBookEntry(build(), icon, design, objectBuilder, x, y);
+    public PlacedBookEntry place(BookChapter chapter) {
+        return new PlacedBookEntry(build(), icon, design, objectBuilder, chapter, x, y);
     }
 }

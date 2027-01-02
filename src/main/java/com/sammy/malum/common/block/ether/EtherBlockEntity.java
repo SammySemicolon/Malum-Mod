@@ -78,6 +78,7 @@ public class EtherBlockEntity extends LodestoneBlockEntity {
                 tag.put("secondColor", DyedItemColor.CODEC.encodeStart(NbtOps.INSTANCE, secondColor).getOrThrow());
             }
         }
+        tag.putBoolean("identity", true);
         super.saveAdditional(tag, registries);
     }
 
@@ -142,7 +143,6 @@ public class EtherBlockEntity extends LodestoneBlockEntity {
             WorldParticleBuilder.create(MalumParticles.GIANT_GLOWING_STAR)
                     .setTransparencyData(GenericParticleData.create(0f, 0.2f, 0f).setEasing(Easing.SINE_IN_OUT, Easing.SINE_IN_OUT).build())
                     .setScaleData(GenericParticleData.create(scale, 0).setEasing(Easing.SINE_IN).build())
-                    .setRenderTarget(LodestoneRenderingSystem.LATE_DEFERRED_RENDER)
                     .setLifetime(lifeTime)
                     .setColorData(color)
                     .enableNoClip()

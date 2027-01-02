@@ -4,23 +4,21 @@ import com.google.common.collect.ImmutableList;
 import com.sammy.malum.client.screen.codex.pages.BookPage;
 import net.minecraft.network.chat.*;
 
-import java.awt.*;
-import java.util.*;
 import java.util.List;
 import java.util.function.*;
 
 public class BookEntry {
 
     public final String identifier;
+    public final int entryIndex;
     public final ImmutableList<BookPage> pages;
     public final ImmutableList<EntryBookmark> leftBookmarks;
     public final ImmutableList<EntryBookmark> rightBookmarks;
     private final List<String> predecessors;
-    public final int number;
 
-    public BookEntry(String identifier, ImmutableList<BookPage> pages, ImmutableList<EntryBookmark> leftBookmarks, ImmutableList<EntryBookmark> rightBookmarks, List<String> predecessors, int number) {
+    public BookEntry(String identifier, int entryIndex, ImmutableList<BookPage> pages, ImmutableList<EntryBookmark> leftBookmarks, ImmutableList<EntryBookmark> rightBookmarks, List<String> predecessors) {
         this.identifier = identifier;
-        this.number = number;
+        this.entryIndex = entryIndex;
         this.pages = pages;
         this.leftBookmarks = leftBookmarks;
         this.rightBookmarks = rightBookmarks;

@@ -1,12 +1,10 @@
 package com.sammy.malum.client.screen.codex.pages.text;
 
 import com.sammy.malum.*;
-import com.sammy.malum.client.screen.codex.helper.*;
 import com.sammy.malum.client.screen.codex.pages.*;
 import com.sammy.malum.client.screen.codex.screens.*;
 import com.sammy.malum.core.systems.registry.rite.RiteHolder;
 import com.sammy.malum.core.systems.rite.*;
-import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.ResourceLocation;
@@ -42,7 +40,7 @@ public class SpiritRiteTextPage extends BookPage {
         renderRiteIcon(rite, guiGraphics.pose(), riteIconX, riteIconY);
         if (screen.isHovering(mouseX, mouseY, riteIconX, riteIconY, 16, 16)) {
             List<Component> tooltip = rite.getDetailedDescription();
-            screen.renderTooltip(tooltip);
+            screen.renderSimpleTooltip(tooltip);
         }
     }
 }

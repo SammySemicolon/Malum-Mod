@@ -2,7 +2,8 @@
   "variants": {
     "": [
       {
-        "model": "malum:block/mundane_quartz_geode0"
+        "model": "malum:block/mundane_quartz_geode0",
+        "weight": 3
       },
       {
         "model": "malum:block/mundane_quartz_geode1"

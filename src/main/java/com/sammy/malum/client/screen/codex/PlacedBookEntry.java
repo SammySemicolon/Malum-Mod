@@ -1,5 +1,6 @@
 package com.sammy.malum.client.screen.codex;
 
+import com.sammy.malum.client.screen.codex.chapters.BookChapter;
 import com.sammy.malum.client.screen.codex.display.gizmo.DisplayedGizmo;
 import com.sammy.malum.client.screen.codex.objects.ProgressionEntryObject;
 
@@ -9,14 +10,15 @@ public class PlacedBookEntry {
     private final DisplayedGizmo icon;
     private final EntryWidgetDesign design;
     private final BookObjectSupplier objectBuilder;
-
+    private final BookChapter chapter;
     private final int x, y;
 
-    public PlacedBookEntry(BookEntry entry, DisplayedGizmo icon, EntryWidgetDesign design, BookObjectSupplier objectBuilder, int x, int y) {
+    public PlacedBookEntry(BookEntry entry, DisplayedGizmo icon, EntryWidgetDesign design, BookObjectSupplier objectBuilder, BookChapter chapter, int x, int y) {
         this.entry = entry;
         this.icon = icon;
         this.design = design;
         this.objectBuilder = objectBuilder;
+        this.chapter = chapter;
         this.x = x;
         this.y = y;
     }
@@ -31,6 +33,10 @@ public class PlacedBookEntry {
 
     public EntryWidgetDesign getDesign() {
         return design;
+    }
+
+    public BookChapter getChapter() {
+        return chapter;
     }
 
     public int getX() {

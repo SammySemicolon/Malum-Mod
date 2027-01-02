@@ -16,7 +16,7 @@ public class GroupSelectorButton extends SlotIdentity {
     }
 
     @Override
-    public ItemStack getDisplayedItem() {
+    public ItemStack getStoredItem() {
         return tracker.getDisplayedItem(choiceIndex);
     }
 

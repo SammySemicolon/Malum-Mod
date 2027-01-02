@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "malum:block/building/stoneworks/stone/stone_lamp_end_1",
+    "side": "malum:block/building/stoneworks/stone/stone_lamp_1"
+  }
+}

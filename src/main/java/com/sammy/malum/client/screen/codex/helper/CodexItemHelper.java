@@ -1,7 +1,6 @@
 package com.sammy.malum.client.screen.codex.helper;
 
 import com.sammy.malum.client.screen.codex.screens.*;
-import com.sammy.malum.common.item.spirit.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.*;
@@ -57,7 +56,7 @@ public class CodexItemHelper {
             guiGraphics.renderItemDecorations(Minecraft.getInstance().font, stack, posX, posY, null);
             if (screen.isHovering(mouseX, mouseY, posX, posY, 16, 16)) {
                 List<Component> tooltip = Screen.getTooltipFromItem(Minecraft.getInstance(), stack);
-                screen.renderTooltip(tooltip);
+                screen.renderSimpleTooltip(tooltip);
             }
         }
     }

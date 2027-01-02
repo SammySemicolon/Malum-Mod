@@ -2,7 +2,8 @@
   "variants": {
     "": [
       {
-        "model": "malum:block/vertical_runewood_planks0"
+        "model": "malum:block/vertical_runewood_planks0",
+        "weight": 4
       },
       {
         "model": "malum:block/vertical_runewood_planks1"

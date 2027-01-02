@@ -100,6 +100,290 @@
     {
       "apply": [
         {
+          "model": "malum:block/tome_top_0_0"
+        },
+        {
+          "model": "malum:block/tome_top_0_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_0_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_0_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_0_1"
+        },
+        {
+          "model": "malum:block/tome_top_0_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_0_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_0_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_0_2"
+        },
+        {
+          "model": "malum:block/tome_top_0_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_0_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_0_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_0_3"
+        },
+        {
+          "model": "malum:block/tome_top_0_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_0_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_0_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_0_4"
+        },
+        {
+          "model": "malum:block/tome_top_0_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_0_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_0_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_0_5"
+        },
+        {
+          "model": "malum:block/tome_top_0_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_0_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_0_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "0"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_cover_0_0"
+        },
+        {
+          "model": "malum:block/tome_cover_0_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_1"
+        },
+        {
+          "model": "malum:block/tome_cover_0_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_2"
+        },
+        {
+          "model": "malum:block/tome_cover_0_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_3"
+        },
+        {
+          "model": "malum:block/tome_cover_0_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_4"
+        },
+        {
+          "model": "malum:block/tome_cover_0_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_5"
+        },
+        {
+          "model": "malum:block/tome_cover_0_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_5",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_6"
+        },
+        {
+          "model": "malum:block/tome_cover_0_6",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_6",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_6",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_7"
+        },
+        {
+          "model": "malum:block/tome_cover_0_7",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_7",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_7",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_8"
+        },
+        {
+          "model": "malum:block/tome_cover_0_8",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_8",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_8",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_9"
+        },
+        {
+          "model": "malum:block/tome_cover_0_9",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_9",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_9",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_10"
+        },
+        {
+          "model": "malum:block/tome_cover_0_10",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_10",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_10",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_0_11"
+        },
+        {
+          "model": "malum:block/tome_cover_0_11",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_0_11",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_0_11",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "0"
+      }
+    },
+    {
+      "apply": [
+        {
           "model": "malum:block/tome_1_0"
         },
         {
@@ -192,6 +476,290 @@
       ],
       "when": {
         "books": "1|2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_top_1_0"
+        },
+        {
+          "model": "malum:block/tome_top_1_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_1_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_1_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_1_1"
+        },
+        {
+          "model": "malum:block/tome_top_1_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_1_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_1_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_1_2"
+        },
+        {
+          "model": "malum:block/tome_top_1_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_1_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_1_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_1_3"
+        },
+        {
+          "model": "malum:block/tome_top_1_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_1_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_1_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_1_4"
+        },
+        {
+          "model": "malum:block/tome_top_1_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_1_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_1_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_1_5"
+        },
+        {
+          "model": "malum:block/tome_top_1_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_1_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_1_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "1"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_cover_1_0"
+        },
+        {
+          "model": "malum:block/tome_cover_1_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_1"
+        },
+        {
+          "model": "malum:block/tome_cover_1_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_2"
+        },
+        {
+          "model": "malum:block/tome_cover_1_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_3"
+        },
+        {
+          "model": "malum:block/tome_cover_1_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_4"
+        },
+        {
+          "model": "malum:block/tome_cover_1_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_5"
+        },
+        {
+          "model": "malum:block/tome_cover_1_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_5",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_6"
+        },
+        {
+          "model": "malum:block/tome_cover_1_6",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_6",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_6",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_7"
+        },
+        {
+          "model": "malum:block/tome_cover_1_7",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_7",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_7",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_8"
+        },
+        {
+          "model": "malum:block/tome_cover_1_8",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_8",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_8",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_9"
+        },
+        {
+          "model": "malum:block/tome_cover_1_9",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_9",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_9",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_10"
+        },
+        {
+          "model": "malum:block/tome_cover_1_10",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_10",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_10",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_1_11"
+        },
+        {
+          "model": "malum:block/tome_cover_1_11",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_1_11",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_1_11",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "1"
       }
     },
     {
@@ -294,6 +862,290 @@
     {
       "apply": [
         {
+          "model": "malum:block/tome_top_2_0"
+        },
+        {
+          "model": "malum:block/tome_top_2_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_2_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_2_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_2_1"
+        },
+        {
+          "model": "malum:block/tome_top_2_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_2_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_2_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_2_2"
+        },
+        {
+          "model": "malum:block/tome_top_2_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_2_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_2_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_2_3"
+        },
+        {
+          "model": "malum:block/tome_top_2_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_2_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_2_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_2_4"
+        },
+        {
+          "model": "malum:block/tome_top_2_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_2_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_2_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_2_5"
+        },
+        {
+          "model": "malum:block/tome_top_2_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_2_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_2_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "2"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_cover_2_0"
+        },
+        {
+          "model": "malum:block/tome_cover_2_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_1"
+        },
+        {
+          "model": "malum:block/tome_cover_2_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_2"
+        },
+        {
+          "model": "malum:block/tome_cover_2_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_3"
+        },
+        {
+          "model": "malum:block/tome_cover_2_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_4"
+        },
+        {
+          "model": "malum:block/tome_cover_2_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_5"
+        },
+        {
+          "model": "malum:block/tome_cover_2_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_5",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_6"
+        },
+        {
+          "model": "malum:block/tome_cover_2_6",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_6",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_6",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_7"
+        },
+        {
+          "model": "malum:block/tome_cover_2_7",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_7",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_7",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_8"
+        },
+        {
+          "model": "malum:block/tome_cover_2_8",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_8",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_8",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_9"
+        },
+        {
+          "model": "malum:block/tome_cover_2_9",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_9",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_9",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_10"
+        },
+        {
+          "model": "malum:block/tome_cover_2_10",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_10",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_10",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_2_11"
+        },
+        {
+          "model": "malum:block/tome_cover_2_11",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_2_11",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_2_11",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "2"
+      }
+    },
+    {
+      "apply": [
+        {
           "model": "malum:block/tome_3_0"
         },
         {
@@ -381,6 +1233,290 @@
         },
         {
           "model": "malum:block/tome_3_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_top_3_0"
+        },
+        {
+          "model": "malum:block/tome_top_3_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_3_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_3_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_3_1"
+        },
+        {
+          "model": "malum:block/tome_top_3_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_3_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_3_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_3_2"
+        },
+        {
+          "model": "malum:block/tome_top_3_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_3_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_3_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_3_3"
+        },
+        {
+          "model": "malum:block/tome_top_3_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_3_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_3_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_3_4"
+        },
+        {
+          "model": "malum:block/tome_top_3_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_3_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_3_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_top_3_5"
+        },
+        {
+          "model": "malum:block/tome_top_3_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_top_3_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_top_3_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "books": "3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "malum:block/tome_cover_3_0"
+        },
+        {
+          "model": "malum:block/tome_cover_3_0",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_0",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_0",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_1"
+        },
+        {
+          "model": "malum:block/tome_cover_3_1",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_1",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_1",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_2"
+        },
+        {
+          "model": "malum:block/tome_cover_3_2",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_2",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_2",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_3"
+        },
+        {
+          "model": "malum:block/tome_cover_3_3",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_3",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_3",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_4"
+        },
+        {
+          "model": "malum:block/tome_cover_3_4",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_4",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_4",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_5"
+        },
+        {
+          "model": "malum:block/tome_cover_3_5",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_5",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_5",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_6"
+        },
+        {
+          "model": "malum:block/tome_cover_3_6",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_6",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_6",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_7"
+        },
+        {
+          "model": "malum:block/tome_cover_3_7",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_7",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_7",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_8"
+        },
+        {
+          "model": "malum:block/tome_cover_3_8",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_8",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_8",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_9"
+        },
+        {
+          "model": "malum:block/tome_cover_3_9",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_9",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_9",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_10"
+        },
+        {
+          "model": "malum:block/tome_cover_3_10",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_10",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_10",
+          "y": 270
+        },
+        {
+          "model": "malum:block/tome_cover_3_11"
+        },
+        {
+          "model": "malum:block/tome_cover_3_11",
+          "y": 90
+        },
+        {
+          "model": "malum:block/tome_cover_3_11",
+          "y": 180
+        },
+        {
+          "model": "malum:block/tome_cover_3_11",
           "y": 270
         }
       ],

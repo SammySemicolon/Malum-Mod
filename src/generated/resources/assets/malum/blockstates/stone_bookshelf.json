@@ -2,7 +2,8 @@
   "variants": {
     "": [
       {
-        "model": "malum:block/stone_bookshelf0"
+        "model": "malum:block/stone_bookshelf0",
+        "weight": 32
       },
       {
         "model": "malum:block/stone_bookshelf1"

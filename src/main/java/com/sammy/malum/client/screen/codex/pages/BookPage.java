@@ -67,6 +67,6 @@ public abstract class BookPage {
         var info = Component.translatable(PageLangKeyCommons.getRecipeInfoKey(recipeName)).withStyle(ChatFormatting.GRAY);
         var wrapped = CodexTextHelper.wrapComponent(info, header, 300);
         List<Component> tooltip = Stream.concat(Stream.of(headline), wrapped.stream()).toList();
-        screen.renderTooltip(tooltip);
+        screen.renderSimpleTooltip(tooltip);
     }
 }

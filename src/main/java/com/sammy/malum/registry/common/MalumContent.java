@@ -435,6 +435,7 @@ public class MalumContent {
         }
 
         public static final BlockBlockItemHolder<Block, BlockItem> STONE_BRIDGE = registerBlock("stone_bridge", () -> new BridgeBlock(MalumStoneBlockProperties.STONE()), BridgeBlockItem::new);
+        public static final BlockBlockItemHolder<Block, BlockItem> STONE_LAMP = registerBlock("stone_lamp", () -> new LampBlock(MalumStoneBlockProperties.STONE()), BridgeBlockItem::new);
         public static final BlockBlockItemHolder<Block, BlockItem> STONE_BOOKSHELF = registerBlock("stone_bookshelf", () -> new BookshelfBlock(MalumStoneBlockProperties.STONE()));
         public static final BlockBlockItemHolder<Block, BlockItem> STONE_DOOR = registerBlock("stone_door", () -> new DoorBlock(BlockSetType.STONE, MalumStoneBlockProperties.STONE().setCutout()));
 

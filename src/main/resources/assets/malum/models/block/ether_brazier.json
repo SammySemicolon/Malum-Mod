@@ -1,66 +1,59 @@
 {
-	"render_type": "minecraft:cutout",
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
 	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [32, 32],
 	"textures": {
-		"brazier": "malum:block/ether/ether_brazier",
-		"particle": "#brazier"
+		"0": "malum:block/ether/ether_brazier",
+		"particle": "malum:block/ether/ether_brazier"
 	},
 	"elements": [
 		{
-			"from": [4, 0, 8],
-			"to": [12, 3, 12],
-			"rotation": {"angle": 0, "axis": "y", "origin": [3, 0, 3]},
-			"faces": {
-				"east": {"uv": [10, 4, 13, 8], "rotation": 90, "texture": "#brazier"},
-				"south": {"uv": [10, 0, 13, 8], "rotation": 90, "texture": "#brazier"},
-				"west": {"uv": [10, 0, 13, 4], "rotation": 90, "texture": "#brazier"},
-				"down": {"uv": [10, 8, 14, 16], "rotation": 90, "texture": "#brazier"}
-			}
-		},
-		{
 			"from": [4, 0, 4],
-			"to": [12, 3, 8],
+			"to": [12, 2, 12],
 			"rotation": {"angle": 0, "axis": "y", "origin": [3, 0, -1]},
 			"faces": {
-				"north": {"uv": [10, 0, 13, 8], "rotation": 90, "texture": "#brazier"},
-				"east": {"uv": [10, 0, 13, 4], "rotation": 90, "texture": "#brazier"},
-				"west": {"uv": [10, 4, 13, 8], "rotation": 90, "texture": "#brazier"},
-				"down": {"uv": [14, 8, 10, 16], "rotation": 90, "texture": "#brazier"}
+				"north": {"uv": [5, 5, 9, 6], "texture": "#0"},
+				"east": {"uv": [5, 5, 9, 6], "texture": "#0"},
+				"south": {"uv": [5, 5, 9, 6], "texture": "#0"},
+				"west": {"uv": [5, 5, 9, 6], "texture": "#0"},
+				"down": {"uv": [5.5, 0.5, 9.5, 4.5], "texture": "#0"}
 			}
 		},
 		{
-			"from": [3, 3, 3],
+			"from": [3, 2, 3],
 			"to": [13, 5, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [3, 3, 3]},
 			"faces": {
-				"north": {"uv": [0, 4, 10, 6], "texture": "#brazier"},
-				"east": {"uv": [0, 4, 10, 6], "texture": "#brazier"},
-				"south": {"uv": [0, 4, 10, 6], "texture": "#brazier"},
-				"west": {"uv": [0, 4, 10, 6], "texture": "#brazier"},
-				"up": {"uv": [0, 6, 10, 16], "texture": "#brazier"},
-				"down": {"uv": [0, 6, 10, 16], "texture": "#brazier"}
+				"north": {"uv": [0, 1, 5, 2.5], "texture": "#0"},
+				"east": {"uv": [0, 1, 5, 2.5], "texture": "#0"},
+				"south": {"uv": [0, 1, 5, 2.5], "texture": "#0"},
+				"west": {"uv": [0, 1, 5, 2.5], "texture": "#0"},
+				"up": {"uv": [5, 0, 10, 5], "texture": "#0"},
+				"down": {"uv": [0, 2.5, 5, 7.5], "texture": "#0"}
 			}
 		},
 		{
 			"from": [3, 5, 3],
-			"to": [13, 9, 13],
+			"to": [13, 7, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [3, 5, 3]},
 			"faces": {
-				"north": {"uv": [0, 0, 10, 4], "texture": "#brazier"},
-				"east": {"uv": [0, 0, 10, 4], "texture": "#brazier"},
-				"south": {"uv": [0, 0, 10, 4], "texture": "#brazier"},
-				"west": {"uv": [0, 0, 10, 4], "texture": "#brazier"}
+				"north": {"uv": [0, 0, 5, 1], "texture": "#0"},
+				"east": {"uv": [0, 0, 5, 1], "texture": "#0"},
+				"south": {"uv": [0, 0, 5, 1], "texture": "#0"},
+				"west": {"uv": [0, 0, 5, 1], "texture": "#0"}
 			}
 		},
 		{
 			"from": [13, 5, 3],
-			"to": [3, 9, 13],
+			"to": [3, 7, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [13, 5, 3]},
 			"faces": {
-				"north": {"uv": [0, 0, 10, 4], "texture": "#brazier"},
-				"east": {"uv": [0, 0, 10, 4], "texture": "#brazier"},
-				"south": {"uv": [0, 0, 10, 4], "texture": "#brazier"},
-				"west": {"uv": [0, 0, 10, 4], "texture": "#brazier"}
+				"north": {"uv": [5, 0, 0, 1], "texture": "#0"},
+				"east": {"uv": [5, 0, 0, 1], "texture": "#0"},
+				"south": {"uv": [5, 0, 0, 1], "texture": "#0"},
+				"west": {"uv": [5, 0, 0, 1], "texture": "#0"}
 			}
 		}
 	]

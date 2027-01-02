@@ -17,7 +17,7 @@ public abstract class BookChapter implements EntryAcceptor {
     private final EntryStorage entries = new EntryStorage();
     private boolean initialized;
     private Predicate<ItemStack> unlockCondition = book -> true;
-    private int number;
+    private int chapterIndex;
 
     public BookChapter() {
     }
@@ -54,13 +54,13 @@ public abstract class BookChapter implements EntryAcceptor {
         });
     }
 
-    public BookChapter setNumber(int number) {
-        this.number = number;
+    public BookChapter setChapterIndex(int chapterIndex) {
+        this.chapterIndex = chapterIndex;
         return this;
     }
 
-    public int getNumber() {
-        return number;
+    public int getChapterIndex() {
+        return chapterIndex;
     }
 
     public boolean isUnlocked(ItemStack book) {

@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "axis=x,light=0,powered=false": {
+      "model": "malum:block/stone_lamp_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,light=0,powered=true": {
+      "model": "malum:block/stone_lamp_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,light=1,powered=false": {
+      "model": "malum:block/stone_lamp_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,light=1,powered=true": {
+      "model": "malum:block/stone_lamp_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,light=2,powered=false": {
+      "model": "malum:block/stone_lamp_2",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,light=2,powered=true": {
+      "model": "malum:block/stone_lamp_2",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,light=3,powered=false": {
+      "model": "malum:block/stone_lamp_3",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,light=3,powered=true": {
+      "model": "malum:block/stone_lamp_3",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,light=0,powered=false": {
+      "model": "malum:block/stone_lamp_0"
+    },
+    "axis=y,light=0,powered=true": {
+      "model": "malum:block/stone_lamp_0"
+    },
+    "axis=y,light=1,powered=false": {
+      "model": "malum:block/stone_lamp_1"
+    },
+    "axis=y,light=1,powered=true": {
+      "model": "malum:block/stone_lamp_1"
+    },
+    "axis=y,light=2,powered=false": {
+      "model": "malum:block/stone_lamp_2"
+    },
+    "axis=y,light=2,powered=true": {
+      "model": "malum:block/stone_lamp_2"
+    },
+    "axis=y,light=3,powered=false": {
+      "model": "malum:block/stone_lamp_3"
+    },
+    "axis=y,light=3,powered=true": {
+      "model": "malum:block/stone_lamp_3"
+    },
+    "axis=z,light=0,powered=false": {
+      "model": "malum:block/stone_lamp_0",
+      "x": 90
+    },
+    "axis=z,light=0,powered=true": {
+      "model": "malum:block/stone_lamp_0",
+      "x": 90
+    },
+    "axis=z,light=1,powered=false": {
+      "model": "malum:block/stone_lamp_1",
+      "x": 90
+    },
+    "axis=z,light=1,powered=true": {
+      "model": "malum:block/stone_lamp_1",
+      "x": 90
+    },
+    "axis=z,light=2,powered=false": {
+      "model": "malum:block/stone_lamp_2",
+      "x": 90
+    },
+    "axis=z,light=2,powered=true": {
+      "model": "malum:block/stone_lamp_2",
+      "x": 90
+    },
+    "axis=z,light=3,powered=false": {
+      "model": "malum:block/stone_lamp_3",
+      "x": 90
+    },
+    "axis=z,light=3,powered=true": {
+      "model": "malum:block/stone_lamp_3",
+      "x": 90
+    }
+  }
+}

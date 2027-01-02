@@ -1,0 +1,7 @@
+{
+  "parent": "malum:block/tome/tome_cover_1",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "cover": "malum:block/building/tome/tome_cover_11"
+  }
+}

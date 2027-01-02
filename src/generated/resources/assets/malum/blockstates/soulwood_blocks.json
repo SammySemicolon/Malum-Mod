@@ -2,7 +2,8 @@
   "variants": {
     "": [
       {
-        "model": "malum:block/soulwood_blocks0"
+        "model": "malum:block/soulwood_blocks0",
+        "weight": 4
       },
       {
         "model": "malum:block/soulwood_blocks1"

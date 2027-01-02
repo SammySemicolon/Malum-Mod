@@ -46,6 +46,9 @@ public class VariedBlockStateSmithTypes {
         for (int i = 0; i < amount; i++) {
             var texture = textures.get(i);
             mapping.writeModel(provider, builder, state, texture, name+i);
+            if (i == 0) {
+                builder.weight(amount);
+            }
             if (i != last) {
                 builder = builder.nextModel();
             }

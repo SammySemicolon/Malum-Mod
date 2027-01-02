@@ -5,27 +5,22 @@ import com.mojang.blaze3d.vertex.*;
 import com.sammy.malum.client.screen.codex.*;
 import com.sammy.malum.client.screen.codex.display.gizmo.GizmoTooltipBuilder;
 import com.sammy.malum.client.screen.codex.screens.progression.*;
+import com.sammy.malum.client.screen.codex.tooltip.EntryHeaderTooltipComponent;
 import com.sammy.malum.registry.common.sound.*;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.*;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.modules.toolkit.tooltip.ClientTooltipComponentWrapper;
 import team.lodestar.lodestone.modules.toolkit.util.StringUtils;
 
-import static com.sammy.malum.MalumMod.malumPath;
 import static com.sammy.malum.client.screen.codex.helper.CodexRenderHelper.renderTexture;
 
 public class ProgressionEntryObject extends SelectableEntryObject<AbstractProgressionCodexScreen> {
 
     public static final int OBJECT_SPACING = 32;
-    public static final ResourceLocation CHAPTER_ICON = malumPath("icon/chapter");
-    public static final ResourceLocation ENTRY_ICON = malumPath("icon/entry");
 
-    public final EntryWidgetDesign design;
-    public BookChapter chapter;
+    protected final EntryWidgetDesign design;
+    protected final BookChapter chapter;
 
     protected int oldOutlineVisibility;
     protected int outlineVisibility;
@@ -33,6 +28,7 @@ public class ProgressionEntryObject extends SelectableEntryObject<AbstractProgre
     public ProgressionEntryObject(PlacedBookEntry entry) {
         super(entry, 32, 32);
         design = entry.getDesign();
+        chapter = entry.getChapter();
     }
 
     @Override
@@ -107,47 +103,14 @@ public class ProgressionEntryObject extends SelectableEntryObject<AbstractProgre
 
     @Override
     public void addGizmoTooltip(GizmoTooltipBuilder builder) {
-        String chapterNumeral = chapter != null ? StringUtils.intToRoman(chapter.getNumber()) : null;
-        String entryNumeral = entry.hasContents() ? StringUtils.intToRoman(entry.number) : null;
-        if (chapterNumeral != null || entryNumeral != null) {
-            builder.addComponent(ClientTooltipComponentWrapper.wrap(new ClientTooltipComponent() {
-                @Override
-                public int getHeight() {
-                    return 10;
-                }
-
-                @Override
-                public int getWidth(Font font) {
-                    return renderIcons(font, null, 0, 0);
-                }
-
-                @Override
-                public void renderImage(Font font, int x, int y, GuiGraphics guiGraphics) {
-                    renderIcons(font, guiGraphics, x, y);
-                }
-
-                private int renderIcons(Font font, GuiGraphics guiGraphics, int x, int y) {
-                    int start = x;
-                    if (chapterNumeral != null) {
-                        x = renderTooltipIcon(font, guiGraphics, CHAPTER_ICON, 7, chapterNumeral, x, y) + 4;
-                    }
-                    if (entryNumeral != null) {
-                        x = renderTooltipIcon(font, guiGraphics, ENTRY_ICON, 8, entryNumeral, x, y) + 4;
-                    }
-                    return x - start - 4;
-                }
-            }));
-        }
         super.addGizmoTooltip(builder);
         entry.addBookmarks(builder::add);
-    }
-
-    private static int renderTooltipIcon(Font font, GuiGraphics guiGraphics, ResourceLocation sprite, int width, String numeral, int x, int y) {
-        if (guiGraphics != null) {
-            guiGraphics.blitSprite(sprite, x, y, width, 8);
-            guiGraphics.drawString(font, numeral, x + width + 2, y, -1);
+        String chapterNumeral = chapter != null ? StringUtils.intToRoman(chapter.getChapterIndex()) : null;
+        String entryNumeral = entry.hasContents() ? StringUtils.intToRoman(entry.entryIndex+1) : null;
+        if (chapterNumeral != null || entryNumeral != null) {
+            var component = new EntryHeaderTooltipComponent(chapterNumeral, entryNumeral, 5592405);
+            builder.addComponent(ClientTooltipComponentWrapper.wrap(component));
         }
-        return numeral.isEmpty() ? x + width : x + width + 2 + font.width(numeral);
     }
 
     @Override

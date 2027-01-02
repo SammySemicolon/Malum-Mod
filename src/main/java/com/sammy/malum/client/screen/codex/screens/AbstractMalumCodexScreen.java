@@ -11,7 +11,6 @@ import net.minecraft.network.chat.*;
 import net.minecraft.sounds.*;
 
 import java.util.*;
-import java.util.function.*;
 
 @SuppressWarnings("DataFlowIssue")
 public abstract class AbstractMalumCodexScreen extends Screen {
@@ -66,14 +65,12 @@ public abstract class AbstractMalumCodexScreen extends Screen {
         minecraft.player.playNotifySound(soundEvent.value(), SoundSource.PLAYERS, volume, pitch);
     }
 
-    public void renderTooltip(List<Component> tooltip) {
-        renderTooltip(List.of(), tooltip);
+    public void renderSimpleTooltip(List<? extends FormattedText> tooltip) {
+        renderTooltip(tooltip.stream().map(Either::<FormattedText, TooltipComponent>left).toList());
     }
 
-    public void renderTooltip(List<TooltipComponent> components, List<Component> tooltip) {
-        this.tooltip = new ArrayList<>();
-        components.forEach(c -> this.tooltip.add(Either.right(c)));
-        tooltip.forEach(c -> this.tooltip.add(Either.left(c)));
+    public void renderTooltip(List<Either<FormattedText, TooltipComponent>> tooltip) {
+        this.tooltip = tooltip;
     }
 
     public void doLateRendering(GuiGraphics guiGraphics, int mouseX, int mouseY) {
